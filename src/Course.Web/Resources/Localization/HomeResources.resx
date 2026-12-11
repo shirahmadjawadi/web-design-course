@@ -13,13 +13,13 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
   </resheader>
   <data name="PageTitle" xml:space="preserve">
-    <value>سامانهٔ نمونهٔ صندوق وام</value>
+    <value>سامانهٔ صندوق وام</value>
   </data>
   <data name="HeroEyebrow" xml:space="preserve">
     <value>همراه اعضای صندوق</value>
   </data>
   <data name="HeroTitle" xml:space="preserve">
-    <value>سامانهٔ نمونهٔ صندوق وام</value>
+    <value>سامانهٔ صندوق وام</value>
   </data>
   <data name="HeroDescription" xml:space="preserve">
     <value>پیگیری روشن سهم‌های ماهانه، درخواست وام و اقساط در یک محیط ساده</value>
@@ -64,12 +64,15 @@
     <value>نسخهٔ آموزشی</value>
   </data>
   <data name="PrivacyDescription" xml:space="preserve">
-    <value>اطلاعات و اسناد نمایش‌داده‌شده، نمونه و ساختگی هستند.</value>
+    <value>اطلاعات و اسناد نمایش‌داده‌شده، و هستند.</value>
   </data>
   <data name="NewsAction" xml:space="preserve">
     <value>مشاهدهٔ اخبار</value>
   </data>
   <data name="DocumentsAction" xml:space="preserve">
     <value>مطالعهٔ مقررات</value>
+  </data>
+  <data name="AccountSettings" xml:space="preserve">
+    <value>تنظیمات حساب</value>
   </data>
 </root>

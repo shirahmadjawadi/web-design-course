@@ -2,18 +2,18 @@
 @page "/admin/loan-requests"
 @inject CourseLoanService Loans
 @inject NavigationManager Navigation
-<PageTitle>درخواست‌های وام نمونه</PageTitle>
+<PageTitle>درخواست‌های وام</PageTitle>
 @{var ownPage=Navigation.ToBaseRelativePath(Navigation.Uri).Split('?', '#')[0].Trim('/')=="employee/loans";var listing=Loans.List(search,status,page,ownPage);}
 <h1>@(ownPage?"شرایط و درخواست وام من":"بررسی درخواست‌های وام")</h1>
 @if(ownPage){
 var eligibility=Loans.Eligibility;var preview=Loans.Preview(amount);
-<dl class="profile-grid"><div><dt>موجودی واجد شرایط نمونه (ریال)</dt><dd>@eligibility.BalanceRials.ToString("N0")</dd></div><div><dt>سقف مجاز (ریال)</dt><dd>@eligibility.CeilingRials.ToString("N0")</dd></div></dl>
+<dl class="profile-grid"><div><dt>موجودی واجد شرایط (ریال)</dt><dd>@eligibility.BalanceRials.ToString("N0")</dd></div><div><dt>سقف مجاز (ریال)</dt><dd>@eligibility.CeilingRials.ToString("N0")</dd></div></dl>
 <p class="alert @(eligibility.CanRequest?"alert-info":"alert-warning")">@eligibility.Message @if(eligibility.EligibleOn is {} date){<span>تاریخ احراز شرط: @PersianDateFormatter.Format(date)</span>}</p>
 <label for="loan-request-amount">مبلغ درخواست (ریال)</label><input id="loan-request-amount" class="form-control ltr mb-2" maxlength="19" inputmode="numeric" @bind="amount" @bind:event="oninput" disabled="@(!eligibility.CanRequest)" />
 <p>حداقل درخواست: ۱۰٬۰۰۰٬۰۰۰ ریال (۱٬۰۰۰٬۰۰۰ تومان). ورود مبلغ نامعتبر، پیش‌نمایش را پاک می‌کند.</p>
 @if(preview is not null){<section class="card p-3 mb-3" aria-live="polite"><h2 class="h5">پیش‌نمایش اقساط</h2><p>@preview.Count قسط</p><p>قسط معمول: @preview.RegularRials.ToString("N0") ریال</p><p>قسط آخر: @preview.FinalRials.ToString("N0") ریال</p><p>پیش‌نمایش سررسید ایجاد نمی‌کند؛ برنامهٔ پرداخت پس از ثبت پرداخت وام ساخته خواهد شد.</p></section>}
 <label for="loan-explanation">توضیح اختیاری</label><textarea id="loan-explanation" class="form-control mb-2" maxlength="1000" @bind="explanation"></textarea>
-<button class="btn btn-primary" disabled="@(preview is null)" @onclick="()=>confirming=true">ثبت درخواست وام نمونه</button>
+<button class="btn btn-primary" disabled="@(preview is null)" @onclick="()=>confirming=true">ثبت درخواست وام</button>
 }else{<p>جزئیات درخواست را برای تأیید، رد یا بررسی تقاضای لغو باز کنید. تأیید شما پرداخت وام نیست؛ ثبت پرداخت برای مدیر مالی است.</p>}
 <StatusMessage Message="@message" IsError="@error" />
 <h2 class="h5 mt-4">درخواست‌ها</h2><SearchBox Id="loan-search" Label="جست‌وجو" Placeholder="نام عضو" ButtonText="جست‌وجو" Value="@search" ValueChanged="v=>search=v" OnSearch="()=>page=1" />
@@ -21,5 +21,5 @@ var eligibility=Loans.Eligibility;var preview=Loans.Preview(amount);
 @if(listing.TotalCount==0){<p class="empty-state">درخواستی ثبت نشده یا با این فیلتر پیدا نشد.</p>}
 @foreach(var request in listing.Items){<article class="card p-3 mb-2"><a href="@($"{(ownPage?"employee/loans":"admin/loan-requests")}/{request.Request.Id}")">@request.MemberName — @request.Request.AmountRials.ToString("N0") ریال</a><p>@CourseLoanService.StatusText(request.Status) — @PersianDateFormatter.FormatTehran(request.Request.OccurredAtUtc)</p></article>}
 <Pager Page="listing.Page" HasNext="@(listing.Page*5<listing.TotalCount)" TotalPages="@Math.Max(1,(listing.TotalCount+4)/5)" OnPrevious="()=>page=listing.Page-1" OnNext="()=>page=listing.Page+1" />
-<ConfirmationDialog Open="confirming" Title="تأیید ثبت درخواست وام" ConfirmText="ثبت درخواست نمونه" CancelText="بازگشت" OnConfirm="Submit" OnClose="()=>confirming=false"><p>مبلغ: @amount ریال. شرایط و مبلغ در لحظهٔ ثبت دوباره بررسی می‌شوند.</p></ConfirmationDialog>
+<ConfirmationDialog Open="confirming" Title="تأیید ثبت درخواست وام" ConfirmText="ثبت درخواست " CancelText="بازگشت" OnConfirm="Submit" OnClose="()=>confirming=false"><p>مبلغ: @amount ریال. شرایط و مبلغ در لحظهٔ ثبت دوباره بررسی می‌شوند.</p></ConfirmationDialog>
 @code{private string amount="",explanation="",message="",search="",status="";private int page=1;private bool error,confirming;private void ResetPage()=>page=1;private void Submit(){var result=Loans.Submit(amount,explanation);message=result.Message;error=!result.Saved;confirming=false;if(result.Saved){amount=explanation="";page=1;}}}

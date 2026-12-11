@@ -1,7 +1,7 @@
 @page "/super-admin/users"
 @inject CourseAccountService Accounts
-<PageTitle>مدیریت حساب‌های نمونه</PageTitle>
-<h1>مدیریت حساب‌های نمونه</h1>
+<PageTitle>مدیریت حساب‌های</PageTitle>
+<h1>مدیریت حساب‌های</h1>
 <p>غیرفعال‌کردن حساب، نقش و سابقهٔ آن را حفظ می‌کند. هر نقش مدیریتی حداکثر یک دارنده دارد.</p>
 @if (Accounts.IsSuperAdmin)
 {
@@ -9,10 +9,10 @@
         <label><input type="checkbox" @bind="personnelRequired" /> کد پرسنلی برای عضو جدید الزامی باشد</label>
         <button type="button" class="btn btn-outline-primary ms-2" @onclick="SaveSettings">ثبت تنظیم</button>
     </section>
-    <button class="btn btn-primary mb-3" type="button" @onclick="New">افزودن مدیر نمونه</button>
+    <button class="btn btn-primary mb-3" type="button" @onclick="New">افزودن مدیر</button>
 }
 <StatusMessage Message="@message" IsError="isError" />
-<SearchBox Id="account-search" Label="جست‌وجوی حساب" Placeholder="نام یا نام کاربری نمونه" ButtonText="جست‌وجو" Value="@search" ValueChanged="SearchChanged" OnSearch="Search">
+<SearchBox Id="account-search" Label="جست‌وجوی حساب" Placeholder="نام یا نام کاربری " ButtonText="جست‌وجو" Value="@search" ValueChanged="SearchChanged" OnSearch="Search">
     <AdditionalFilters><select class="form-select" aria-label="فیلتر وضعیت حساب" @bind="filter"><option value="">همهٔ وضعیت‌ها</option><option value="Active">فعال</option><option value="Inactive">غیرفعال</option></select></AdditionalFilters>
 </SearchBox>
 @if (selected.Count > 0)
@@ -28,7 +28,7 @@
 else
 {
     <div class="responsive-table"><table class="table account-table">
-        <thead><tr><th>انتخاب</th><th>ردیف</th><th>نام نمونه</th><th>نام کاربری نمونه</th><th>نقش</th><th>وضعیت</th><th>عملیات</th></tr></thead>
+        <thead><tr><th>انتخاب</th><th>ردیف</th><th>نام</th><th>نام کاربری</th><th>نقش</th><th>وضعیت</th><th>عملیات</th></tr></thead>
         <tbody>@for (var index = 0; index < result.Items.Count; index++)
         {
             var account = result.Items[index];
@@ -41,20 +41,20 @@ else
 }
 <Pager Page="result.Page" TotalPages="totalPages" HasNext="@(result.Page < totalPages)" OnPrevious="() => Go(result.Page - 1)" OnNext="() => Go(result.Page + 1)" OnPageSelected="Go" />
 
-<ConfirmationDialog Open="editing" Wide="true" ShowConfirm="false" Busy="busy" Title="@(target is null ? "افزودن مدیر نمونه" : "ویرایش دسترسی")" CancelText="بستن" OnClose="CloseEditor">
+<ConfirmationDialog Open="editing" Wide="true" ShowConfirm="false" Busy="busy" Title="@(target is null ? "افزودن مدیر " : "ویرایش دسترسی")" CancelText="بستن" OnClose="CloseEditor">
     <ChildContent>
         <StatusMessage Message="@editorMessage" IsError="true" />
         @if (editorConfirm)
         {
-            <p>تغییر حساب نمونهٔ @displayName را تأیید می‌کنید؟</p>
+            <p>تغییر حساب @displayName را تأیید می‌کنید؟</p>
             <button class="btn btn-primary" type="button" disabled="@busy" @onclick="SaveEditor">تأیید و ثبت</button>
             <button class="btn btn-secondary" type="button" @onclick="() => editorConfirm = false">بازگشت به فرم</button>
         }
         else
         {
             <EditForm Model="this" FormName="course-manage-account" OnSubmit="() => editorConfirm = true">
-                <label for="account-name" class="form-label">نام نمایشی ساختگی</label><InputText id="account-name" class="form-control" @bind-Value="displayName" disabled="@(target is not null)" maxlength="100" />
-                <label for="account-username" class="form-label">نام کاربری ساختگی</label><InputText id="account-username" class="form-control ltr" @bind-Value="userName" disabled="@(target is not null)" maxlength="32" />
+                <label for="account-name" class="form-label">نام نمایشی</label><InputText id="account-name" class="form-control" @bind-Value="displayName" disabled="@(target is not null)" maxlength="100" />
+                <label for="account-username" class="form-label">نام کاربری</label><InputText id="account-username" class="form-control ltr" @bind-Value="userName" disabled="@(target is not null)" maxlength="32" />
                 <p class="text-muted small">۳ تا ۳۲ نویسه؛ شروع با حرف انگلیسی، سپس حروف انگلیسی، رقم، نقطه، خط تیره یا زیرخط.</p>
                 @if (Accounts.IsSuperAdmin)
                 {
@@ -64,36 +64,36 @@ else
                 }
                 @if (target is not null)
                 { <label class="d-block my-3"><InputCheckbox @bind-Value="active" /> حساب فعال باشد</label> }
-                else { <p class="text-muted mt-2">رمز اولیه برابر نام کاربری نمونه خواهد بود و باید در اولین ورود تغییر کند.</p> }
+                else { <p class="text-muted mt-2">رمز اولیه برابر نام کاربری خواهد بود و باید در اولین ورود تغییر کند.</p> }
                 <button class="btn btn-primary mt-3" type="submit">بررسی و تأیید</button>
             </EditForm>
         }
     </ChildContent>
 </ConfirmationDialog>
 <ConfirmationDialog Open="@pendingActive.HasValue" Busy="busy" Title="@(pendingActive == true ? "تأیید فعال‌کردن انتخاب‌ها" : "تأیید غیرفعال‌کردن انتخاب‌ها")" ConfirmText="تأیید" CancelText="انصراف" OnConfirm="ApplyActive" OnClose="() => pendingActive = null" />
-<ConfirmationDialog Open="@(resetTarget is not null)" Wide="true" ShowConfirm="false" Busy="busy" Title="بازنشانی رمز نمونه" CancelText="بستن" OnClose="CloseReset">
+<ConfirmationDialog Open="@(resetTarget is not null)" Wide="true" ShowConfirm="false" Busy="busy" Title="بازنشانی رمز " CancelText="بستن" OnClose="CloseReset">
     <ChildContent>
         <p>@resetTarget?.DisplayName</p>
         <StatusMessage Message="@resetMessage" IsError="true" />
         @if (resetConfirm)
         {
-            <p>بازنشانی رمز این حساب نمونه را تأیید می‌کنید؟ نقش، وضعیت فعالیت و سابقه حفظ می‌شوند.</p>
+            <p>بازنشانی رمز این حساب را تأیید می‌کنید؟ نقش، وضعیت فعالیت و سابقه حفظ می‌شوند.</p>
             <button type="button" class="btn btn-primary" disabled="@busy" @onclick="ResetPassword">تأیید بازنشانی</button>
             <button type="button" class="btn btn-secondary" @onclick="() => resetConfirm = false">بازگشت</button>
         }
         else
         {
             <EditForm Model="this" FormName="course-reset-password" OnSubmit="() => resetConfirm = true">
-                <label for="reset-password" class="form-label">رمز جدید نمونه</label><InputText id="reset-password" type="password" class="form-control" @bind-Value="resetPassword" autocomplete="off" maxlength="100" /><PasswordVisibilityToggle InputId="reset-password" />
+                <label for="reset-password" class="form-label">رمز جدید</label><InputText id="reset-password" type="password" class="form-control" @bind-Value="resetPassword" autocomplete="off" maxlength="100" /><PasswordVisibilityToggle InputId="reset-password" />
                 <label for="reset-confirmation" class="form-label">تکرار رمز جدید</label><InputText id="reset-confirmation" type="password" class="form-control" @bind-Value="resetConfirmation" autocomplete="off" maxlength="100" />
-                <p class="text-muted">از رمز واقعی استفاده نکنید. رمز جدید باید ۶ تا ۱۰۰ نویسه و متفاوت از نام کاربری باشد.</p>
+                <p class="text-muted">رمز جدید باید ۶ تا ۱۰۰ نویسه و متفاوت از نام کاربری باشد.</p>
                 <button type="submit" class="btn btn-primary mt-3">بررسی و تأیید</button>
             </EditForm>
         }
     </ChildContent>
 </ConfirmationDialog>
 <section class="mt-4"><h2 class="h5">رویدادهای اخیر حساب‌های در دسترس</h2><p>سوابق پیشین حفظ می‌شوند و هیچ رمزی در رویدادها ثبت نمی‌شود.</p>
-    <div class="responsive-table"><table class="table"><thead><tr><th>رویداد</th><th>حساب نمونه</th><th>تاریخ شمسی</th></tr></thead><tbody>
+    <div class="responsive-table"><table class="table"><thead><tr><th>رویداد</th><th>حساب</th><th>تاریخ شمسی</th></tr></thead><tbody>
     @foreach (var entry in Accounts.RecentEvents())
     { <tr><td>@CourseAccountText.Event(entry.Kind)</td><td>@TargetName(entry.TargetId)</td><td>@PersianDateFormatter.FormatTehran(entry.OccurredAtUtc)</td></tr> }
     </tbody></table></div>
@@ -154,5 +154,5 @@ else
         }
         finally { busy = false; }
     }
-    private string TargetName(Guid id) => Accounts.Samples.SingleOrDefault(x => x.Id == id)?.DisplayName ?? "حساب نمونه";
+    private string TargetName(Guid id) => Accounts.Samples.SingleOrDefault(x => x.Id == id)?.DisplayName ?? "حساب ";
 }

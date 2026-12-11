@@ -1,16 +1,16 @@
 @page "/admin/employees/import"
 @inject CourseMemberService Members
 @inject ICourseMemberWorkbook Workbook
-<PageTitle>ورود گروهی اعضای نمونه</PageTitle>
-<div class="employee-page"><h1>ورود گروهی اعضای نمونه</h1><p><a href="admin/employees">بازگشت به فهرست اعضا</a></p>
+<PageTitle>ورود گروهی اعضا</PageTitle>
+<div class="employee-page"><h1>ورود گروهی اعضا</h1><p><a href="admin/employees">بازگشت به فهرست اعضا</a></p>
     <section class="form-card"><h2 class="h5">۱. دریافت و تکمیل فایل الگو</h2>
         <p>سرستون‌ها و ترتیب آن‌ها را حفظ کنید. فقط برگهٔ اول خوانده می‌شود؛ حداکثر ۲۵ ردیف و ۲ مگابایت. فرمول و ماکرو مجاز نیست. برای حفظ صفرهای اول کد، ستون را متنی نگه دارید.</p>
-        <a class="btn btn-outline-primary" download="members-template.xlsx" href="@template">دریافت الگوی اکسل با یک ردیف ساختگی</a>
+        <a class="btn btn-outline-primary" download="members-template.xlsx" href="@template">دریافت الگوی اکسل</a>
         <dl class="profile-grid mt-3"><div><dt>ستون‌های اصلی</dt><dd>PersonnelCode: کد پرسنلی، FirstName: نام، LastName: نام خانوادگی، UserName: نام کاربری، Email: ایمیل اختیاری</dd></div><div><dt>ستون‌های تکمیلی</dt><dd>MembershipYear / MembershipMonth / MembershipDay: تاریخ شمسی، InitialShareRials: سهم ریالی، OpeningBalanceRials: پیشنهاد موجودی ریالی</dd></div></dl>
         <p>نام، نام خانوادگی و نام کاربری الزامی‌اند. کد پرسنلی @(Members.PersonnelCodeRequired ? "الزامی" : "اختیاری") است. تاریخ باید کامل یا کاملاً خالی باشد. سهم خالی، مقدار پیش‌فرض می‌گیرد؛ موجودی خالی یا صفر پیشنهاد ایجاد نمی‌کند.</p>
         <p>پروندهٔ موجود فقط با شناسه‌های هماهنگ و بدون بازنویسی نام، نام کاربری، سهم و اطلاعات ثبت‌شده تکمیل می‌شود.</p>
     </section>
-    <section class="form-card"><h2 class="h5">۲. ساخت پیش‌نمایش</h2><label for="member-workbook">فایل اکسل ساختگی</label><InputFile id="member-workbook" OnChange="Preview" accept=".xlsx" disabled="@busy" /><p>انتخاب فایل هنوز هیچ عضوی ثبت نمی‌کند.</p></section>
+    <section class="form-card"><h2 class="h5">۲. ساخت پیش‌نمایش</h2><label for="member-workbook">فایل اکسل</label><InputFile id="member-workbook" OnChange="Preview" accept=".xlsx" disabled="@busy" /><p>انتخاب فایل هنوز هیچ عضوی ثبت نمی‌کند.</p></section>
     <StatusMessage Message="@message" IsError="@error" />
     @if (Members.PreviewRows.Count > 0)
     {
@@ -39,7 +39,7 @@
         </section>
     }
 </div>
-<ConfirmationDialog Open="confirming" Title="تأیید ورود گروهی" ConfirmText="ثبت در نشست نمونه" CancelText="بازگشت" OnConfirm="Confirm" OnClose="() => confirming = false"><p>همهٔ ردیف‌ها دوباره بررسی و سپس در داده‌های همان نشست ثبت می‌شوند.</p></ConfirmationDialog>
+<ConfirmationDialog Open="confirming" Title="تأیید ورود گروهی" ConfirmText="ثبت اعضا " CancelText="بازگشت" OnConfirm="Confirm" OnClose="() => confirming = false"><p>همهٔ ردیف‌ها دوباره بررسی و سپس ثبت می‌شوند.</p></ConfirmationDialog>
 @code {
     private string template = "", message = "";
     private bool busy, error, confirming;

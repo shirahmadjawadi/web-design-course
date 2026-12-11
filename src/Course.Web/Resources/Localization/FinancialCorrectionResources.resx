@@ -1,58 +1,168 @@
 <?xml version="1.0" encoding="utf-8"?>
 <root>
-  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
-  <resheader name="version"><value>2.0</value></resheader>
-  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
-  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
-  <data name="Title" xml:space="preserve"><value>اصلاح پرداخت‌ها</value></data>
-  <data name="History" xml:space="preserve"><value>تاریخچه اصلاحات مالی</value></data>
-  <data name="Search" xml:space="preserve"><value>جست‌وجو</value></data>
-  <data name="Employee" xml:space="preserve"><value>کارمند</value></data>
-  <data name="Kind" xml:space="preserve"><value>نوع پرداخت</value></data>
-  <data name="Amount" xml:space="preserve"><value>مبلغ (ریال)</value></data>
-  <data name="Date" xml:space="preserve"><value>تاریخ</value></data>
-  <data name="Details" xml:space="preserve"><value>جزئیات</value></data>
-  <data name="Correct" xml:space="preserve"><value>اصلاح</value></data>
-  <data name="Reason" xml:space="preserve"><value>دلیل اصلاح</value></data>
-  <data name="ReasonHelp" xml:space="preserve"><value>دلیل الزامی است و حداکثر ۱۰۰۰ حرف دارد.</value></data>
-  <data name="Confirm" xml:space="preserve"><value>تأیید می‌کنم کل این پرداخت برگردانده شود. این اصلاح بعداً قابل ویرایش نیست.</value></data>
-  <data name="Submit" xml:space="preserve"><value>ثبت برگشت پرداخت</value></data>
-  <data name="Saved" xml:space="preserve"><value>اصلاح مالی با موفقیت ثبت شد.</value></data>
-  <data name="Conflict" xml:space="preserve"><value>این پرداخت قبلاً اصلاح شده یا اطلاعات آن تغییر کرده است. صفحه را تازه کنید و دوباره بررسی کنید.</value></data>
-  <data name="Blocked" xml:space="preserve"><value>پس از این پرداخت، درخواست یا وام دیگری ثبت شده است. ابتدا وضعیت آن را مشخص کنید.</value></data>
-  <data name="Invalid" xml:space="preserve"><value>اطلاعات اصلاح معتبر نیست.</value></data>
-  <data name="NotFound" xml:space="preserve"><value>پرداختی که بتوان آن را اصلاح کرد پیدا نشد.</value></data>
-  <data name="Empty" xml:space="preserve"><value>موردی یافت نشد.</value></data>
-  <data name="PaidContribution" xml:space="preserve"><value>سهم ماهانه پرداخت‌شده</value></data>
-  <data name="LateContribution" xml:space="preserve"><value>پرداخت با تأخیر سهم</value></data>
-  <data name="BatchInstallmentPayment" xml:space="preserve"><value>پرداخت قسط در بررسی و ثبت ماهانه</value></data>
-  <data name="LateInstallmentPayment" xml:space="preserve"><value>پرداخت با تأخیر قسط</value></data>
-  <data name="Reopened" xml:space="preserve"><value>وام تسویه‌شده دوباره فعال شد.</value></data>
-  <data name="FinancialAdmin" xml:space="preserve"><value>مدیر مالی</value></data>
-  <data name="Reference" xml:space="preserve"><value>شماره پیگیری</value></data>
-  <data name="Back" xml:space="preserve"><value>بازگشت</value></data>
-  <data name="FinancialCorrectionsNavTitle" xml:space="preserve"><value>اصلاحات مالی</value></data>
-<data name="ActivityTitle" xml:space="preserve"><value>گزارش فعالیت‌های مالی</value></data>
-<data name="ExportExcel" xml:space="preserve"><value>دریافت گزارش اکسل</value></data>
-<data name="Actor" xml:space="preserve"><value>ثبت‌کننده</value></data>
-<data name="ActivityActorUnavailable" xml:space="preserve"><value>ثبت‌کنندهٔ نامشخص</value></data>
-<data name="ActivitySuperAdmin" xml:space="preserve"><value>سوپرادمین</value></data>
-<data name="ActivityFundAdmin" xml:space="preserve"><value>مدیر صندوق</value></data>
-<data name="ActivityFinancialAdmin" xml:space="preserve"><value>مدیر مالی</value></data>
-<data name="ActivityMember" xml:space="preserve"><value>عضو صندوق</value></data>
-<data name="ActivityRecorded" xml:space="preserve"><value>ثبت فعالیت</value></data>
-<data name="ActivityCatalog" xml:space="preserve"><value>ثبت یا ویرایش مشخصات کالا</value></data>
-<data name="ActivityCodeCredit" xml:space="preserve"><value>افزایش موجودی</value></data>
-<data name="ActivityCodeDebit" xml:space="preserve"><value>کاهش موجودی</value></data>
-<data name="ActivityCodeApproved" xml:space="preserve"><value>تأییدشده</value></data>
-<data name="ActivityCodeRejected" xml:space="preserve"><value>ردشده</value></data>
-<data name="ActivityCodeCancelled" xml:space="preserve"><value>لغوشده</value></data>
-<data name="ActivityCodePending" xml:space="preserve"><value>در انتظار بررسی</value></data>
-<data name="ActivityCodeWithdrawn" xml:space="preserve"><value>انصراف</value></data>
-<data name="ActivityCodeCancellationRequested" xml:space="preserve"><value>درخواست لغو</value></data>
-<data name="ActivityCodeCancellationAccepted" xml:space="preserve"><value>پذیرش لغو</value></data>
-<data name="ActivityCodeCancellationRejected" xml:space="preserve"><value>رد لغو</value></data>
-<data name="ActivityCodeDisbursed" xml:space="preserve"><value>پرداخت وام</value></data>
-<data name="ActivityCodeStock" xml:space="preserve"><value>تغییر موجودی کالا</value></data>
-<data name="ActivityCodeReserved" xml:space="preserve"><value>ثبت سفارش و رزرو کالا</value></data>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
+  </resheader>
+  <data name="Title" xml:space="preserve">
+    <value>اصلاح پرداخت‌ها</value>
+  </data>
+  <data name="Search" xml:space="preserve">
+    <value>جست‌وجو</value>
+  </data>
+  <data name="Employee" xml:space="preserve">
+    <value>کارمند</value>
+  </data>
+  <data name="Kind" xml:space="preserve">
+    <value>نوع پرداخت</value>
+  </data>
+  <data name="Amount" xml:space="preserve">
+    <value>مبلغ (ریال)</value>
+  </data>
+  <data name="Date" xml:space="preserve">
+    <value>تاریخ</value>
+  </data>
+  <data name="Details" xml:space="preserve">
+    <value>جزئیات</value>
+  </data>
+  <data name="Correct" xml:space="preserve">
+    <value>اصلاح</value>
+  </data>
+  <data name="Reason" xml:space="preserve">
+    <value>دلیل اصلاح</value>
+  </data>
+  <data name="ReasonHelp" xml:space="preserve">
+    <value>دلیل الزامی است و حداکثر ۱۰۰۰ حرف دارد.</value>
+  </data>
+  <data name="Confirm" xml:space="preserve">
+    <value>تأیید می‌کنم کل این پرداخت برگردانده شود. این اصلاح بعداً قابل ویرایش نیست.</value>
+  </data>
+  <data name="Submit" xml:space="preserve">
+    <value>ثبت برگشت پرداخت</value>
+  </data>
+  <data name="Saved" xml:space="preserve">
+    <value>اصلاح مالی با موفقیت ثبت شد.</value>
+  </data>
+  <data name="Conflict" xml:space="preserve">
+    <value>این پرداخت قبلاً اصلاح شده یا اطلاعات آن تغییر کرده است. صفحه را تازه کنید و دوباره بررسی کنید.</value>
+  </data>
+  <data name="Blocked" xml:space="preserve">
+    <value>پس از این پرداخت، درخواست یا وام دیگری ثبت شده است. ابتدا وضعیت آن را مشخص کنید.</value>
+  </data>
+  <data name="Invalid" xml:space="preserve">
+    <value>اطلاعات اصلاح معتبر نیست.</value>
+  </data>
+  <data name="NotFound" xml:space="preserve">
+    <value>پرداختی که بتوان آن را اصلاح کرد پیدا نشد.</value>
+  </data>
+  <data name="Empty" xml:space="preserve">
+    <value>موردی یافت نشد.</value>
+  </data>
+  <data name="PaidContribution" xml:space="preserve">
+    <value>سهم ماهانه پرداخت‌شده</value>
+  </data>
+  <data name="LateContribution" xml:space="preserve">
+    <value>پرداخت با تأخیر سهم</value>
+  </data>
+  <data name="BatchInstallmentPayment" xml:space="preserve">
+    <value>پرداخت قسط در بررسی و ثبت ماهانه</value>
+  </data>
+  <data name="LateInstallmentPayment" xml:space="preserve">
+    <value>پرداخت با تأخیر قسط</value>
+  </data>
+  <data name="Reopened" xml:space="preserve">
+    <value>وام تسویه‌شده دوباره فعال شد.</value>
+  </data>
+  <data name="FinancialAdmin" xml:space="preserve">
+    <value>مدیر مالی</value>
+  </data>
+  <data name="Reference" xml:space="preserve">
+    <value>شماره پیگیری</value>
+  </data>
+  <data name="Back" xml:space="preserve">
+    <value>بازگشت</value>
+  </data>
+  <data name="ExportExcel" xml:space="preserve">
+    <value>دریافت گزارش اکسل</value>
+  </data>
+  <data name="Actor" xml:space="preserve">
+    <value>ثبت‌کننده</value>
+  </data>
+  <data name="ActivityActorUnavailable" xml:space="preserve">
+    <value>ثبت‌کنندهٔ نامشخص</value>
+  </data>
+  <data name="ActivitySuperAdmin" xml:space="preserve">
+    <value>سوپرادمین</value>
+  </data>
+  <data name="ActivityFundAdmin" xml:space="preserve">
+    <value>مدیر صندوق</value>
+  </data>
+  <data name="ActivityFinancialAdmin" xml:space="preserve">
+    <value>مدیر مالی</value>
+  </data>
+  <data name="ActivityMember" xml:space="preserve">
+    <value>عضو صندوق</value>
+  </data>
+  <data name="ActivityRecorded" xml:space="preserve">
+    <value>ثبت فعالیت</value>
+  </data>
+  <data name="ActivityCatalog" xml:space="preserve">
+    <value>ثبت یا ویرایش مشخصات کالا</value>
+  </data>
+  <data name="ActivityCodeCredit" xml:space="preserve">
+    <value>افزایش موجودی</value>
+  </data>
+  <data name="ActivityCodeDebit" xml:space="preserve">
+    <value>کاهش موجودی</value>
+  </data>
+  <data name="ActivityCodeApproved" xml:space="preserve">
+    <value>تأییدشده</value>
+  </data>
+  <data name="ActivityCodeRejected" xml:space="preserve">
+    <value>ردشده</value>
+  </data>
+  <data name="ActivityCodeCancelled" xml:space="preserve">
+    <value>لغوشده</value>
+  </data>
+  <data name="ActivityCodePending" xml:space="preserve">
+    <value>در انتظار بررسی</value>
+  </data>
+  <data name="ActivityCodeWithdrawn" xml:space="preserve">
+    <value>انصراف</value>
+  </data>
+  <data name="ActivityCodeCancellationRequested" xml:space="preserve">
+    <value>درخواست لغو</value>
+  </data>
+  <data name="ActivityCodeCancellationAccepted" xml:space="preserve">
+    <value>پذیرش لغو</value>
+  </data>
+  <data name="ActivityCodeCancellationRejected" xml:space="preserve">
+    <value>رد لغو</value>
+  </data>
+  <data name="ActivityCodeDisbursed" xml:space="preserve">
+    <value>پرداخت وام</value>
+  </data>
+  <data name="ActivityCodeStock" xml:space="preserve">
+    <value>تغییر موجودی کالا</value>
+  </data>
+  <data name="ActivityCodeReserved" xml:space="preserve">
+    <value>ثبت سفارش و رزرو کالا</value>
+  </data>
+  <data name="History" xml:space="preserve">
+    <value>تاریخچه اصلاحات مالی</value>
+  </data>
+  <data name="FinancialCorrectionsNavTitle" xml:space="preserve">
+    <value>اصلاحات مالی</value>
+  </data>
+  <data name="ActivityTitle" xml:space="preserve">
+    <value>گزارش فعالیت‌های مالی</value>
+  </data>
 </root>

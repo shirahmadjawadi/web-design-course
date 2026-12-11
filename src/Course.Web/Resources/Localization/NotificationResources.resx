@@ -1,17 +1,138 @@
-<?xml version="1.0" encoding="utf-8"?><root>
-<resheader name="resmimetype"><value>text/microsoft-resx</value></resheader><resheader name="version"><value>2.0</value></resheader><resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader><resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
-<data name="Dashboard" xml:space="preserve"><value>داشبورد</value></data><data name="Notifications" xml:space="preserve"><value>اعلان‌ها / پیگیری</value></data><data name="MyProfile" xml:space="preserve"><value>مشخصات من</value></data><data name="Account" xml:space="preserve"><value>تنظیمات حساب</value></data>
-<data name="DashboardTitle" xml:space="preserve"><value>داشبورد کارمند</value></data><data name="CurrentShare" xml:space="preserve"><value>سهم ماهانه جاری</value></data><data name="ScheduledShare" xml:space="preserve"><value>سهم زمان‌بندی‌شده</value></data><data name="ContributionBalance" xml:space="preserve"><value>مانده سهم پرداخت‌شده</value></data><data name="LatestContribution" xml:space="preserve"><value>آخرین وضعیت پرداخت سهم</value></data><data name="PendingRequest" xml:space="preserve"><value>درخواست تغییر در انتظار بررسی است.</value></data><data name="Unavailable" xml:space="preserve"><value>اطلاعاتی ثبت نشده است.</value></data><data name="UnreadCount" xml:space="preserve"><value>اعلان خوانده‌نشده</value></data>
-<data name="NotificationsTitle" xml:space="preserve"><value>اعلان‌ها و پیگیری</value></data><data name="All" xml:space="preserve"><value>همه</value></data><data name="Unread" xml:space="preserve"><value>خوانده‌نشده</value></data><data name="Read" xml:space="preserve"><value>خوانده‌شده</value></data><data name="Open" xml:space="preserve"><value>مشاهده</value></data><data name="NoNotifications" xml:space="preserve"><value>اعلانی وجود ندارد.</value></data><data name="New" xml:space="preserve"><value>جدید</value></data><data name="Previous" xml:space="preserve"><value>صفحه قبل</value></data><data name="Next" xml:space="preserve"><value>صفحه بعد</value></data>
-<data name="UnpaidMonthlyContribution" xml:space="preserve"><value>سهم ماهانه این دوره پرداخت‌نشده ثبت شد.</value></data><data name="MonthlyShareChangeApproved" xml:space="preserve"><value>درخواست تغییر سهم ماهانه تأیید شد.</value></data><data name="MonthlyShareChangeRejected" xml:space="preserve"><value>درخواست تغییر سهم ماهانه رد شد.</value></data><data name="Rials" xml:space="preserve"><value>ریال</value></data><data name="Effective" xml:space="preserve"><value>تاریخ اثر</value></data>
-<data name="Paid" xml:space="preserve"><value>پرداخت‌شده</value></data><data name="Unpaid" xml:space="preserve"><value>پرداخت‌نشده</value></data>
-<data name="LoanRequestFundAdminMessage" xml:space="preserve"><value>پیام جدیدی درباره درخواست وام شما ثبت شد.</value></data><data name="LoanRequestApproved" xml:space="preserve"><value>درخواست وام برای پرداخت آتی تأیید شد؛ هنوز پرداخت نشده است.</value></data><data name="LoanRequestRejected" xml:space="preserve"><value>درخواست وام رد شد.</value></data><data name="LoanCancellationAccepted" xml:space="preserve"><value>درخواست لغو پذیرفته شد.</value></data><data name="LoanCancellationRejected" xml:space="preserve"><value>درخواست لغو رد شد و درخواست وام تأییدشده باقی ماند.</value></data>
-  <data name="LoanDisbursed" xml:space="preserve"><value>وام تأییدشده پرداخت و برنامه اقساط آن ثبت شد</value></data>
-  <data name="ManualBalanceAdjustment" xml:space="preserve"><value>یک اصلاح دستی در موجودی شما ثبت شد.</value></data>
-<data name="FundCharterChanged" xml:space="preserve"><value>نسخهٔ جاری اساسنامهٔ صندوق تغییر کرد.</value></data>
-<data name="FundRegulationsChanged" xml:space="preserve"><value>نسخهٔ جاری آیین‌نامهٔ صندوق تغییر کرد.</value></data>
-<data name="CurrentDocumentNotice" xml:space="preserve"><value>این پیوند نسخهٔ جاری سند را دریافت می‌کند؛ ممکن است سند پس از این اعلان دوباره تغییر کرده باشد.</value></data>
-<data name="DownloadCurrentDocument" xml:space="preserve"><value>دریافت نسخهٔ جاری سند</value></data>
-<data name="DocumentUnavailable" xml:space="preserve"><value>سند در دسترس نیست.</value></data>
-  <data name="DashboardBalance" xml:space="preserve"><value>موجودی</value></data>
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
+  </resheader>
+  <data name="Account" xml:space="preserve">
+    <value>تنظیمات حساب</value>
+  </data>
+  <data name="DashboardTitle" xml:space="preserve">
+    <value>داشبورد کارمند</value>
+  </data>
+  <data name="CurrentShare" xml:space="preserve">
+    <value>سهم ماهانه جاری</value>
+  </data>
+  <data name="ScheduledShare" xml:space="preserve">
+    <value>سهم زمان‌بندی‌شده</value>
+  </data>
+  <data name="ContributionBalance" xml:space="preserve">
+    <value>مانده سهم پرداخت‌شده</value>
+  </data>
+  <data name="LatestContribution" xml:space="preserve">
+    <value>آخرین وضعیت پرداخت سهم</value>
+  </data>
+  <data name="PendingRequest" xml:space="preserve">
+    <value>درخواست تغییر در انتظار بررسی است.</value>
+  </data>
+  <data name="Unavailable" xml:space="preserve">
+    <value>اطلاعاتی ثبت نشده است.</value>
+  </data>
+  <data name="UnreadCount" xml:space="preserve">
+    <value>اعلان خوانده‌نشده</value>
+  </data>
+  <data name="NotificationsTitle" xml:space="preserve">
+    <value>اعلان‌ها و پیگیری</value>
+  </data>
+  <data name="All" xml:space="preserve">
+    <value>همه</value>
+  </data>
+  <data name="Unread" xml:space="preserve">
+    <value>خوانده‌نشده</value>
+  </data>
+  <data name="Read" xml:space="preserve">
+    <value>خوانده‌شده</value>
+  </data>
+  <data name="Open" xml:space="preserve">
+    <value>مشاهده</value>
+  </data>
+  <data name="NoNotifications" xml:space="preserve">
+    <value>اعلانی وجود ندارد.</value>
+  </data>
+  <data name="New" xml:space="preserve">
+    <value>جدید</value>
+  </data>
+  <data name="Previous" xml:space="preserve">
+    <value>صفحه قبل</value>
+  </data>
+  <data name="Next" xml:space="preserve">
+    <value>صفحه بعد</value>
+  </data>
+  <data name="UnpaidMonthlyContribution" xml:space="preserve">
+    <value>سهم ماهانه این دوره پرداخت‌نشده ثبت شد.</value>
+  </data>
+  <data name="MonthlyShareChangeApproved" xml:space="preserve">
+    <value>درخواست تغییر سهم ماهانه تأیید شد.</value>
+  </data>
+  <data name="MonthlyShareChangeRejected" xml:space="preserve">
+    <value>درخواست تغییر سهم ماهانه رد شد.</value>
+  </data>
+  <data name="Rials" xml:space="preserve">
+    <value>ریال</value>
+  </data>
+  <data name="Effective" xml:space="preserve">
+    <value>تاریخ اثر</value>
+  </data>
+  <data name="Paid" xml:space="preserve">
+    <value>پرداخت‌شده</value>
+  </data>
+  <data name="Unpaid" xml:space="preserve">
+    <value>پرداخت‌نشده</value>
+  </data>
+  <data name="LoanRequestFundAdminMessage" xml:space="preserve">
+    <value>پیام جدیدی درباره درخواست وام شما ثبت شد.</value>
+  </data>
+  <data name="LoanRequestApproved" xml:space="preserve">
+    <value>درخواست وام برای پرداخت آتی تأیید شد؛ هنوز پرداخت نشده است.</value>
+  </data>
+  <data name="LoanRequestRejected" xml:space="preserve">
+    <value>درخواست وام رد شد.</value>
+  </data>
+  <data name="LoanCancellationAccepted" xml:space="preserve">
+    <value>درخواست لغو پذیرفته شد.</value>
+  </data>
+  <data name="LoanCancellationRejected" xml:space="preserve">
+    <value>درخواست لغو رد شد و درخواست وام تأییدشده باقی ماند.</value>
+  </data>
+  <data name="LoanDisbursed" xml:space="preserve">
+    <value>وام تأییدشده پرداخت و برنامه اقساط آن ثبت شد</value>
+  </data>
+  <data name="ManualBalanceAdjustment" xml:space="preserve">
+    <value>یک اصلاح دستی در موجودی شما ثبت شد.</value>
+  </data>
+  <data name="FundCharterChanged" xml:space="preserve">
+    <value>نسخهٔ جاری اساسنامهٔ صندوق تغییر کرد.</value>
+  </data>
+  <data name="FundRegulationsChanged" xml:space="preserve">
+    <value>نسخهٔ جاری آیین‌نامهٔ صندوق تغییر کرد.</value>
+  </data>
+  <data name="CurrentDocumentNotice" xml:space="preserve">
+    <value>این پیوند نسخهٔ جاری سند را دریافت می‌کند؛ ممکن است سند پس از این اعلان دوباره تغییر کرده باشد.</value>
+  </data>
+  <data name="DownloadCurrentDocument" xml:space="preserve">
+    <value>دریافت نسخهٔ جاری سند</value>
+  </data>
+  <data name="DocumentUnavailable" xml:space="preserve">
+    <value>سند در دسترس نیست.</value>
+  </data>
+  <data name="DashboardBalance" xml:space="preserve">
+    <value>موجودی</value>
+  </data>
+  <data name="Dashboard" xml:space="preserve">
+    <value>داشبورد</value>
+  </data>
+  <data name="Notifications" xml:space="preserve">
+    <value>اعلان‌ها / پیگیری</value>
+  </data>
+  <data name="MyProfile" xml:space="preserve">
+    <value>مشخصات من</value>
+  </data>
 </root>

@@ -44,7 +44,7 @@ public sealed partial class CourseLoanService
         data.Reviews.Add(new(Guid.NewGuid(),year,month,decisions,accounts.Current!.Id,now));
         foreach(var row in draft.Items.Where(x=>states[x.Id]))data.Receipts.Add(new(Guid.NewGuid(),row.Id,row.AmountRials,"Batch",accounts.Current.Id,now));
         foreach(var loanId in draft.Items.Select(x=>x.LoanId).Distinct()){openedReviewLoans.Remove(loanId);SettleIfPaid(loanId);}
-        return new(true,"دورهٔ اقساط در دادهٔ نمونه ثبت شد؛ تصمیم‌های قبلی حفظ شدند.");
+        return new(true,"دورهٔ اقساط ثبت شد؛ تصمیم‌های قبلی حفظ شدند.");
     }
     public IReadOnlyList<InstallmentRow> UnpaidInstallments=>!CanDisburse?[]:data.Installments.Where(x=>!IsPaid(x.Id)&&x.DueDate<=Today&&data.Reviews.Any(r=>r.Decisions.Any(d=>d.InstallmentId==x.Id))).Select(x=>InstallmentView(EffectiveInstallments(x.LoanId).Single(i=>i.Id==x.Id))).ToArray();
     public ShareResult ReceiveInstallment(Guid id,long expectedAmount,bool confirmed)
@@ -65,7 +65,7 @@ public sealed partial class CourseLoanService
     public LegacyLoanPage? LegacyPage(Guid memberId)
     {
         if(!CanImportLegacy||members.Members.SingleOrDefault(x=>x.Id==memberId) is not {} member)return null;
-        var loans=data.Disbursements.Where(x=>x.MemberId==memberId&&data.LegacyOpenings.Any(o=>o.LoanId==x.Id)).Select(x=>new LegacyLoanRow(x.Id,data.Lifecycle.Last(l=>l.LoanId==x.Id).Kind=="Disbursed"?"Active":"Settled",x.PrincipalRials,data.LegacyOpenings.Single(o=>o.LoanId==x.Id).OpeningRemainingRials,RemainingPrincipal(x.Id),EffectiveInstallments(x.Id).Count(i=>!IsPaid(i.Id)),data.Revisions.Count(r=>r.LoanId==x.Id),EffectiveInstallments(x.Id).Select(InstallmentView).ToArray(),data.Revisions.Where(r=>r.LoanId==x.Id).Select(r=>new LegacyHistory(r.Number,r.OccurredAtUtc,"مدیر نمونه",r.Reason,r.Amounts.Select(a=>a.AmountRials).ToArray())).ToArray())).ToArray();
+        var loans=data.Disbursements.Where(x=>x.MemberId==memberId&&data.LegacyOpenings.Any(o=>o.LoanId==x.Id)).Select(x=>new LegacyLoanRow(x.Id,data.Lifecycle.Last(l=>l.LoanId==x.Id).Kind=="Disbursed"?"Active":"Settled",x.PrincipalRials,data.LegacyOpenings.Single(o=>o.LoanId==x.Id).OpeningRemainingRials,RemainingPrincipal(x.Id),EffectiveInstallments(x.Id).Count(i=>!IsPaid(i.Id)),data.Revisions.Count(r=>r.LoanId==x.Id),EffectiveInstallments(x.Id).Select(InstallmentView).ToArray(),data.Revisions.Where(r=>r.LoanId==x.Id).Select(r=>new LegacyHistory(r.Number,r.OccurredAtUtc,"مدیر ",r.Reason,r.Amounts.Select(a=>a.AmountRials).ToArray())).ToArray())).ToArray();
         return new($"{member.FirstName} {member.LastName}",loans,HasActiveLoan(memberId),data.Requests.Any(x=>x.MemberId==memberId&&Status(x.Id) is "PendingReview" or "Approved" or "CancellationRequested"));
     }
     public ShareResult ImportLegacy(Guid memberId,long principal,int originalCount,long remaining,DateOnly disbursed,DateOnly firstDue,IReadOnlyList<long> amounts,string reason,string? reference,bool confirmed)
@@ -80,7 +80,7 @@ public sealed partial class CourseLoanService
         data.Disbursements.Add(new(id,null,memberId,principal,originalCount,day,reference??"",accounts.Current!.Id,dateUtc));
         for(var i=0;i<amounts.Count;i++)data.Installments.Add(new(Guid.NewGuid(),id,originalCount-amounts.Count+i+1,amounts[i],DateOnly.FromDateTime(calendar.AddMonths(firstDue.ToDateTime(TimeOnly.MinValue),i))));
         data.LegacyOpenings.Add(new(id,principal-remaining,originalCount-amounts.Count,remaining,reason.Trim(),accounts.Current.Id,now));data.Lifecycle.Add(new(Guid.NewGuid(),id,memberId,"Disbursed",data.Policy.WaitingMonths,now));
-        return new(true,"وام قدیمی نمونه با مانده و سوابق افتتاحیه ثبت شد؛ دریافت یا پرداخت تاریخی جعل نشد.");
+        return new(true,"وام قدیمی با مانده و سوابق افتتاحیه ثبت شد.");
     }
     public ShareResult ReviseLegacy(Guid loanId,int expectedVersion,IReadOnlyDictionary<Guid,long> amounts,string reason)
     {

@@ -8,7 +8,7 @@
     @if (current is null) { <p role="status">سند جاری در دسترس نیست.</p> }
     else
     {
-        <p>این نسخهٔ جاری سند نمونه است.</p>
+        <p>این نسخهٔ جاری سند است.</p>
         <p>تاریخ انتشار: @PersianDateFormatter.FormatTehran(current.UploadedAtUtc)</p>
         <a class="btn btn-primary" href="@($"/documents/{Kind}")">دریافت نسخهٔ جاری PDF</a>
     }
@@ -20,7 +20,7 @@
     private DocumentVersionView? current;
     protected override async Task OnParametersSetAsync()
     {
-        title = Kind switch { OfficialDocumentKind.FundCharter => "اساسنامهٔ نمونه", OfficialDocumentKind.FundRegulations => "مقررات نمونه", _ => "سند نامعتبر" };
+        title = Kind switch { OfficialDocumentKind.FundCharter => "اساسنامهٔ ", OfficialDocumentKind.FundRegulations => "مقررات ", _ => "سند نامعتبر" };
         current = (await Service.CurrentDocumentsAsync()).SingleOrDefault(x => x.Kind == Kind);
     }
 }

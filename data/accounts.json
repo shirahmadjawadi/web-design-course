@@ -5,7 +5,7 @@
     {
       "id": "30000000-0000-0000-0000-000000000001",
       "employeeId": null,
-      "displayName": "مدیرکل نمونه",
+      "displayName": "مدیرکل",
       "userName": "admin.demo",
       "role": "SuperAdmin",
       "isActive": true,
@@ -19,7 +19,7 @@
     {
       "id": "30000000-0000-0000-0000-000000000002",
       "employeeId": null,
-      "displayName": "مدیر صندوق نمونه",
+      "displayName": "مدیر صندوق",
       "userName": "fund.demo",
       "role": "FundAdmin",
       "isActive": true,
@@ -33,7 +33,7 @@
     {
       "id": "30000000-0000-0000-0000-000000000003",
       "employeeId": null,
-      "displayName": "مدیر مالی نمونه",
+      "displayName": "مدیر مالی",
       "userName": "finance.demo",
       "role": "FinancialAdmin",
       "isActive": true,
@@ -47,7 +47,7 @@
     {
       "id": "30000000-0000-0000-0000-000000000004",
       "employeeId": "40000000-0000-0000-0000-000000000004",
-      "displayName": "عضو نمونهٔ یک",
+      "displayName": "علی رضایی",
       "userName": "member.one",
       "role": "Member",
       "isActive": true,
@@ -61,7 +61,7 @@
     {
       "id": "30000000-0000-0000-0000-000000000005",
       "employeeId": "40000000-0000-0000-0000-000000000005",
-      "displayName": "عضو نمونهٔ دو",
+      "displayName": "نگار احمدی",
       "userName": "member.two",
       "role": "Member",
       "isActive": true,
@@ -75,7 +75,7 @@
     {
       "id": "30000000-0000-0000-0000-000000000006",
       "employeeId": "40000000-0000-0000-0000-000000000006",
-      "displayName": "عضو غیرفعال نمونه",
+      "displayName": "رضا کریمی",
       "userName": "member.inactive",
       "role": "Member",
       "isActive": false,

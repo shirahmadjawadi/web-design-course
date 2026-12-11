@@ -7,7 +7,7 @@
 <PageTitle>@L["Title"]</PageTitle>
 <main dir="rtl" class="content px-3 px-md-4">
     <h1>@L["Title"]</h1>
-    <section class="card p-3"><h2 class="h5">موجودی نقدی نمونه</h2><p>@(position?.CashRials is {} balance?$"{balance:N0} ریال":"مبنای نقدی ثبت نشده است")</p></section>
+    <section class="card p-3"><h2 class="h5">موجودی نقدی</h2><p>@(position?.CashRials is {} balance?$"{balance:N0} ریال":"مبنای نقدی ثبت نشده است")</p></section>
     <HelpPanel><p>@L["OpeningHelp"]</p></HelpPanel>
     <EditForm Model="this" OnSubmit="SaveAsync" FormName="fund-cash-opening">
         <fieldset disabled="@(busy || !loaded)">

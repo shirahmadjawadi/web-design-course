@@ -83,7 +83,7 @@ assert get('/', 'untrusted.invalid')[0] == 400
 login = html.unescape(get('/Account/Login')[2].decode('utf-8'))
 login_fields = Links()
 login_fields.feed(login)
-assert 'login-username' in login_fields.inputs and 'نام کاربری نمونه' in login
+assert 'login-username' in login_fields.inputs and 'نام کاربری' in login
 assert 'maxlength="32"' in login
 home = html.unescape(get('/')[2].decode('utf-8'))
 assert 'ورود با نام کاربری' in home

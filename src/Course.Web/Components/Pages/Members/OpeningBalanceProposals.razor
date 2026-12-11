@@ -1,8 +1,8 @@
 @page "/financial-admin/opening-balance-proposals"
 @inject CourseMemberService Members
-<PageTitle>پیشنهادهای موجودی اولیهٔ نمونه</PageTitle>
+<PageTitle>پیشنهادهای موجودی اولیهٔ</PageTitle>
 @{ var proposals = Members.Proposals(search); }
-<div class="employee-page"><h1>پیشنهادهای موجودی اولیهٔ نمونه</h1><p>ثبت پیشنهاد به‌تنهایی موجودی نمی‌سازد. فقط تصمیم مدیر مالی در نمایش موجودی اولیهٔ تأییدشدهٔ نمونه اثر دارد.</p>
+<div class="employee-page"><h1>پیشنهادهای موجودی اولیهٔ</h1><p>ثبت پیشنهاد به‌تنهایی موجودی نمی‌سازد. فقط تصمیم مدیر مالی در نمایش موجودی اولیهٔ تأییدشدهٔ اثر دارد.</p>
     <SearchBox Id="opening-search" Label="جست‌وجوی عضو" Placeholder="نام یا کد پرسنلی" ButtonText="جست‌وجو" Value="@search" ValueChanged="v => search = v" OnSearch="() => { }" />
     <StatusMessage Message="@message?.Message" IsError="@(message is { Saved: false })" />
     @if (proposals.Count == 0) { <p class="empty-state">پیشنهادی پیدا نشد.</p> }
@@ -13,7 +13,7 @@
     }
     </tbody></table></div> }
 </div>
-<ConfirmationDialog Open="@(target is not null)" Title="ثبت تصمیم موجودی اولیه" ConfirmText="ثبت تصمیم نمونه" CancelText="بازگشت" OnConfirm="Decide" OnClose="() => target = null">
+<ConfirmationDialog Open="@(target is not null)" Title="ثبت تصمیم موجودی اولیه" ConfirmText="ثبت تصمیم " CancelText="بازگشت" OnConfirm="Decide" OnClose="() => target = null">
     @if (target is not null) { <p>@target.DisplayName — @target.Proposal.AmountRials.ToString("N0") ریال — @(approve ? "تأیید" : "رد")</p> }
     <label for="opening-reason">دلیل @(approve ? "(اختیاری)" : "*")</label><textarea id="opening-reason" class="form-control mb-3" @bind="reason" maxlength="1000"></textarea>
 </ConfirmationDialog>

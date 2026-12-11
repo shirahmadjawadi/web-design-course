@@ -16,3 +16,5 @@
 14. Check every selected file before its first commit, including resource strings, asset metadata, screenshots, example configuration and generated output. Exclude real hostnames, server paths, connection strings, credentials, employee/contact data and sensitive historical material. A private repository does not make these files acceptable.
 15. Use the `shirahmadjawadi/web-design-course` remote for this repository. Configure Git authorship and credentials locally for the selected course account; use its verified GitHub noreply address for public commits. Never copy or publish authentication material.
 16. The educational account identifier is `userName`, a canonical textual username. Keep UI, sample data, code, requirements, scenarios and public history consistent with this contract. Never introduce login aliases from contact or personnel data.
+
+17. Preserve the existing source UI and navigation. Copy and adapt the relevant frontend files; do not replace them with a custom shell or add demonstration badges, reset notices or an account picker. Describe JSON/session limits in documentation, not in application pages.

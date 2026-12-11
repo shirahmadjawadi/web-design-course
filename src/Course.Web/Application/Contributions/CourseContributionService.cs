@@ -69,7 +69,7 @@ public sealed class CourseContributionService(CourseContributionData data, Cours
         data.Finalizations.Add(new(Guid.NewGuid(), batchId, accounts.Current!.Id, time.GetUtcNow(),
             items.Select(x => new CourseContributionDecision(x.Id, decisions[x.Id])).ToArray()));
         foreach(var item in data.Items.Where(x=>x.BatchId==batchId))Notify(item.MemberId,"ثبت سهم ماهانه",decisions[item.Id]?"سهم ماه وصول شد.":"سهم ماه پرداخت نشده است.","employee/contributions");
-        return new(true, "دورهٔ نمونه نهایی شد؛ وضعیت‌های پرداخت و عدم پرداخت به سابقه افزوده شدند.");
+        return new(true, "دورهٔ نهایی شد؛ وضعیت‌های پرداخت و عدم پرداخت به سابقه افزوده شدند.");
     }
     public ShareResult ReceiveLate(Guid itemId, long expectedAmountRials)
     {

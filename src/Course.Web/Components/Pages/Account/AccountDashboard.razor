@@ -7,7 +7,7 @@
 @inject CourseCompletionService Finance
 @inject CourseLoanService Loans
 @inject CourseShareService Shares
-<PageTitle>پنل حساب نمونه</PageTitle>
+<PageTitle>پنل حساب</PageTitle>
 @if (Accounts.Current is { } user)
 {
     <section class="dashboard-welcome p-4 mb-4 rounded"><h1>پنل @CourseAccountText.Role(user.Role)</h1><p>@user.DisplayName</p></section>
@@ -18,7 +18,7 @@
         @if (Finance.CanReadFinance && Finance.Cash() is {} cash) {
             <section class="col-md-6"><div class="card p-3"><h2 class="h5">خلاصهٔ صندوق</h2><p>نقدینگی (ریال): @(cash.CashRials?.ToString("N0") ?? "مبنای نقدی ثبت نشده")</p><p>درخواست‌های وام در انتظار: @Accounts.PendingLoans</p><p>درخواست تغییر سهم: @Shares.PendingCount</p><a href="admin/financial-activity">فعالیت مالی</a><a href="financial-admin/payroll-summary">گزارش ماهانه</a></div></section>
         }
-        <section class="col-md-6"><div class="card p-3"><h2 class="h5">اطلاعات حساب</h2><dl><dt>نام کاربری نمونه</dt><dd class="ltr">@user.UserName</dd><dt>وضعیت</dt><dd>فعال</dd><dt>پذیرش مقررات</dt><dd>@(user.DocumentsAcceptedAtUtc is { } date ? PersianDateFormatter.FormatTehran(date) : "ثبت نشده")</dd></dl><a href="Account/Manage/ChangePassword">تغییر رمز نمونه</a></div></section>
+        <section class="col-md-6"><div class="card p-3"><h2 class="h5">اطلاعات حساب</h2><dl><dt>نام کاربری</dt><dd class="ltr">@user.UserName</dd><dt>وضعیت</dt><dd>فعال</dd><dt>پذیرش مقررات</dt><dd>@(user.DocumentsAcceptedAtUtc is { } date ? PersianDateFormatter.FormatTehran(date) : "ثبت نشده")</dd></dl><a href="Account/Manage/ChangePassword">تغییر رمز</a></div></section>
         @if (Accounts.CanManageAccounts)
         {
             <section class="col-md-6"><div class="card p-3"><h2 class="h5">حساب‌های در دسترس</h2><p>@Accounts.List(null, 1).TotalCount حساب</p><a href="super-admin/users">مدیریت حساب‌ها</a></div></section>

@@ -48,7 +48,7 @@ public sealed class CourseShareService(CourseShareData data, CourseMemberData me
         var option = id is { } key ? data.Options.SingleOrDefault(x => x.Id == key) : null;
         if (id.HasValue && (option is null || option.Version != expectedVersion)) return Failed("گزینه تغییر کرده است؛ فهرست را دوباره بررسی کنید.");
         if (data.Options.Any(x => x.Id != id && x.AmountRials == amount)) return Failed("این مبلغ قبلاً تعریف شده است.");
-        if (option is null && data.Options.Count >= 20) return Failed("حداکثر ۲۰ مبلغ نمونه قابل تعریف است.");
+        if (option is null && data.Options.Count >= 20) return Failed("حداکثر ۲۰ مبلغ قابل تعریف است.");
         if (option is not null && amount != option.AmountRials && (data.Selections.Any(x => x.OptionId == id) || data.Requests.Any(x => x.OptionId == id))) return Failed("مبلغ استفاده‌شده تغییر نمی‌کند؛ یک گزینهٔ جدید بسازید.");
         if (makeDefault && !active) return Failed("گزینهٔ پیش‌فرض باید فعال باشد.");
         if (option is { IsDefault: true } && (!active || !makeDefault)) return Failed("ابتدا یک گزینهٔ فعال دیگر را پیش‌فرض کنید.");
@@ -64,7 +64,7 @@ public sealed class CourseShareService(CourseShareData data, CourseMemberData me
         }
         else { option.AmountRials = amount; option.IsActive = active; option.IsDefault = makeDefault; option.DisplayOrder = order; option.Version++; }
         RecordOption(option); Changed?.Invoke();
-        return new(true, "گزینهٔ سهم نمونه ذخیره شد؛ سهم‌های ثبت‌شدهٔ قبلی تغییر نکردند.");
+        return new(true, "گزینهٔ سهم ذخیره شد؛ سهم‌های ثبت‌شدهٔ قبلی تغییر نکردند.");
     }
     public ShareResult SelectInitial(Guid optionId)
     {

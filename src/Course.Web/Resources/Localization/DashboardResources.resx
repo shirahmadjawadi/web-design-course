@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <data name="PageTitle" xml:space="preserve">
+    <value>داشبورد مدیریت</value>
+  </data>
+  <data name="FinancialAdminDashboardTitle" xml:space="preserve">
+    <value>داشبورد مدیریت مالی</value>
+  </data>
+  <data name="FundCash" xml:space="preserve">
+    <value>موجودی صندوق</value>
+  </data>
+</root>

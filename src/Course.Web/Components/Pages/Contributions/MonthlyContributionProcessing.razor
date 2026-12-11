@@ -18,7 +18,7 @@ var filtered=Filtered();var current=Math.Clamp(page,1,Math.Max(1,(filtered.Lengt
 <h2 class="h5 mt-4">دوره‌های نهایی‌شده</h2>
 <div class="table-responsive"><table class="table"><thead><tr><th>دوره</th><th>تعداد</th><th>پرداخت‌شده</th><th>پرداخت‌نشده</th><th>جمع پرداخت اولیه (ریال)</th><th>زمان ثبت</th></tr></thead><tbody>@foreach(var batch in Contributions.History()){<tr><td>@batch.Period</td><td>@batch.TotalCount</td><td>@batch.PaidCount</td><td>@(batch.TotalCount-batch.PaidCount)</td><td>@batch.PaidRials.ToString("N0")</td><td>@PersianDateFormatter.FormatTehran(batch.OccurredAtUtc)</td></tr>}</tbody></table></div>
 <p><a href="financial-admin/late-contributions">ثبت وصول دیرهنگام پرداخت‌نشده‌ها</a></p>
-<ConfirmationDialog Open="confirming" Title="ثبت نهایی دورهٔ سهم" ConfirmText="ثبت دورهٔ نمونه" CancelText="بازگشت" OnConfirm="FinalizePeriod" OnClose="()=>confirming=false"><p>وضعیت تمام ردیف‌های دوره ثبت می‌شود. برای رفع خطای مالی باید در مرحلهٔ اصلاحات، رکورد اصلاحی ثبت شود.</p></ConfirmationDialog>
+<ConfirmationDialog Open="confirming" Title="ثبت نهایی دورهٔ سهم" ConfirmText="ثبت دورهٔ " CancelText="بازگشت" OnConfirm="FinalizePeriod" OnClose="()=>confirming=false"><p>وضعیت تمام ردیف‌های دوره ثبت می‌شود. برای رفع خطای مالی باید در مرحلهٔ اصلاحات، رکورد اصلاحی ثبت شود.</p></ConfirmationDialog>
 @code{
 private ContributionReview?review;private readonly Dictionary<Guid,string>decisions=[];private string search="";private int page=1;private bool confirmed,confirming;private ShareResult?result;
 protected override void OnInitialized()=>Load();

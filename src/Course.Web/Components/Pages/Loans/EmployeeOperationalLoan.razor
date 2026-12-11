@@ -3,9 +3,9 @@
 @page "/financial-admin/loans/{LoanId:guid}"
 @inject CourseLoanService Loans
 @inject NavigationManager Navigation
-<PageTitle>وام و برنامهٔ اقساط نمونه</PageTitle>
+<PageTitle>وام و برنامهٔ اقساط</PageTitle>
 @{var ownPage=Navigation.ToBaseRelativePath(Navigation.Uri).StartsWith("employee/",StringComparison.Ordinal);}
-<h1>وام و برنامهٔ اقساط نمونه</h1>
+<h1>وام و برنامهٔ اقساط</h1>
 @if(LoanId==Guid.Empty){
 var items=Loans.PaidLoans(true);
 @if(items.Count==0){<p class="empty-state">وام پرداخت‌شده‌ای برای شما ثبت نشده است.</p>}
@@ -15,7 +15,7 @@ var item=Loans.OperationalLoan(LoanId,ownPage);
 @if(item is null){<p class="empty-state">وام پیدا نشد یا اجازهٔ مشاهده ندارید.</p>}
 else{
 <p><a href="@(ownPage?"employee/operational-loans":"financial-admin/loan-disbursements")">بازگشت به فهرست</a></p>
-<dl class="profile-grid"><div><dt>عضو</dt><dd>@item.MemberName</dd></div><div><dt>وضعیت</dt><dd>@(item.Status=="Active"?"فعال":"تسویه‌شده")</dd></div><div><dt>اصل وام (ریال)</dt><dd>@item.Loan.PrincipalRials.ToString("N0")</dd></div><div><dt>اقساط</dt><dd>@item.Loan.InstallmentCount</dd></div><div><dt>ثبت پرداخت</dt><dd>@PersianDateFormatter.FormatTehran(item.Loan.OccurredAtUtc)</dd></div><div><dt>مرجع نمونه</dt><dd>@item.Loan.Reference</dd></div><div><dt>موجودی سهم نمونه (ریال)</dt><dd>@item.BalanceRials.ToString("N0")</dd></div><div><dt>مسدود (ریال)</dt><dd>@item.FrozenRials.ToString("N0")</dd></div><div><dt>قابل استفاده (ریال)</dt><dd>@item.AvailableRials.ToString("N0")</dd></div></dl>
+<dl class="profile-grid"><div><dt>عضو</dt><dd>@item.MemberName</dd></div><div><dt>وضعیت</dt><dd>@(item.Status=="Active"?"فعال":"تسویه‌شده")</dd></div><div><dt>اصل وام (ریال)</dt><dd>@item.Loan.PrincipalRials.ToString("N0")</dd></div><div><dt>اقساط</dt><dd>@item.Loan.InstallmentCount</dd></div><div><dt>ثبت پرداخت</dt><dd>@PersianDateFormatter.FormatTehran(item.Loan.OccurredAtUtc)</dd></div><div><dt>مرجع</dt><dd>@item.Loan.Reference</dd></div><div><dt>موجودی سهم (ریال)</dt><dd>@item.BalanceRials.ToString("N0")</dd></div><div><dt>مسدود (ریال)</dt><dd>@item.FrozenRials.ToString("N0")</dd></div><div><dt>قابل استفاده (ریال)</dt><dd>@item.AvailableRials.ToString("N0")</dd></div></dl>
 <p>پرداخت‌شده: @Loans.PaidPrincipal(item.Loan.Id).ToString("N0") ریال؛ مانده: @Loans.RemainingPrincipal(item.Loan.Id).ToString("N0") ریال. تسویهٔ کامل، موجودی را آزاد می‌کند.</p>
 <div class="table-responsive"><table class="table"><thead><tr><th>شمارهٔ قسط</th><th>سررسید شمسی</th><th>مبلغ (ریال)</th><th>وضعیت</th></tr></thead><tbody>@foreach(var installment in item.Installments){<tr><td>@installment.Sequence</td><td>@PersianDateFormatter.Format(installment.DueDate)</td><td>@installment.AmountRials.ToString("N0")</td><td>@(Loans.IsPaid(installment.Id)?"پرداخت‌شده":"پرداخت‌نشده")</td></tr>}</tbody></table></div>
 }}

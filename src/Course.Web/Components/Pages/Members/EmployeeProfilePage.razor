@@ -3,7 +3,7 @@
 @inject CourseMemberService Members
 @inject CourseAccountService Accounts
 @inject NavigationManager Navigation
-<PageTitle>پروندهٔ عضو نمونه</PageTitle>
+<PageTitle>پروندهٔ عضو</PageTitle>
 @{ var profile = IsOwn ? Members.Own : Members.Find(Id); }
 <div class="employee-page"><h1>@(IsOwn ? "پروندهٔ من" : "پروندهٔ عضو")</h1>
 @if (Members.CanManage) { <p><a href="admin/employees">فهرست اعضا</a></p> }
@@ -14,8 +14,8 @@ else
         <div><dt>نام</dt><dd>@profile.FirstName @profile.LastName</dd></div><div><dt>کد پرسنلی</dt><dd><bdi>@profile.PersonnelCode</bdi></dd></div>
         <div><dt>نام کاربری</dt><dd><bdi>@profile.UserName</bdi></dd></div><div><dt>ایمیل</dt><dd><bdi>@profile.Email</bdi></dd></div>
         <div><dt>وضعیت حساب</dt><dd>@(profile.Active ? "فعال" : "غیرفعال")</dd></div><div><dt>تاریخ ثبت</dt><dd>@PersianDateFormatter.FormatTehran(profile.CreatedAtUtc)</dd></div>
-        <div><dt>سهم اولیهٔ نمونه (ریال)</dt><dd>@(profile.InitialShareRials?.ToString("N0") ?? "انتخاب نشده")</dd></div><div><dt>تاریخ عضویت ثبت‌شده</dt><dd>@(Members.MembershipDate(profile.Id) is { } date ? PersianDateFormatter.Format(date) : "ثبت نشده")</dd></div>
-        <div><dt>معافیت سابقه</dt><dd>@(Members.HasExemption(profile.Id) ? "ثبت شده" : "ثبت نشده")</dd></div><div><dt>موجودی اولیهٔ تأییدشدهٔ نمونه (ریال)</dt><dd>@Members.ApprovedOpeningRials(profile.Id).ToString("N0")</dd></div>
+        <div><dt>سهم اولیه (ریال)</dt><dd>@(profile.InitialShareRials?.ToString("N0") ?? "انتخاب نشده")</dd></div><div><dt>تاریخ عضویت ثبت‌شده</dt><dd>@(Members.MembershipDate(profile.Id) is { } date ? PersianDateFormatter.Format(date) : "ثبت نشده")</dd></div>
+        <div><dt>معافیت سابقه</dt><dd>@(Members.HasExemption(profile.Id) ? "ثبت شده" : "ثبت نشده")</dd></div><div><dt>موجودی اولیهٔ تأییدشده (ریال)</dt><dd>@Members.ApprovedOpeningRials(profile.Id).ToString("N0")</dd></div>
     </dl>
     @if (Members.CanManage) { <p><a class="btn btn-primary" href="@($"admin/employees/{profile.Id}/edit")">ویرایش پرونده</a> <a class="btn btn-outline-secondary" href="super-admin/users">وضعیت حساب و بازنشانی رمز</a></p> }
     @if (IsOwn)

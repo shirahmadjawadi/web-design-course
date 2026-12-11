@@ -1,56 +1,59 @@
 @inherits LayoutComponentBase
-@implements IDisposable
+
+@using Microsoft.Extensions.Localization
+@using UniversityLoanFund.Web.Localization
+@inject IStringLocalizer<FundInitializationResources> Localizer
 @inject CourseAccountService Accounts
-@inject CourseShareService Shares
 @inject NavigationManager Navigation
-<a href="#main-content" class="skip-link">رفتن به محتوای اصلی</a>
-<header class="course-header">
-    <a class="course-brand" href="/">صندوق وام نمونه</a>
-    <button class="btn btn-outline-primary course-menu-button" type="button" aria-controls="course-menu" aria-expanded="@menuOpen" @onclick="()=>menuOpen=!menuOpen">منو</button>
-    <nav id="course-menu" data-open="@menuOpen.ToString().ToLowerInvariant()" aria-label="منوی اصلی" class="course-nav">
-        <NavLink href="/" Match="NavLinkMatch.All">خانه</NavLink>
-        <NavLink href="news">اخبار</NavLink>
-        <NavLink href="fund-documents/FundCharter">اساسنامه</NavLink>
-        <NavLink href="fund-documents/FundRegulations">مقررات</NavLink>
-        @if (Accounts.Current is null)
-        {
-            <NavLink href="Account/Login">ورود نمونه</NavLink>
-        }
-        else
-        {
-            <NavLink href="@Accounts.StartPath">پنل من</NavLink>
-            @if (Accounts.HasLinkedEmployee && Accounts.Current?.Role != CourseRoles.Member) { <NavLink href="employee">پنل عضویت من</NavLink> }
-            @if (Accounts.CanManageAccounts) { <NavLink href="super-admin/users">مدیریت حساب‌ها</NavLink> }
-            @if (Accounts.CanManageMembers) { <NavLink href="admin/employees">اعضا</NavLink> }
-            @if (Accounts.HasLinkedEmployee) { <NavLink href="employee/profile">پروندهٔ من</NavLink> }
-            @if (Accounts.HasLinkedEmployee) { <NavLink href="employee/monthly-share">سهم ماهانهٔ من</NavLink> }
-            @if (Accounts.HasLinkedEmployee) { <NavLink href="employee/contributions">پرداخت‌های سهم من</NavLink> }
-            @if (Accounts.HasLinkedEmployee) { <NavLink href="employee/loans">درخواست وام</NavLink> }
-            @if (Accounts.HasLinkedEmployee) { <NavLink href="employee/operational-loans">وام‌های من</NavLink> }
-            @if (Accounts.IsFinancialAdmin) { <NavLink href="financial-admin/loan-disbursements">پرداخت وام</NavLink> }
-            @if (Accounts.IsFundAdmin) { <NavLink href="admin/loan-policy">تنظیمات وام</NavLink><NavLink href="admin/loan-requests">بررسی درخواست‌های وام (@Accounts.PendingLoans)</NavLink> }
-            @if (Accounts.IsFinancialAdmin) { <NavLink href="financial-admin/monthly-processing">روز پردازش</NavLink><NavLink href="financial-admin/monthly-contributions">پردازش سهم‌ها</NavLink><NavLink href="financial-admin/late-contributions">وصول دیرهنگام</NavLink> }
-            @if (Accounts.IsFundAdmin) { <NavLink href="admin/monthly-share-options">مبالغ سهم</NavLink> }
-            @if (Accounts.IsFinancialAdmin) { <NavLink href="financial-admin/monthly-share-requests">درخواست تغییر سهم (@Shares.PendingCount)</NavLink> }
-            @if (Accounts.IsFundAdmin) { <NavLink href="admin/membership-eligibility">سوابق عضویت</NavLink> }
-            @if (Accounts.IsFinancialAdmin) { <NavLink href="financial-admin/opening-balance-proposals">موجودی اولیه</NavLink> }
-            @if (Accounts.HasLinkedEmployee) { <NavLink href="employee/financial-history">گردش مالی من</NavLink><NavLink href="employee/notifications">اعلان‌ها (@Accounts.UnreadNotices)</NavLink> }
-            @if (Accounts.IsFinancialAdmin) { <NavLink href="financial-admin/installments">وصول اقساط</NavLink><NavLink href="financial-admin/balance-adjustments">تعدیل موجودی</NavLink><NavLink href="financial-admin/corrections">اصلاح پرداخت</NavLink> }
-            @if (Accounts.IsFundAdmin) { <NavLink href="admin/fund-cash">مبنای نقدی</NavLink><NavLink href="admin/news">مدیریت اخبار</NavLink><NavLink href="admin/documents">مدیریت اسناد</NavLink> }
-            @if (Accounts.IsFundAdmin || Accounts.IsFinancialAdmin || Accounts.IsSuperAdmin) { <NavLink href="admin/financial-activity">فعالیت مالی</NavLink><NavLink href="financial-admin/payroll-summary">گزارش ماهانه و اکسل</NavLink> }
-            @if (Accounts.IsReady) { <NavLink href="Account/Manage/ChangePassword">تغییر رمز</NavLink> }
-            <button type="button" class="btn btn-outline-secondary" @onclick="Logout">خروج</button>
-        }
-    </nav>
-</header>
-<div class="course-notice" role="note">نسخهٔ آموزشی؛ اطلاعات و اسناد نمونه هستند. حالت حساب و امور مالی با بارگذاری کامل صفحه از نو آغاز می‌شود؛ محتوای منتشرشده تا راه‌اندازی مجدد برنامه باقی می‌ماند.</div>
-<div id="main-content" class="course-content" tabindex="-1">@Body</div>
-<footer class="course-footer">سامانهٔ نمونهٔ صندوق وام — پروژهٔ درس طراحی وب</footer>
-<div id="blazor-error-ui" role="alert">ارتباط صفحه قطع شد. <a href="" class="reload">بارگذاری مجدد</a></div>
+@implements IDisposable
+
+<div class="page fund-shell" data-static-navigation="false">
+    <div class="sidebar @(mobileMenuOpen ? "sidebar--open" : null)" id="primary-navigation">
+        <NavMenu OnNavigate="CloseMobileMenu" />
+    </div>
+
+        <button type="button" class="navigation-backdrop" hidden="@(!mobileMenuOpen)" aria-label="@Localizer["CloseNavigation"]"
+                @onclick="CloseMobileMenu"></button>
+
+    <main class="main-content">
+        <div class="top-row px-4">
+            <button type="button" class="mobile-menu-toggle" aria-controls="primary-navigation"
+                    aria-expanded="@(mobileMenuOpen ? "true" : "false")"
+                    data-open-label="@Localizer["OpenNavigation"]" data-close-label="@Localizer["CloseNavigation"]"
+                    aria-label="@(mobileMenuOpen ? Localizer["CloseNavigation"] : Localizer["OpenNavigation"])"
+                    @onclick="ToggleMobileMenu">
+                <span class="mobile-menu-toggle__icon" aria-hidden="true"></span>
+                <span>@Localizer["NavigationMenu"]</span>
+            </button>
+            <span class="header-title">@(Accounts.IsFundAdmin ? Localizer["AdminHeader"] : Localizer["FundName"])</span>
+        </div>
+
+        <article class="content px-4" id="main-content">
+            @Body
+        </article>
+        <footer class="course-footer">صندوق وام</footer>
+    </main>
+</div>
+
 @code {
-    private bool menuOpen;
-    protected override void OnInitialized() { Accounts.Changed += Changed; Shares.Changed += Changed; }
-    private void Changed() => _ = InvokeAsync(StateHasChanged);
-    private void Logout() { Accounts.Logout(); Navigation.NavigateTo("/Account/Login"); }
-    public void Dispose() { Accounts.Changed -= Changed; Shares.Changed -= Changed; }
+    private bool mobileMenuOpen;
+
+    protected override void OnInitialized() => Navigation.LocationChanged += RecoverAfterNavigation;
+
+    private void ToggleMobileMenu() => mobileMenuOpen = !mobileMenuOpen;
+
+    private void CloseMobileMenu() => mobileMenuOpen = false;
+
+    private void RecoverAfterNavigation(object? sender, Microsoft.AspNetCore.Components.Routing.LocationChangedEventArgs args) =>
+        CloseMobileMenu();
+
+    private void Reload() => Navigation.NavigateTo(Navigation.Uri, forceLoad: true);
+
+    public void Dispose() => Navigation.LocationChanged -= RecoverAfterNavigation;
 }
+
+<div id="blazor-error-ui" data-nosnippet>
+    خطایی رخ داد. برای ادامه صفحه را دوباره بارگذاری کنید.
+    <a href="." class="reload">بارگذاری دوباره</a>
+    <span class="dismiss">🗙</span>
+</div>

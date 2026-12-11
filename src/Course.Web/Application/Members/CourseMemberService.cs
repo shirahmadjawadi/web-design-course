@@ -71,7 +71,7 @@ public sealed class CourseMemberService(CourseMemberData data, CourseAccountServ
         Change("Email", member.Email, item.Input.Email, value => member.Email = value);
         Change("UserName", previousUserName, item.Input.UserName, _ => { });
         if (changed) member.Version++;
-        return new(true, changed ? "تغییرات پروندهٔ نمونه ثبت شد." : "تغییری وجود نداشت.", id);
+        return new(true, changed ? "تغییرات پروندهٔ ثبت شد." : "تغییری وجود نداشت.", id);
 
         void Change(string field, string oldValue, string newValue, Action<string> assign)
         {
@@ -114,14 +114,14 @@ public sealed class CourseMemberService(CourseMemberData data, CourseAccountServ
         if (proposal is null || data.OpeningDecisions.Any(x => x.ProposalId == proposalId)) return Failed("پیشنهاد پیدا نشد یا قبلاً بررسی شده است.");
         if (reason.Length > 1000 || !approved && string.IsNullOrWhiteSpace(reason)) return Failed("برای رد پیشنهاد، دلیل وارد کنید؛ حداکثر ۱۰۰۰ نویسه.");
         data.OpeningDecisions.Add(new(Guid.NewGuid(), proposalId, accounts.Current!.Id, approved, reason.Trim(), time.GetUtcNow()));
-        return new(true, "تصمیم نمایشی ثبت شد. این نمونه هیچ تراکنش واقعی انجام نمی‌دهد.", proposal.MemberId);
+        return new(true, "تصمیم ثبت شد.", proposal.MemberId);
     }
 
     public void StartPreview(IReadOnlyList<MemberInput> rows)
     {
         preview = []; PreviewError = ""; previewActor = null;
         if (!CanManage) { PreviewError = "اجازهٔ ورود گروهی ندارید."; return; }
-        if (rows.Count is < 1 or > 25) { PreviewError = "فایل نمونه باید ۱ تا ۲۵ ردیف داشته باشد."; return; }
+        if (rows.Count is < 1 or > 25) { PreviewError = "فایل باید ۱ تا ۲۵ ردیف داشته باشد."; return; }
         preview = rows.Select((input, index) => new MemberImportRow { RowNumber = index + 2,
             Input = JsonSerializer.Deserialize<MemberInput>(JsonSerializer.Serialize(input))! }).ToList();
         previewActor = accounts.Current!.Id; previewAt = time.GetUtcNow(); previewPersonnelRequired = PersonnelCodeRequired;
@@ -148,14 +148,14 @@ public sealed class CourseMemberService(CourseMemberData data, CourseAccountServ
         RevalidatePreview();
         if (!CanConfirmImport) return Failed("خطاهای همهٔ ردیف‌ها را پیش از تأیید اصلاح کنید.");
         var items = preview.Select(row => { _ = Validate(row.Input, null, true, out var value); return value!; }).ToArray();
-        if (accountStore.Data.Accounts.Count + items.Count(x => x.ExistingId is null) > 100) return Failed("حداکثر ۱۰۰ حساب نمونه در هر نشست قابل ثبت است.");
+        if (accountStore.Data.Accounts.Count + items.Count(x => x.ExistingId is null) > 100) return Failed("حداکثر ۱۰۰ حساب قابل ثبت است.");
         foreach (var item in items)
         {
             if (item.ExistingId is { } id) EnrichExisting(id, item);
             else SaveNew(item);
         }
         var count = items.Length; preview = []; previewActor = null;
-        return new(true, $"{count} ردیف تأیید و در داده‌های همان نشست ثبت شد.");
+        return new(true, $"{count} ردیف تأیید و ثبت شد.");
     }
 
     private string Validate(MemberInput input, Guid? excluding, bool allowExisting, out ValidatedMember? item)
@@ -209,7 +209,7 @@ public sealed class CourseMemberService(CourseMemberData data, CourseAccountServ
     {
         var id = Guid.NewGuid();
         var result = accounts.RegisterMember(id, $"{item.Input.FirstName} {item.Input.LastName}", item.Input.UserName, item.Share, out var accountId);
-        if (result != AccountResult.Saved) return Failed("ثبت حساب ممکن نشد؛ یکتایی نام کاربری و سقف ۱۰۰ حساب نمونه را بررسی کنید.");
+        if (result != AccountResult.Saved) return Failed("ثبت حساب ممکن نشد؛ یکتایی نام کاربری و سقف ۱۰۰ حساب را بررسی کنید.");
         data.Members.Add(new() { Id = id, AccountId = accountId, PersonnelCode = item.Input.PersonnelCode,
             FirstName = item.Input.FirstName, LastName = item.Input.LastName, Email = item.Input.Email,
             InitialShareRials = item.Share, Version = 1, CreatedAtUtc = time.GetUtcNow() });
@@ -234,7 +234,7 @@ public sealed class CourseMemberService(CourseMemberData data, CourseAccountServ
     {
         shares.RecordRegistration(id, item.Share);
         if (item.Membership is not null && !data.MembershipEvidence.Any(x => x.MemberId == id && x.StartedOn.HasValue))
-            data.MembershipEvidence.Add(new(Guid.NewGuid(), id, accounts.Current!.Id, "MembershipDateRecorded", item.Membership, "ثبت از فرم یا فایل نمونه", time.GetUtcNow()));
+            data.MembershipEvidence.Add(new(Guid.NewGuid(), id, accounts.Current!.Id, "MembershipDateRecorded", item.Membership, "ثبت از فرم یا فایل ", time.GetUtcNow()));
         if (item.Opening is { } amount) data.OpeningProposals.Add(new(Guid.NewGuid(), id, amount, accounts.Current!.Id, time.GetUtcNow()));
     }
     private MemberView View(CourseMember member)

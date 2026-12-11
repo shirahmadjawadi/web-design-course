@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <data name="OptionsTitle" xml:space="preserve">
+    <value>گزینه‌های سهم ماهانه</value>
+  </data>
+  <data name="EmployeeTitle" xml:space="preserve">
+    <value>انتخاب سهم ماهانه</value>
+  </data>
+  <data name="ProcessingTitle" xml:space="preserve">
+    <value>روز بررسی ماهانه</value>
+  </data>
+  <data name="RequestsTitle" xml:space="preserve">
+    <value>بررسی درخواست‌های تغییر سهم</value>
+  </data>
+  <data name="PendingRequestsBadgeLabel" xml:space="preserve">
+    <value>{0} درخواست تغییر سهم در انتظار بررسی</value>
+  </data>
+</root>

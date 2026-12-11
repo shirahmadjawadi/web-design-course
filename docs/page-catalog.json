@@ -42,8 +42,8 @@
     ],
     "source": "Components/Layout/NavMenu.razor",
     "status": "AccountDemoImplemented",
-    "implementedFile": "src/Course.Web/Components/Layout/MainLayout.razor",
-    "evidence": "docs/09_ACCOUNT_DEMO.md; docs/08_VALIDATION.md"
+    "implementedFile": "src/Course.Web/Components/Layout/NavMenu.razor",
+    "evidence": "docs/16_SOURCE_NAVIGATION.md"
   },
   {
     "name": "Account/Pages/AccessDenied",

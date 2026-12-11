@@ -88,7 +88,7 @@ public sealed partial class CourseLoanService(CourseLoanData data, CourseMemberD
         if (preview is null || explanation.Length > 1000) return new(false, "مبلغ، شرایط درخواست و توضیح حداکثر ۱۰۰۰ نویسه را بررسی کنید.");
         var request = new CourseLoanRequest(Guid.NewGuid(), accounts.Current!.EmployeeId!.Value, preview.AmountRials, Eligibility.CeilingRials, preview.Count, explanation.Trim(), time.GetUtcNow());
         data.Requests.Add(request);
-        return new(true, "درخواست نمونه ثبت شد؛ ثبت درخواست یا تأیید آن پرداخت وام محسوب نمی‌شود.", request.Id);
+        return new(true, "درخواست ثبت شد؛ ثبت درخواست یا تأیید آن پرداخت وام محسوب نمی‌شود.", request.Id);
     }
     public LoanRequestPage List(string? search, string? status, int page, bool ownOnly = false)
     {
@@ -116,7 +116,7 @@ public sealed partial class CourseLoanService(CourseLoanData data, CourseMemberD
         if (string.IsNullOrWhiteSpace(body) || body.Trim().Length > 1000) return Failed("پیام ۱ تا ۱۰۰۰ نویسه وارد کنید.");
         data.Messages.Add(new(Guid.NewGuid(), id, accounts.Current!.Id, HasMember && detail.Request.MemberId == accounts.Current.EmployeeId ? "Member" : "FundAdmin", body.Trim(), time.GetUtcNow()));
         if(CanManage) Notify(detail.Request.MemberId,"پیام درخواست وام",body.Trim(),$"employee/loans/{id}");
-        return new(true, "پیام نمونه به گفت‌وگو افزوده شد.");
+        return new(true, "پیام به گفت‌وگو افزوده شد.");
     }
     private bool Allowed(CourseLoanRequest request) => CanManage || HasMember && request.MemberId == accounts.Current!.EmployeeId;
     private string Status(Guid id) => (data.Events.Where(x => x.RequestId == id).LastOrDefault()?.Kind ?? "PendingReview") switch
@@ -162,7 +162,7 @@ public sealed partial class CourseLoanService(CourseLoanData data, CourseMemberD
         var request = data.Requests.SingleOrDefault(x => x.Id == id);
         if (request is null || Status(id) != "Approved" || LastEventId(id) != expectedEventId || data.Disbursements.Any(x => x.RequestId == id)) return Failed("درخواست تغییر کرده، پرداخت شده یا در انتظار بررسی لغو است.");
         if (HasActiveLoan(request.MemberId)) return Failed("این عضو وام فعال دارد.");
-        if (reference.Length > 100) return Failed("مرجع نمونه حداکثر ۱۰۰ نویسه است.");
+        if (reference.Length > 100) return Failed("مرجع حداکثر ۱۰۰ نویسه است.");
         var now = time.GetUtcNow(); var day = contributions.ProcessingDay; var date = LocalDate(now);
         if (day != expectedProcessingDay || CourseLoanRules.FirstDueDate(date, day) != expectedFirstDue) return Failed("روز پردازش یا اولین سررسید تغییر کرده است؛ فهرست را دوباره باز کنید.");
         if (request.InstallmentCount is < 1 or > 120 || request.AmountRials < request.InstallmentCount) return Failed("مبلغ و تعداد اقساط قابل زمان‌بندی نیستند.");
@@ -172,7 +172,7 @@ public sealed partial class CourseLoanService(CourseLoanData data, CourseMemberD
         data.Lifecycle.Add(new(Guid.NewGuid(), loanId, request.MemberId, "Disbursed", data.Policy.WaitingMonths, now));
         data.Events.Add(new(Guid.NewGuid(), id, "Disbursed", reference.Trim(), accounts.Current.Id, now));
         Notify(request.MemberId,"پرداخت وام","برنامهٔ اقساط وام ثبت شد.",$"employee/operational-loans/{loanId}");
-        return new(true, "پرداخت نمونه ثبت و وام فعال و برنامهٔ اقساط ساخته شد؛ هیچ انتقال وجه واقعی انجام نشد.");
+        return new(true, "پرداخت ثبت و وام فعال و برنامهٔ اقساط ساخته شد.");
     }
     public IReadOnlyList<OperationalLoanView> PaidLoans(bool ownOnly = false) => !CanDisburse && !HasMember ? [] : data.Disbursements
         .Where(x => CanDisburse && !ownOnly || HasMember && x.MemberId == accounts.Current!.EmployeeId).OrderByDescending(x => x.OccurredAtUtc).Select(OperationalView).ToArray();

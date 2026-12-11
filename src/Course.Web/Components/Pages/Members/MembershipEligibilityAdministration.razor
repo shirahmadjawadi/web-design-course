@@ -1,8 +1,8 @@
 @page "/admin/membership-eligibility"
 @inject CourseMemberService Members
-<PageTitle>سوابق عضویت نمونه</PageTitle>
+<PageTitle>سوابق عضویت</PageTitle>
 @{ var result = Members.List(search, page); }
-<div class="employee-page"><h1>سوابق عضویت نمونه</h1><HelpPanel><p>تعیین سهم به‌تنهایی سابقهٔ عضویت ایجاد نمی‌کند. تاریخ یا معافیت با دلیل به سابقه افزوده می‌شود. برای اصلاح تاریخ، فقط تاریخ مستند قدیمی‌تر ثبت کنید.</p></HelpPanel>
+<div class="employee-page"><h1>سوابق عضویت</h1><HelpPanel><p>تعیین سهم به‌تنهایی سابقهٔ عضویت ایجاد نمی‌کند. تاریخ یا معافیت با دلیل به سابقه افزوده می‌شود. برای اصلاح تاریخ، فقط تاریخ مستند قدیمی‌تر ثبت کنید.</p></HelpPanel>
     <SearchBox Id="membership-search" Label="جست‌وجوی عضو" Placeholder="نام، کد پرسنلی یا نام کاربری" ButtonText="جست‌وجو" Value="@search" ValueChanged="v => search = v" OnSearch="() => page = 1" />
     <StatusMessage Message="@message?.Message" IsError="@(message is { Saved: false })" />
     @if (result.Items.Count == 0) { <p>عضوی پیدا نشد.</p> }

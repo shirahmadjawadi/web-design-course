@@ -1,8 +1,8 @@
 @page "/admin/employees"
 @inject CourseMemberService Members
-<PageTitle>اعضای نمونه</PageTitle>
+<PageTitle>اعضا</PageTitle>
 @{ var result = Members.List(search, page, active); }
-<div class="employee-page"><header class="employee-heading"><h1>اعضای نمونه</h1><p>فهرست پرونده‌ها و حساب‌های متصل در همین نشست</p></header>
+<div class="employee-page"><header class="employee-heading"><h1>اعضا</h1><p>فهرست پرونده‌ها و حساب‌های اعضا</p></header>
     <div class="employee-actions"><a class="btn btn-primary" href="admin/employees/new">ثبت عضو</a><a class="btn btn-outline-primary" href="admin/employees/import">ورود گروهی و فایل الگو</a></div>
     <SearchBox Id="member-search" Label="جست‌وجوی اعضا" Placeholder="نام، کد پرسنلی یا نام کاربری" ButtonText="جست‌وجو" Value="@search" ValueChanged="v => search = v" OnSearch="Search" />
     <label for="member-status">وضعیت حساب</label><select id="member-status" class="form-select mb-3" @bind="active" @bind:after="Search"><option value="">همه</option><option value="Active">فعال</option><option value="Inactive">غیرفعال</option></select>

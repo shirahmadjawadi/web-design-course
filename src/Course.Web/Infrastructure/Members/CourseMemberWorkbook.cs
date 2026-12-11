@@ -33,7 +33,7 @@ public sealed class CourseMemberWorkbook : ICourseMemberWorkbook
             Write(zip, "xl/workbook.xml", "<workbook xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\"><sheets><sheet name=\"Members\" sheetId=\"1\" r:id=\"rId1\"/></sheets></workbook>");
             Write(zip, "xl/_rels/workbook.xml.rels", "<Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\"><Relationship Id=\"rId1\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet\" Target=\"worksheets/sheet1.xml\"/></Relationships>");
             var sheet = new XElement(Sheet + "worksheet", new XElement(Sheet + "sheetViews", new XElement(Sheet + "sheetView", new XAttribute("workbookViewId", "0"), new XAttribute("rightToLeft", "1"))),
-                new XElement(Sheet + "sheetData", Row(1, Headers), Row(2, ["0007", "عضو", "نمونه چهار", "member.four", "", "", "", "", "20000000", "0"])));
+                new XElement(Sheet + "sheetData", Row(1, Headers), Row(2, ["0007", "عضو", "چهار", "member.four", "", "", "", "", "20000000", "0"])));
             Write(zip, "xl/worksheets/sheet1.xml", sheet.ToString(SaveOptions.DisableFormatting));
         }
         return buffer.ToArray();

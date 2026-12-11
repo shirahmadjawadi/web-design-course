@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <data name="EmployeeTitle" xml:space="preserve">
+    <value>درخواست وام</value>
+  </data>
+  <data name="LoanPolicyNavTitle" xml:space="preserve">
+    <value>تنظیمات وام</value>
+  </data>
+  <data name="LoanRequestsNavTitle" xml:space="preserve">
+    <value>درخواست‌های وام</value>
+  </data>
+  <data name="MembershipAdministrationNavTitle" xml:space="preserve">
+    <value>تاریخ عضویت و شرایط وام</value>
+  </data>
+  <data name="LoanDisbursementsNavTitle" xml:space="preserve">
+    <value>پرداخت وام‌های تأییدشده</value>
+  </data>
+  <data name="LoanAttentionBadgeLabel" xml:space="preserve">
+    <value>{0} مورد نیازمند توجه در درخواست‌های وام</value>
+  </data>
+</root>

@@ -5,12 +5,12 @@
 @inject NavigationManager Navigation
 <PageTitle>پذیرش مقررات صندوق</PageTitle>
 <h1>پذیرش مقررات صندوق</h1>
-<p>پیش از تغییر رمز اولیه، اسناد نمونه را مطالعه و پذیرش آن‌ها را تأیید کنید.</p>
-@if (Accounts.Current?.InitialShareRials is { } share) { <p class="alert alert-info">سهم اولیهٔ نمونه: @share.ToString("N0", System.Globalization.CultureInfo.InvariantCulture) ریال</p> }
+<p>پیش از تغییر رمز اولیه، اسناد را مطالعه و پذیرش آن‌ها را تأیید کنید.</p>
+@if (Accounts.Current?.InitialShareRials is { } share) { <p class="alert alert-info">سهم اولیهٔ : @share.ToString("N0", System.Globalization.CultureInfo.InvariantCulture) ریال</p> }
 @foreach (var kind in new[] { "FundCharter", "FundRegulations" })
 {
     <p>@if (documents.Any(x => x.Kind == kind))
-    { <a href="@($"/documents/{kind}")" target="_blank" rel="noopener">@(kind == "FundCharter" ? "دریافت اساسنامهٔ نمونه" : "دریافت مقررات نمونه")</a> }
+    { <a href="@($"/documents/{kind}")" target="_blank" rel="noopener">@(kind == "FundCharter" ? "دریافت اساسنامهٔ " : "دریافت مقررات ")</a> }
     else { <span>سند جاری در دسترس نیست؛ پذیرش همچنان امکان‌پذیر است.</span> }</p>
 }
 @if (Accounts.Current?.DocumentsAcceptedAtUtc is not null)
@@ -21,7 +21,7 @@ else
 {
     <EditForm Model="input" FormName="course-accept-documents" OnSubmit="Accept">
         <div class="form-check mb-3"><InputCheckbox id="accept-documents" class="form-check-input" @bind-Value="input.Accepted" />
-        <label class="form-check-label" for="accept-documents">اسناد نمونه را مطالعه کرده‌ام و مقررات را می‌پذیرم.</label></div>
+        <label class="form-check-label" for="accept-documents">اسناد را مطالعه کرده‌ام و مقررات را می‌پذیرم.</label></div>
         <StatusMessage Message="@message" IsError="true" />
         <button class="btn btn-primary" type="submit">ادامه به تغییر رمز</button>
     </EditForm>

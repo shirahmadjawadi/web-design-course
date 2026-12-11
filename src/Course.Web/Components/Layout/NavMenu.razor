@@ -1,0 +1,148 @@
+@implements IDisposable
+@inject CourseAccountService Accounts
+@inject CourseShareService Shares
+@inject NavigationManager NavigationManager
+@inject IStringLocalizer<FundInitializationResources> Localizer
+@inject IStringLocalizer<DashboardResources> DashboardLocalizer
+@inject IStringLocalizer<AccountAdministrationResources> AccountText
+@inject IStringLocalizer<HomeResources> HomeLocalizer
+@inject IStringLocalizer<EmployeeResources> EmployeeLocalizer
+@inject IStringLocalizer<MonthlyShareResources> MonthlyShareLocalizer
+@inject IStringLocalizer<ContributionResources> ContributionLocalizer
+@inject IStringLocalizer<NotificationResources> NotificationLocalizer
+@inject IStringLocalizer<InstallmentResources> InstallmentLocalizer
+@inject IStringLocalizer<LoanResources> LoanLocalizer
+@inject IStringLocalizer<FinancialCorrectionResources> FinancialCorrectionLocalizer
+@inject IStringLocalizer<ManualBalanceAdjustmentResources> ManualBalanceAdjustmentLocalizer
+@inject IStringLocalizer<ContentResources> ContentLocalizer
+<div class="top-row navbar navbar-dark">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="@(Accounts.Current is null ? "/" : Accounts.StartPath)">@Localizer["FundName"]</a>
+        <button type="button" class="mobile-menu-close" aria-label="@Localizer["CloseNavigation"]"
+                @onclick="OnNavigate">
+            <span aria-hidden="true">×</span>
+            <span>@Localizer["CloseNavigation"]</span>
+        </button>
+    </div>
+</div>
+
+<div class="nav-scrollable">
+    <nav class="nav flex-column">
+@if (Accounts.IsFundAdmin)
+{<div class="nav-item px-3">
+                        <NavLink class="nav-link" href="admin" Match="NavLinkMatch.All">
+                            <span class="bi bi-grid-nav-menu" aria-hidden="true"></span> @DashboardLocalizer["PageTitle"]
+                        </NavLink>
+                    </div>}
+@if (Accounts.IsFinancialAdmin)
+{<div class="nav-item px-3">
+                        <NavLink class="nav-link" href="financial-admin" Match="NavLinkMatch.All">
+                            <span class="bi bi-grid-nav-menu" aria-hidden="true"></span> @DashboardLocalizer["FinancialAdminDashboardTitle"]
+                        </NavLink>
+                    </div>}
+@if (Accounts.HasLinkedEmployee)
+{<div class="nav-item px-3"><NavLink class="nav-link" href="employee" Match="NavLinkMatch.All">@NotificationLocalizer["Dashboard"]</NavLink></div>}
+@if ((Accounts.IsSuperAdmin || Accounts.IsFundAdmin || Accounts.IsFinancialAdmin))
+{<div class="nav-item px-3"><NavLink class="nav-link" href="admin/financial-activity">@FinancialCorrectionLocalizer["ActivityTitle"]</NavLink></div>}
+        @if (Accounts.IsSuperAdmin)
+{<div class="nav-item px-3"><NavLink class="nav-link" href="super-admin/users">@AccountText["Title"]</NavLink><NavLink class="nav-link" href="admin/employees" Match="NavLinkMatch.All">@EmployeeLocalizer["Employees"]</NavLink><NavLink class="nav-link" href="admin/employees/new">@EmployeeLocalizer["AddIndividual"]</NavLink><NavLink class="nav-link" href="admin/employees/import">@EmployeeLocalizer["AddBulkExcel"]</NavLink></div>}
+        
+            @if (Accounts.Current is not null)
+{
+                @if (Accounts.IsFundAdmin)
+{
+                    <div class="nav-item px-3"><NavLink class="nav-link" href="admin/fund-cash">@DashboardLocalizer["FundCash"]</NavLink></div>
+                    <div class="nav-item px-3"><NavLink class="nav-link" href="admin/employees" Match="NavLinkMatch.All"><span class="bi bi-people-fill-nav-menu" aria-hidden="true"></span> @AccountText["Title"]</NavLink></div>
+                    <div class="nav-group px-3">
+                        <button type="button" class="nav-group-toggle" aria-expanded="@(addUserExpanded ? "true" : "false")"
+                                aria-controls="add-user-navigation" @onclick="ToggleAddUserNavigation">
+                            <span class="bi bi-plus-square-fill-nav-menu" aria-hidden="true"></span>
+                            <span>@EmployeeLocalizer["AddUser"]</span>
+                            <span class="nav-group-indicator @(addUserExpanded ? "nav-group-indicator--expanded" : null)" aria-hidden="true"></span>
+                        </button>
+                        <div id="add-user-navigation" class="nav-submenu" hidden="@(!addUserExpanded)">
+                            <div class="nav-item"><NavLink class="nav-link" href="admin/employees/new">@EmployeeLocalizer["AddIndividual"]</NavLink></div>
+                            <div class="nav-item"><NavLink class="nav-link" href="admin/employees/import">@EmployeeLocalizer["AddBulkExcel"]</NavLink></div>
+                        </div>
+                    </div>
+                    <div class="nav-item px-3"><NavLink class="nav-link" href="admin/monthly-share-options">@MonthlyShareLocalizer["OptionsTitle"]</NavLink></div>
+                    <div class="nav-item px-3"><NavLink class="nav-link" href="admin/loan-policy" Match="NavLinkMatch.All">@LoanLocalizer["LoanPolicyNavTitle"]</NavLink></div><div class="nav-item px-3"><NavLink class="nav-link" href="admin/loan-requests" Match="NavLinkMatch.All">@LoanLocalizer["LoanRequestsNavTitle"] @if(Badge(Accounts.PendingLoans) is { } loanBadge){<span class="badge bg-danger ms-1" aria-label="@LoanLocalizer["LoanAttentionBadgeLabel",Accounts.PendingLoans]">@loanBadge</span>}</NavLink></div>
+                    <div class="nav-item px-3"><NavLink class="nav-link" href="admin/membership-eligibility">@LoanLocalizer["MembershipAdministrationNavTitle"]</NavLink></div>
+                    <div class="nav-item px-3"><NavLink class="nav-link" href="admin/news">@ContentLocalizer["ManageNews"]</NavLink></div>
+                    <div class="nav-item px-3"><NavLink class="nav-link" href="admin/documents">@ContentLocalizer["ManageDocuments"]</NavLink></div>
+                }
+                @if (Accounts.IsFinancialAdmin)
+{
+
+                    <div class="nav-item px-3"><NavLink class="nav-link" href="financial-admin/monthly-processing">@MonthlyShareLocalizer["ProcessingTitle"]</NavLink></div>
+                    <div class="nav-item px-3"><NavLink class="nav-link" href="financial-admin/monthly-share-requests">@MonthlyShareLocalizer["RequestsTitle"] @if(Badge(Shares.PendingCount) is { } pendingBadge){<span class="badge bg-danger ms-1" aria-label="@MonthlyShareLocalizer["PendingRequestsBadgeLabel", Shares.PendingCount]">@pendingBadge</span>}</NavLink></div>
+                    <div class="nav-item px-3"><NavLink class="nav-link" href="financial-admin/monthly-contributions">@ContributionLocalizer["ContributionProcessingNavTitle"]</NavLink></div>
+                    <div class="nav-item px-3"><NavLink class="nav-link" href="financial-admin/loan-disbursements">@LoanLocalizer["LoanDisbursementsNavTitle"] </NavLink></div>
+                    <div class="nav-item px-3"><NavLink class="nav-link" href="financial-admin/installments">@InstallmentLocalizer["InstallmentProcessingNavTitle"]</NavLink></div>
+                    <div class="nav-item px-3"><NavLink class="nav-link" href="financial-admin/corrections">@FinancialCorrectionLocalizer["FinancialCorrectionsNavTitle"]</NavLink></div>
+                    <div class="nav-item px-3"><NavLink class="nav-link" href="financial-admin/balance-adjustments">@ManualBalanceAdjustmentLocalizer["ManualAdjustmentsNavTitle"]</NavLink></div>
+                    <div class="nav-item px-3"><NavLink class="nav-link" href="financial-admin/opening-balance-proposals">پیشنهادهای موجودی اولیه</NavLink></div>
+                }
+                @if (Accounts.HasLinkedEmployee)
+{
+
+                    <div class="nav-item px-3"><NavLink class="nav-link" href="employee/monthly-share">@MonthlyShareLocalizer["EmployeeTitle"]</NavLink></div>
+                    <div class="nav-item px-3"><NavLink class="nav-link" href="employee/contributions">@ContributionLocalizer["EmployeeTitle"]</NavLink></div>
+                    <div class="nav-item px-3"><NavLink class="nav-link" href="employee/notifications">@NotificationLocalizer["Notifications"] @if(Badge(Accounts.UnreadNotices) is { } badge){<span class="badge bg-danger">@badge</span>}</NavLink></div>
+                    <div class="nav-item px-3"><NavLink class="nav-link" href="employee/loans">@LoanLocalizer["EmployeeTitle"]</NavLink></div>
+                    <div class="nav-item px-3"><NavLink class="nav-link" href="employee/corrections">@FinancialCorrectionLocalizer["History"]</NavLink></div>
+                    <div class="nav-item px-3"><NavLink class="nav-link" href="employee/balance-adjustments">@ManualBalanceAdjustmentLocalizer["EmployeeHistory"]</NavLink></div>
+                    <div class="nav-item px-3"><NavLink class="nav-link" href="employee/profile">@NotificationLocalizer["MyProfile"]</NavLink></div>
+                }
+                <div class="nav-item px-3">
+                    <NavLink class="nav-link" href="Account/Manage" >
+                        <span class="bi bi-person-fill-nav-menu" aria-hidden="true"></span> @HomeLocalizer["AccountSettings"]
+                    </NavLink>
+                </div>
+                <div class="nav-item px-3">
+                    <button type="button" class="nav-link" @onclick="Logout">
+                        <span class="bi bi-arrow-bar-left-nav-menu" aria-hidden="true"></span> @Localizer["Logout"]
+                    </button>
+                </div>
+            }
+            else
+{
+                <div class="nav-item px-3">
+                    <NavLink class="nav-link" href="" Match="NavLinkMatch.All">
+                        <span class="bi bi-house-door-fill-nav-menu" aria-hidden="true"></span> @Localizer["Home"]
+                    </NavLink>
+                </div>
+                <div class="nav-item px-3">
+                    <NavLink class="nav-link" href="Account/Login" >
+                        <span class="bi bi-person-badge-nav-menu" aria-hidden="true"></span> @Localizer["Login"]
+                    </NavLink>
+                </div>
+            }
+        
+    </nav>
+</div>
+
+@code {
+    [Parameter] public EventCallback OnNavigate { get; set; }
+    private bool addUserExpanded;
+    private static string? Badge(int count) => count <= 0 ? null : count > 99 ? "99+" : count.ToString(System.Globalization.CultureInfo.InvariantCulture);
+    protected override void OnInitialized() {
+        addUserExpanded = IsAddUserPath();
+        NavigationManager.LocationChanged += OnLocationChanged;
+        Accounts.Changed += Refresh;
+        Shares.Changed += Refresh;
+    }
+    private bool IsAddUserPath() => NavigationManager.ToBaseRelativePath(NavigationManager.Uri).StartsWith("admin/employees/new", StringComparison.Ordinal) || NavigationManager.ToBaseRelativePath(NavigationManager.Uri).StartsWith("admin/employees/import", StringComparison.Ordinal);
+    private void ToggleAddUserNavigation() => addUserExpanded = !addUserExpanded;
+    private void OnLocationChanged(object? sender, LocationChangedEventArgs args) {
+        if (IsAddUserPath()) addUserExpanded = true;
+        _ = InvokeAsync(async () => { await OnNavigate.InvokeAsync(); StateHasChanged(); });
+    }
+    private void Refresh() => _ = InvokeAsync(StateHasChanged);
+    private void Logout() { Accounts.Logout(); NavigationManager.NavigateTo("/Account/Login"); }
+    public void Dispose() {
+        NavigationManager.LocationChanged -= OnLocationChanged;
+        Accounts.Changed -= Refresh;
+        Shares.Changed -= Refresh;
+    }
+}

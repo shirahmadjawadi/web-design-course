@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <data name="Home" xml:space="preserve">
+    <value>خانه</value>
+  </data>
+  <data name="Login" xml:space="preserve">
+    <value>ورود</value>
+  </data>
+  <data name="Logout" xml:space="preserve">
+    <value>خروج</value>
+  </data>
+  <data name="FundName" xml:space="preserve">
+    <value>صندوق وام</value>
+  </data>
+  <data name="AdminHeader" xml:space="preserve">
+    <value>مدیریت صندوق</value>
+  </data>
+  <data name="NavigationMenu" xml:space="preserve">
+    <value>فهرست</value>
+  </data>
+  <data name="OpenNavigation" xml:space="preserve">
+    <value>باز کردن فهرست اصلی</value>
+  </data>
+  <data name="CloseNavigation" xml:space="preserve">
+    <value>بستن فهرست اصلی</value>
+  </data>
+</root>

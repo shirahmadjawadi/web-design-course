@@ -3,8 +3,8 @@
     "source": "wwwroot/app.css",
     "target": "src/Course.Web/wwwroot/app.css",
     "sourceSha256": "dbf50824ca9389e4c8c63bbcef276a4258946b4be10b921cd730987d15196d5e",
-    "copiedSha256": "e493533aef5ce38c1af22549eea4c150ed80aa11a95eab05378c838120a8c3c0",
-    "adapted": true,
+    "copiedSha256": "dbf50824ca9389e4c8c63bbcef276a4258946b4be10b921cd730987d15196d5e",
+    "adapted": false,
     "lineEndings": "LF"
   },
   {
@@ -130,7 +130,7 @@
     "source": "Components/Pages/Home.razor",
     "target": "src/Course.Web/Components/Pages/Home.razor",
     "sourceSha256": "ad4919695b2d83d9a5c71bb0b15f1ed56f4afe1afecc0aa82a1a9d1ce83e61ce",
-    "copiedSha256": "974012b0b1a1979f1b590814ece765dd68f62d713188fe1225b1e0eb19f9fdf9",
+    "copiedSha256": "d52059f4638f37bc2d45d777ba46dc4445f5eb2afd974e8eab884c65cb6de7f8",
     "adapted": true,
     "lineEndings": "LF"
   },
@@ -146,7 +146,7 @@
     "source": "Resources/Localization/HomeResources.resx",
     "target": "src/Course.Web/Resources/Localization/HomeResources.resx",
     "sourceSha256": "89fcc0f94e64462cfb9de35de2325724fc955f05b243c5f1ebfac14c1f213c8c",
-    "copiedSha256": "9a2fdd0f6d54969f49f97ee51beb2df8f8453423fe83c38f1a4a8c150d0f782d",
+    "copiedSha256": "f0b9ae25e58202e49428cb52c0035985842f9247534b23d31ac1030d98d324c5",
     "adapted": true,
     "lineEndings": "LF"
   },
@@ -154,7 +154,7 @@
     "source": "Resources/Localization/ContentResources.resx",
     "target": "src/Course.Web/Resources/Localization/ContentResources.resx",
     "sourceSha256": "a0569e9e0226153416f03f8cd16b9d64cfcd2c21d666101f423dfb06620b3da8",
-    "copiedSha256": "bbd376502d7fe392cfd6f592eea413727834acb7ed43242dd632a7d74e2327aa",
+    "copiedSha256": "4b29fb25bb2d202105f00ef52af94bcb5b82479eefa6a2b1312a450c049b7c33",
     "adapted": true,
     "lineEndings": "LF"
   },
@@ -170,7 +170,7 @@
     "source": "Resources/Localization/EmployeeResources.resx",
     "target": "src/Course.Web/Resources/Localization/EmployeeResources.resx",
     "sourceSha256": "c5bc321f4382104e9954b5e13eb58ea4476b5fd62a2e5808b352e33516280015",
-    "copiedSha256": "31c915047c6b05559cf72b9bf40aa613fe3a83551225b19f32ebc3f33d6d2c52",
+    "copiedSha256": "f6caa3188791a285c54af0918d26f553c6e2ed6956357f55a976c26d2090cae0",
     "adapted": true,
     "lineEndings": "LF"
   },
@@ -178,7 +178,7 @@
     "source": "Resources/Localization/InstallmentResources.resx",
     "target": "src/Course.Web/Resources/Localization/InstallmentResources.resx",
     "sourceSha256": "39c14a78d15c9db328ea57a14cf3212a7b84ece05fca58835db45471682fa2db",
-    "copiedSha256": "f5882f44caf7106ea99b85602774838274252ae5e9b32bd516bd90fc37450b96",
+    "copiedSha256": "bea3b63ec05dc41da976247cc6971a0da64a3e3405322ce373397014dc48da2c",
     "adapted": true,
     "lineEndings": "LF"
   },
@@ -218,7 +218,7 @@
     "source": "Components/Pages/FundDocument.razor",
     "target": "src/Course.Web/Components/Pages/FundDocument.razor",
     "sourceSha256": "a0a3b69dda214b513c1517a44b1bfed524f70a3c0135e94db0916b5471f75760",
-    "copiedSha256": "d7bb54999dd7bd615bbf16576baefe2963b9a8fb43e516a0e146ce0d38ad2703",
+    "copiedSha256": "4fc79209617465c5d1523a11cc7a047286e42022d4dd4d48a3ea8b0e92bfb8b3",
     "adapted": true,
     "lineEndings": "LF"
   },
@@ -274,7 +274,7 @@
     "source": "Components/Account/Pages/Login.razor",
     "target": "src/Course.Web/Components/Pages/Account/Login.razor",
     "sourceSha256": "1787d547205ac7307383bb600ad4641356140f552b02527d89245e935c4581d0",
-    "copiedSha256": "bee50c0c95a6e9feefd603ba080f43e9bb0f15a1ee3a711547f18dcbb79c0969",
+    "copiedSha256": "b7aa5a0b865570b382085660a845dc5778aa8d7034fdd17fbd70f65c43a8ec58",
     "adapted": true,
     "lineEndings": "LF"
   },
@@ -282,7 +282,7 @@
     "source": "Components/Account/Pages/Manage/AcceptFundDocuments.razor",
     "target": "src/Course.Web/Components/Pages/Account/AcceptFundDocuments.razor",
     "sourceSha256": "c6b8406f97380c7aac75f45c595eb4003fcf3d892c44a74308bb15ce13c52a6c",
-    "copiedSha256": "a3199abb142ef0fc88a62a386541479f626e5729afc7365a14f7ab3640177e19",
+    "copiedSha256": "049c56fd2bc3b02c16200a4bd8ac8cf3cf2729b9dad9c787e9843103f49b848d",
     "adapted": true,
     "lineEndings": "LF"
   },
@@ -290,7 +290,7 @@
     "source": "Components/Account/Pages/Manage/ChangePassword.razor",
     "target": "src/Course.Web/Components/Pages/Account/ChangePassword.razor",
     "sourceSha256": "9c99befa27d572f14dd7af992640db247955783079228f78584f09bbf193a4c9",
-    "copiedSha256": "595ea10fac86b79463d56fe895bc8039714a3908b079be4de5bad787601df547",
+    "copiedSha256": "f5dc3c9b94383ee9ea55afa356ea575f3f17b933242d79e4c41bd60c396266a1",
     "adapted": true,
     "lineEndings": "LF"
   },
@@ -298,7 +298,7 @@
     "source": "Components/Pages/AccountAdministration.razor",
     "target": "src/Course.Web/Components/Pages/Account/AccountAdministration.razor",
     "sourceSha256": "d2f97cf2154da68283794be8348bc21eb7793cee7fc42897c2ea36b2518db41f",
-    "copiedSha256": "9f4c0c48b415c8323684cbca1536f1896b273b0dd96e98d1cf2a10d4d84d7705",
+    "copiedSha256": "9fec3fb6c937bacd54b7ae4fde5d90eba5d31748ffdd3c9d495c070779c7f93e",
     "adapted": true,
     "lineEndings": "LF"
   },
@@ -322,7 +322,7 @@
     "source": "Components/Pages/Employees.razor",
     "target": "src/Course.Web/Components/Pages/Members/Employees.razor",
     "sourceSha256": "6de311134797f9eaafe5d9eaa7857bc41128c07fe1b425b67caf0c4e162a2bc4",
-    "copiedSha256": "86f0e4dcc6743c49df3a17bdf85e5b7dc0b5358c304e26316b230e1a6ff13000",
+    "copiedSha256": "4d73520bb2cb2940193ae67b9542d3cd5d62615bbe2221dcb783f83f57ec2589",
     "adapted": true,
     "lineEndings": "LF"
   },
@@ -330,7 +330,7 @@
     "source": "Components/Pages/NewEmployee.razor",
     "target": "src/Course.Web/Components/Pages/Members/NewEmployee.razor",
     "sourceSha256": "5b90832466564323d5bcc398bd3c39ef38b2f924511c1c138d598c7de09e1ff9",
-    "copiedSha256": "836edbec31c222a9c2339219e42bd179edda8864f66a834449816cbdf9533b0d",
+    "copiedSha256": "f2712e4f8f12d920ee4f60a958efd200201cae354c4b91ee1295548049736e00",
     "adapted": true,
     "lineEndings": "LF"
   },
@@ -338,7 +338,7 @@
     "source": "Components/Pages/EditEmployeeProfile.razor",
     "target": "src/Course.Web/Components/Pages/Members/EditEmployeeProfile.razor",
     "sourceSha256": "c87bc16042361f6d6c5e4ddd8a3f46d01dedaf00e875d2b7ddbc41e8e4c53e90",
-    "copiedSha256": "62b81cc71502db78e03457af533564b27b01a82e1c7db6a0544adbd181ee9f93",
+    "copiedSha256": "a36fe70753bec73058f2742cd78c6b05df1050ccfdeb7fbf48c98230753c172c",
     "adapted": true,
     "lineEndings": "LF"
   },
@@ -346,7 +346,7 @@
     "source": "Components/Pages/EmployeeImport.razor",
     "target": "src/Course.Web/Components/Pages/Members/EmployeeImport.razor",
     "sourceSha256": "9f63064ec88aea9c05e498249342316ad71bfc35e9276f362faa0de9f5a1ab90",
-    "copiedSha256": "dd0085d8ad13901af3a021bbedc8bcce8a893bfe34ca589983179ad0c981d5a0",
+    "copiedSha256": "372ca349bffdcaef05d030b5c92634fa9e34c3747d3209e3abc8685c80229e81",
     "adapted": true,
     "lineEndings": "LF"
   },
@@ -354,7 +354,7 @@
     "source": "Components/Pages/MembershipEligibilityAdministration.razor",
     "target": "src/Course.Web/Components/Pages/Members/MembershipEligibilityAdministration.razor",
     "sourceSha256": "2a93f5be44d79f45d5e49bf5c310164be72c59cb6b2ee2a671724b2e1de02897",
-    "copiedSha256": "5818377b77a26ac510bc32ffd9ddeead28bd9ce52733e7feb545e12c4b2888ba",
+    "copiedSha256": "c5dc4599a3d452ec1857aa738085dcc535a5a5c17d8be1d46f48a0ea9629744c",
     "adapted": true,
     "lineEndings": "LF"
   },
@@ -362,7 +362,7 @@
     "source": "Components/Pages/OpeningBalanceProposals.razor",
     "target": "src/Course.Web/Components/Pages/Members/OpeningBalanceProposals.razor",
     "sourceSha256": "12d9191dab842612b8d947db10f1b4c318643dad15e9e5d588ed64abffeeecf1",
-    "copiedSha256": "4a90ad5cd3e45e71c5180adfc3d2dd25347012d0dab25ed0854c4648bc635d33",
+    "copiedSha256": "aeeb0b0b50b13a6da9747f24ac6094409555e2ec63395b15ee6e212a7233d8f0",
     "adapted": true,
     "lineEndings": "LF"
   },
@@ -370,7 +370,7 @@
     "source": "Components/Pages/EmployeeProfilePage.razor",
     "target": "src/Course.Web/Components/Pages/Members/EmployeeProfilePage.razor",
     "sourceSha256": "27087c2cd1e634dfce99c0a6136468885b8d29fcac1410910fbb93dd068e5278",
-    "copiedSha256": "4854611e1e9d7a727a76c0a23cb4e3ceb1d6f8659da2acd1951c8c898e966203",
+    "copiedSha256": "34cf4758bfa3ac830897e229384b44d7da6e0b4d8a99130b786ff8ca5f10b5a4",
     "adapted": true,
     "lineEndings": "LF"
   },
@@ -378,7 +378,7 @@
     "source": "Components/Pages/MyEmployeeProfile.razor",
     "target": "src/Course.Web/Components/Pages/Members/EmployeeProfilePage.razor",
     "sourceSha256": "a79ac2f6466370c67da9473e0df2b77eb73249b42f91e23197ff7e921a9073d5",
-    "copiedSha256": "4854611e1e9d7a727a76c0a23cb4e3ceb1d6f8659da2acd1951c8c898e966203",
+    "copiedSha256": "34cf4758bfa3ac830897e229384b44d7da6e0b4d8a99130b786ff8ca5f10b5a4",
     "adapted": true,
     "lineEndings": "LF"
   },
@@ -450,7 +450,7 @@
     "source": "Components/Pages/MonthlyContributionProcessing.razor",
     "target": "src/Course.Web/Components/Pages/Contributions/MonthlyContributionProcessing.razor",
     "sourceSha256": "48805ca3d4c1d0ac337343bde36fe2e09a0681927090c0788a0b55fb07a716bb",
-    "copiedSha256": "77a4c5bd2dfc8ab7b19d4d4db2abdc0624b2307cc2d3c9c96c5c7949aaee9439",
+    "copiedSha256": "b141d9cf0431a290d757d6c47881b022a05406a870351f09d96245f349d30704",
     "adapted": true,
     "lineEndings": "LF"
   },
@@ -458,7 +458,7 @@
     "source": "Components/Pages/EmployeeContributions.razor",
     "target": "src/Course.Web/Components/Pages/Contributions/EmployeeContributions.razor",
     "sourceSha256": "bd36af219c75522a78d2a4d1b6d47a1c2334ec1d9dfe77ba75ff6ff53f979126",
-    "copiedSha256": "1dca0c973c9a1c6e5b4a4821300be07095407cf2643a46161892b4bc58e8bd6c",
+    "copiedSha256": "1180a61578ac506d87a708bff56551a1e523190f8b56faa1d2d1a342abd74182",
     "adapted": true,
     "lineEndings": "LF"
   },
@@ -466,7 +466,7 @@
     "source": "Infrastructure/Contributions/MonthlyContributionStore.cs",
     "target": "src/Course.Web/Application/Contributions/CourseContributionService.cs",
     "sourceSha256": "3ea9ee9d1175acfe35af350a525100e8afc36e8ac7e226f3931e9edc72d77b95",
-    "copiedSha256": "329aec13f20515febd0043875c4482c43cfc8bcd697661b628f4adea2f9063a4",
+    "copiedSha256": "e8c10987604b98e2cf5054c8ffc0f0f942794ef8a3d5167f1eb1c9bd3b66ef74",
     "adapted": true,
     "lineEndings": "LF"
   },
@@ -474,7 +474,7 @@
     "source": "Application/Contributions/ContributionCalendar.cs",
     "target": "src/Course.Web/Application/Contributions/CourseContributionService.cs",
     "sourceSha256": "15dd5388a06efda6629d1cdc6b995c52ff5db78cf7f5e18d127b32d40f5c2fd5",
-    "copiedSha256": "329aec13f20515febd0043875c4482c43cfc8bcd697661b628f4adea2f9063a4",
+    "copiedSha256": "e8c10987604b98e2cf5054c8ffc0f0f942794ef8a3d5167f1eb1c9bd3b66ef74",
     "adapted": true,
     "lineEndings": "LF"
   },
@@ -482,7 +482,7 @@
     "source": "Components/Pages/LoanPolicySettings.razor",
     "target": "src/Course.Web/Components/Pages/Loans/LoanPolicySettings.razor",
     "sourceSha256": "f5d056af7c1b09190572a44c4094d93f3b9fb0990a194c4ec28d359e8ab71b2d",
-    "copiedSha256": "2bb014be970c9d843b669e3f93feb5d886daf21c1185c8839545f06a11a86ece",
+    "copiedSha256": "69dc1ec3d95afb04ab0c42eaa48e1190d52f1580cba7aeb912afd234c4568769",
     "adapted": true,
     "lineEndings": "LF"
   },
@@ -490,7 +490,7 @@
     "source": "Components/Pages/EmployeeLoanRequests.razor",
     "target": "src/Course.Web/Components/Pages/Loans/EmployeeLoanRequests.razor",
     "sourceSha256": "1450801a458d78819f0a3a4bcb4f26b57acfb4f73e05e5f667735db9110a577e",
-    "copiedSha256": "d7d4ce3b4c41ab7c02538c856e5ddf18d82ae6fb7c43121db166308954ac02d3",
+    "copiedSha256": "37884c0b8908af5fdc6a260a77af7de953faeee6f205f8e40aa4f5cdd9bdde68",
     "adapted": true,
     "lineEndings": "LF"
   },
@@ -498,7 +498,7 @@
     "source": "Components/Pages/EmployeeLoanRequestDetail.razor",
     "target": "src/Course.Web/Components/Pages/Loans/EmployeeLoanRequestDetail.razor",
     "sourceSha256": "9b29b1cbf3033c3353881211fe4e291d9007537d6dae330a31573108dacc572b",
-    "copiedSha256": "4cec59d2cfc2b9c425e6247023f86f5a987cdd66a76741dedcc0132981060756",
+    "copiedSha256": "fa351dd0c77c1809bda48a8489497212bef0c06660d97947da7672056241adf7",
     "adapted": true,
     "lineEndings": "LF"
   },
@@ -530,7 +530,7 @@
     "source": "Components/Pages/LoanRequestReview.razor",
     "target": "src/Course.Web/Components/Pages/Loans/EmployeeLoanRequestDetail.razor",
     "sourceSha256": "3529cbeb35ae688b5a0078e19321824b4e197e74682899064e6a32ad76fe42b5",
-    "copiedSha256": "4cec59d2cfc2b9c425e6247023f86f5a987cdd66a76741dedcc0132981060756",
+    "copiedSha256": "fa351dd0c77c1809bda48a8489497212bef0c06660d97947da7672056241adf7",
     "adapted": true,
     "lineEndings": "LF"
   },
@@ -538,7 +538,7 @@
     "source": "Components/Pages/LoanDisbursements.razor",
     "target": "src/Course.Web/Components/Pages/Loans/LoanDisbursements.razor",
     "sourceSha256": "72d0faefa6a40a00963572243439287a9a920e09eb2f1d44ef16f4f27dc71eb3",
-    "copiedSha256": "6cc2c7e71c103763094570c7a770bc00ee0d6991006853882bc3503d5c164258",
+    "copiedSha256": "837f541b4817b190926f9a92294c842cfb8e378352ec0a01e2d297e55faec84a",
     "adapted": true,
     "lineEndings": "LF"
   },
@@ -546,7 +546,7 @@
     "source": "Components/Pages/EmployeeOperationalLoan.razor",
     "target": "src/Course.Web/Components/Pages/Loans/EmployeeOperationalLoan.razor",
     "sourceSha256": "1a68abb6f1b1d77d58bb8d036d222182d6f6dd6cf20693371bb9fdece190c23f",
-    "copiedSha256": "0b7a7159b982da6fcbf23d061d9b7b76e74e28be98608b69e17eada78136490b",
+    "copiedSha256": "98e4ae2a3850c01396491d9c97d3952e785ebaf0c160d997e74cf39313aabee6",
     "adapted": true,
     "lineEndings": "LF"
   },
@@ -626,7 +626,7 @@
     "source": "Resources/Localization/ManualBalanceAdjustmentResources.resx",
     "target": "src/Course.Web/Resources/Localization/ManualBalanceAdjustmentResources.resx",
     "sourceSha256": "37ad9a5858df149756250942352de494bfa9f5dc29a11407c207c21d73ed0f3f",
-    "copiedSha256": "21a1a8999316df51551667a9be4c7e4079b010a284cfaa9033ffff7299ecb4ca",
+    "copiedSha256": "243347db21897028a1b863f5dec3a3ca6e72ffc2801efa08bc4af60d01db40b6",
     "adapted": true,
     "lineEndings": "LF"
   },
@@ -642,7 +642,7 @@
     "source": "Resources/Localization/ContributionResources.resx",
     "target": "src/Course.Web/Resources/Localization/ContributionResources.resx",
     "sourceSha256": "d53e12727e09c549f3e27d60ff9db697c3dea538e5ca085ce48a3d6985e492b9",
-    "copiedSha256": "27d0dce54a5abd4eed9204601d686ef94e285b04a48f642c6bb9b2f141621d4f",
+    "copiedSha256": "a7f66abf0b2c2e6ede8469807484559cda2c8076dd049ac8fac4293aad1df18a",
     "adapted": true,
     "lineEndings": "LF"
   },
@@ -682,7 +682,7 @@
     "source": "Components/Pages/FundCash.razor",
     "target": "src/Course.Web/Components/Pages/Completion/FundCash.razor",
     "sourceSha256": "621b5a9c84c25f5c7e8993e9d84025ede0e7a27e803fd71471245f0707358979",
-    "copiedSha256": "6128c95209168fc4f8488471dcaaa7357ea536681e91d20e38ed4c57a0197d29",
+    "copiedSha256": "3d13f1941610e387a1d9a1ed72d071676e9e9fa6b5d259cadd480bc6a20f2ce6",
     "adapted": true,
     "lineEndings": "LF"
   },
@@ -722,7 +722,7 @@
     "source": "Resources/Localization/FinancialCorrectionResources.resx",
     "target": "src/Course.Web/Resources/Localization/FinancialCorrectionResources.resx",
     "sourceSha256": "850f30e241015c2006d6ca275010b830262915a869bee45cf52c066e4de77070",
-    "copiedSha256": "311dfb13ed5d8dae129cff5b44352c531aa130f4c51dfcbd608200d5da73bc42",
+    "copiedSha256": "c458bcabfdf4dc3c6fb359736072073a73082c168ad1d531badadaa68e34b250",
     "adapted": true,
     "lineEndings": "LF"
   },
@@ -746,7 +746,7 @@
     "source": "Resources/Localization/NotificationResources.resx",
     "target": "src/Course.Web/Resources/Localization/NotificationResources.resx",
     "sourceSha256": "0e7a80a6b933680caec86360b0f2600cd290f702c222c19a1d52daf13a7002de",
-    "copiedSha256": "9da76b84eeb1d89a5a4b12f0f15fd4c86cbf2f6ef5503053095ad400f67709aa",
+    "copiedSha256": "b5234a37dfddcd25d1d11aaa80bee7c35ebaaf3f78cbf004d9e47441a40223eb",
     "adapted": true,
     "lineEndings": "LF"
   },
@@ -787,6 +787,78 @@
     "target": "src/Course.Web/Application/Members/CourseMemberRules.cs",
     "sourceSha256": "07794ab2ff001ae341a9d0c4dd8af10bcbf361c936232a4e63d91be3e465407b",
     "copiedSha256": "759dc62376726122be41b9e7e037ab5da9f79f81ee275236262f4482335ba26e",
+    "adapted": true,
+    "lineEndings": "LF"
+  },
+  {
+    "source": "Components/Layout/MainLayout.razor",
+    "target": "src/Course.Web/Components/Layout/MainLayout.razor",
+    "sourceSha256": "4c9d267d143e9beb16aa0af61730bbda9a9fb46f8b1df7bba36ee7dfa7758d3b",
+    "copiedSha256": "3df8ac91cd91c4e780d69888943c32644c761c2b60c0a37afd54b2ff78d66ffe",
+    "adapted": true,
+    "lineEndings": "LF"
+  },
+  {
+    "source": "Components/Layout/MainLayout.razor.css",
+    "target": "src/Course.Web/Components/Layout/MainLayout.razor.css",
+    "sourceSha256": "4d4b1a29049e6f16a1c7c85238113333e95e05e2355c610a24fed982b4750dec",
+    "copiedSha256": "fc7ff38eb384c0d7ffbc4981332a98e95df386637b94cafd66b9f11053b54bce",
+    "adapted": true,
+    "lineEndings": "LF"
+  },
+  {
+    "source": "Components/Layout/NavMenu.razor.css",
+    "target": "src/Course.Web/Components/Layout/NavMenu.razor.css",
+    "sourceSha256": "a6d34dac15febe3ad786d69e69e0f5d3485bee6d91bcf620712e66ff0dfd4162",
+    "copiedSha256": "bd34759244ce617dbb8409f8c5535607ecac03f59b6a9dbe81d6efd9c63e9546",
+    "adapted": true,
+    "lineEndings": "LF"
+  },
+  {
+    "source": "Components/Layout/NavMenu.razor",
+    "target": "src/Course.Web/Components/Layout/NavMenu.razor",
+    "sourceSha256": "4cdf3922c5765d4abb356f289312529afd95ad22ef82199a0e4e08cf967a2920",
+    "copiedSha256": "fe6291ecf32dd257197919ae6e0af65e8c23e3e304f1533b6d4bcf4f600b289b",
+    "adapted": true,
+    "lineEndings": "LF"
+  },
+  {
+    "source": "Resources/Localization/FundInitializationResources.resx",
+    "target": "src/Course.Web/Resources/Localization/FundInitializationResources.resx",
+    "sourceSha256": "4a2111e19a58a0aa82abd2372f33e6a461a93838ef8e3c86e96e5506c3561f41",
+    "copiedSha256": "ba0eb4eaed090e6e71d4ee9be9c27f3a640ddf4e832547f99a3e5a13ea652575",
+    "adapted": true,
+    "lineEndings": "LF"
+  },
+  {
+    "source": "Resources/Localization/DashboardResources.resx",
+    "target": "src/Course.Web/Resources/Localization/DashboardResources.resx",
+    "sourceSha256": "684311f2ff3cf9bfa38714ca06b5917684127184318c70b15fecee8ebf1cfea7",
+    "copiedSha256": "cb9e0d673c5b83f3308e144c7f6a409654657bdda4f0e116dacf3cfffb0576f8",
+    "adapted": true,
+    "lineEndings": "LF"
+  },
+  {
+    "source": "Resources/Localization/AccountAdministrationResources.resx",
+    "target": "src/Course.Web/Resources/Localization/AccountAdministrationResources.resx",
+    "sourceSha256": "d28b20b80ee99d4382bbcf7c4af1b9dfda88fdfc402399851c21a5658a8695d7",
+    "copiedSha256": "98a7f7594a4b6cdedca382c239c3e36aeb8675cee06c9b6f6c6b8df2e95e3ea2",
+    "adapted": true,
+    "lineEndings": "LF"
+  },
+  {
+    "source": "Resources/Localization/MonthlyShareResources.resx",
+    "target": "src/Course.Web/Resources/Localization/MonthlyShareResources.resx",
+    "sourceSha256": "dd6cf07186380aa1a6e39e3efc593f0d8d132252a1447eaf81a35d45b247b658",
+    "copiedSha256": "70d898b9b4e07094179173f9bc2b747eac10d271ade9e9926f20c745ed77c3fa",
+    "adapted": true,
+    "lineEndings": "LF"
+  },
+  {
+    "source": "Resources/Localization/LoanResources.resx",
+    "target": "src/Course.Web/Resources/Localization/LoanResources.resx",
+    "sourceSha256": "efb23c39926b6700097fd28829453bc5563615e5732055c9819f9436b312b920",
+    "copiedSha256": "8bf5e631722a6d5cd856d16cb611be123f6acf6f5f2ea5ebb52a7be804def046",
     "adapted": true,
     "lineEndings": "LF"
   }

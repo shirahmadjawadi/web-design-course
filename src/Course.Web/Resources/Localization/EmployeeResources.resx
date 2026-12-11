@@ -15,4 +15,16 @@
   <data name="ClearSearchFilters" xml:space="preserve">
     <value>پاک کردن جستجو و نمایش همه نتایج</value>
   </data>
+  <data name="Employees" xml:space="preserve">
+    <value>کارکنان</value>
+  </data>
+  <data name="AddUser" xml:space="preserve">
+    <value>افزودن کاربر</value>
+  </data>
+  <data name="AddIndividual" xml:space="preserve">
+    <value>افزودن انفرادی</value>
+  </data>
+  <data name="AddBulkExcel" xml:space="preserve">
+    <value>افزودن گروهی با Excel</value>
+  </data>
 </root>
