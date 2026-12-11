@@ -1,5 +1,7 @@
 <Project>
   <PropertyGroup>
+    <!-- Dev Kit can inject .NET 10 ProjectData tasks into terminals using this .NET 9 SDK. -->
+    <EnableProjectDataOnBuild>false</EnableProjectDataOnBuild>
     <AnalysisLevel>latest-Recommended</AnalysisLevel>
     <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
