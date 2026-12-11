@@ -449,7 +449,7 @@
     "pages": [
       "EmployeeLoanRequestDetail"
     ],
-    "implementationStatus": "PartialWithdrawalAndCancellationRequest"
+    "implementationStatus": "LoanDecisionAndPaymentDemo"
   },
   {
     "number": 32,
@@ -464,7 +464,7 @@
       "LoanRequestQueue",
       "LoanRequestReview"
     ],
-    "implementationStatus": "ReadOnlyQueueAndConversation"
+    "implementationStatus": "LoanDecisionAndPaymentDemo"
   },
   {
     "number": 33,
@@ -491,9 +491,10 @@
       "UC-10"
     ],
     "pages": [
-      "LoanDisbursements"
+      "LoanDisbursements",
+      "FinancialOperationalLoan"
     ],
-    "implementationStatus": "Planned"
+    "implementationStatus": "LoanDecisionAndPaymentDemo"
   },
   {
     "number": 35,
@@ -506,9 +507,11 @@
       "UC-11"
     ],
     "pages": [
-      "EmployeeOperationalLoan"
+      "EmployeeOperationalLoan",
+      "OwnOperationalLoans",
+      "FinancialOperationalLoan"
     ],
-    "implementationStatus": "Planned"
+    "implementationStatus": "PartialActiveLoanFreeze"
   },
   {
     "number": 36,
@@ -537,7 +540,7 @@
     "pages": [
       "EmployeeOperationalLoan"
     ],
-    "implementationStatus": "Planned"
+    "implementationStatus": "PartialScheduleView"
   },
   {
     "number": 38,
@@ -756,9 +759,10 @@
       "EmployeeContributions",
       "EmployeeOperationalLoan",
       "EmployeeBalanceAdjustments",
-      "EmployeeFinancialCorrections"
+      "EmployeeFinancialCorrections",
+      "OwnOperationalLoans"
     ],
-    "implementationStatus": "PartialContributionHistory"
+    "implementationStatus": "PartialContributionsAndLoans"
   },
   {
     "number": 53,

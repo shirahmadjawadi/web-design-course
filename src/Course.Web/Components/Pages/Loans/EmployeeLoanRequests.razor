@@ -4,7 +4,7 @@
 @inject NavigationManager Navigation
 <PageTitle>درخواست‌های وام نمونه</PageTitle>
 @{var ownPage=Navigation.ToBaseRelativePath(Navigation.Uri).Split('?', '#')[0].Trim('/')=="employee/loans";var listing=Loans.List(search,status,page,ownPage);}
-<h1>@(ownPage?"شرایط و درخواست وام من":"گفت‌وگوی درخواست‌های وام")</h1>
+<h1>@(ownPage?"شرایط و درخواست وام من":"بررسی درخواست‌های وام")</h1>
 @if(ownPage){
 var eligibility=Loans.Eligibility;var preview=Loans.Preview(amount);
 <dl class="profile-grid"><div><dt>موجودی واجد شرایط نمونه (ریال)</dt><dd>@eligibility.BalanceRials.ToString("N0")</dd></div><div><dt>سقف مجاز (ریال)</dt><dd>@eligibility.CeilingRials.ToString("N0")</dd></div></dl>
@@ -14,7 +14,7 @@ var eligibility=Loans.Eligibility;var preview=Loans.Preview(amount);
 @if(preview is not null){<section class="card p-3 mb-3" aria-live="polite"><h2 class="h5">پیش‌نمایش اقساط</h2><p>@preview.Count قسط</p><p>قسط معمول: @preview.RegularRials.ToString("N0") ریال</p><p>قسط آخر: @preview.FinalRials.ToString("N0") ریال</p><p>پیش‌نمایش سررسید ایجاد نمی‌کند؛ برنامهٔ پرداخت پس از ثبت پرداخت وام ساخته خواهد شد.</p></section>}
 <label for="loan-explanation">توضیح اختیاری</label><textarea id="loan-explanation" class="form-control mb-2" maxlength="1000" @bind="explanation"></textarea>
 <button class="btn btn-primary" disabled="@(preview is null)" @onclick="()=>confirming=true">ثبت درخواست وام نمونه</button>
-}else{<p>در این بخش، مشاهده و گفت‌وگو اجرا شده است. تصمیم نهایی مدیر و ثبت پرداخت در بخش بعد تکمیل می‌شوند.</p>}
+}else{<p>جزئیات درخواست را برای تأیید، رد یا بررسی تقاضای لغو باز کنید. تأیید شما پرداخت وام نیست؛ ثبت پرداخت برای مدیر مالی است.</p>}
 <StatusMessage Message="@message" IsError="@error" />
 <h2 class="h5 mt-4">درخواست‌ها</h2><SearchBox Id="loan-search" Label="جست‌وجو" Placeholder="نام عضو" ButtonText="جست‌وجو" Value="@search" ValueChanged="v=>search=v" OnSearch="()=>page=1" />
 <label for="loan-status">وضعیت درخواست</label><select id="loan-status" class="form-select mb-3" @bind="status" @bind:after="ResetPage"><option value="">همه</option>@foreach(var value in new[]{"PendingReview","Approved","Withdrawn","CancellationRequested","Rejected","Cancelled","Disbursed"}){<option value="@value">@CourseLoanService.StatusText(value)</option>}</select>

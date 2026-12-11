@@ -10,7 +10,9 @@
     "requests",
     "events",
     "messages",
-    "lifecycle"
+    "lifecycle",
+    "disbursements",
+    "installments"
   ],
   "properties": {
     "schemaVersion": {
@@ -51,6 +53,20 @@
       "type": "array",
       "items": {
         "$ref": "#/$defs/lifecycle"
+      },
+      "maxItems": 0
+    },
+    "disbursements": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/disbursement"
+      },
+      "maxItems": 0
+    },
+    "installments": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/installment"
       },
       "maxItems": 0
     }
@@ -199,7 +215,9 @@
             "Withdrawn",
             "CancellationRequested",
             "Cancelled",
-            "Disbursed"
+            "Disbursed",
+            "CancellationAccepted",
+            "CancellationRejected"
           ]
         },
         "reason": {
@@ -311,7 +329,9 @@
         "requests",
         "events",
         "messages",
-        "lifecycle"
+        "lifecycle",
+        "disbursements",
+        "installments"
       ],
       "properties": {
         "schemaVersion": {
@@ -349,6 +369,110 @@
           "items": {
             "$ref": "#/$defs/lifecycle"
           }
+        },
+        "disbursements": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/disbursement"
+          }
+        },
+        "installments": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/installment"
+          }
+        }
+      }
+    },
+    "disbursement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "requestId",
+        "memberId",
+        "principalRials",
+        "installmentCount",
+        "processingDay",
+        "reference",
+        "actorId",
+        "occurredAtUtc"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "requestId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "memberId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "principalRials": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9223372036854775807
+        },
+        "installmentCount": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 120
+        },
+        "processingDay": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 29
+        },
+        "reference": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "actorId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "occurredAtUtc": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "(Z|\\+00:00)$"
+        }
+      }
+    },
+    "installment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "loanId",
+        "sequence",
+        "amountRials",
+        "dueDate"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "loanId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "sequence": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 120
+        },
+        "amountRials": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9223372036854775807
+        },
+        "dueDate": {
+          "type": "string",
+          "format": "date"
         }
       }
     }

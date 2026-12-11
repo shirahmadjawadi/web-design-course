@@ -556,9 +556,9 @@
       "مدیر صندوق"
     ],
     "source": "Components/Pages/LoanRequestQueue.razor",
-    "status": "ReadOnlyLoanQueue",
+    "status": "LoanDecisionAndPaymentDemo",
     "implementedFile": "src/Course.Web/Components/Pages/Loans/EmployeeLoanRequests.razor",
-    "evidence": "docs/13_LOAN_REQUESTS_DEMO.md; docs/08_VALIDATION.md"
+    "evidence": "docs/14_LOAN_DECISIONS_DEMO.md; docs/08_VALIDATION.md"
   },
   {
     "name": "LoanRequestReview",
@@ -578,9 +578,9 @@
       "مدیر صندوق"
     ],
     "source": "Components/Pages/LoanRequestReview.razor",
-    "status": "LoanConversationOnly",
+    "status": "LoanDecisionAndPaymentDemo",
     "implementedFile": "src/Course.Web/Components/Pages/Loans/EmployeeLoanRequestDetail.razor",
-    "evidence": "docs/13_LOAN_REQUESTS_DEMO.md; docs/08_VALIDATION.md"
+    "evidence": "docs/14_LOAN_DECISIONS_DEMO.md; docs/08_VALIDATION.md"
   },
   {
     "name": "LoanDisbursements",
@@ -597,7 +597,9 @@
       "مدیر مالی"
     ],
     "source": "Components/Pages/LoanDisbursements.razor",
-    "status": "Planned"
+    "status": "LoanDecisionAndPaymentDemo",
+    "implementedFile": "src/Course.Web/Components/Pages/Loans/LoanDisbursements.razor",
+    "evidence": "docs/14_LOAN_DECISIONS_DEMO.md; docs/08_VALIDATION.md"
   },
   {
     "name": "EmployeeOperationalLoan",
@@ -619,7 +621,9 @@
       "مدیر مالی"
     ],
     "source": "Components/Pages/EmployeeOperationalLoan.razor",
-    "status": "Planned"
+    "status": "LoanDecisionAndPaymentDemo",
+    "implementedFile": "src/Course.Web/Components/Pages/Loans/EmployeeOperationalLoan.razor",
+    "evidence": "docs/14_LOAN_DECISIONS_DEMO.md; docs/08_VALIDATION.md"
   },
   {
     "name": "InstallmentProcessing",
@@ -1267,5 +1271,44 @@
     "status": "ContributionDemoImplemented",
     "implementedFile": "src/Course.Web/Components/Pages/Contributions/LateContributions.razor",
     "evidence": "docs/12_CONTRIBUTIONS_DEMO.md"
+  },
+  {
+    "name": "OwnOperationalLoans",
+    "routes": [
+      "/employee/operational-loans"
+    ],
+    "requirements": [
+      "FR-35",
+      "FR-52"
+    ],
+    "useCases": [
+      "UC-02",
+      "UC-10"
+    ],
+    "roles": [
+      "عضو صندوق"
+    ],
+    "status": "LoanDecisionAndPaymentDemo",
+    "implementedFile": "src/Course.Web/Components/Pages/Loans/EmployeeOperationalLoan.razor",
+    "evidence": "docs/14_LOAN_DECISIONS_DEMO.md"
+  },
+  {
+    "name": "FinancialOperationalLoan",
+    "routes": [
+      "/financial-admin/loans/{LoanId:guid}"
+    ],
+    "requirements": [
+      "FR-34",
+      "FR-35"
+    ],
+    "useCases": [
+      "UC-10"
+    ],
+    "roles": [
+      "مدیر مالی"
+    ],
+    "status": "LoanDecisionAndPaymentDemo",
+    "implementedFile": "src/Course.Web/Components/Pages/Loans/EmployeeOperationalLoan.razor",
+    "evidence": "docs/14_LOAN_DECISIONS_DEMO.md"
   }
 ]

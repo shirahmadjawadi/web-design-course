@@ -119,6 +119,8 @@ public sealed class CourseAccountService(ICourseAccountStore store, TimeProvider
             "/employee/monthly-share" => HasLinkedEmployee,
             "/employee/contributions" => HasLinkedEmployee,
             "/employee/loans" => HasLinkedEmployee,
+            "/employee/operational-loans" => HasLinkedEmployee,
+            "/financial-admin/loan-disbursements" => IsFinancialAdmin,
             "/admin/loan-policy" or "/admin/loan-requests" => IsFundAdmin,
             "/financial-admin/monthly-processing" or "/financial-admin/monthly-contributions" or "/financial-admin/late-contributions" => IsFinancialAdmin,
             "/admin/monthly-share-options" => IsFundAdmin,
@@ -129,7 +131,7 @@ public sealed class CourseAccountService(ICourseAccountStore store, TimeProvider
             "/Account/Manage" => IsReady,
             "/Account/Manage/ChangePassword" => CurrentRecord.DocumentsAcceptedAtUtc is not null || IsReady,
             "/Account/Manage/AcceptFundDocuments" => true,
-            _ => path.StartsWith("/admin/employees/", StringComparison.Ordinal) && CanManageMembers || path.StartsWith("/financial-admin/monthly-share-requests/", StringComparison.Ordinal) && IsFinancialAdmin || path.StartsWith("/employee/loans/", StringComparison.Ordinal) && HasLinkedEmployee || path.StartsWith("/admin/loan-requests/", StringComparison.Ordinal) && IsFundAdmin
+            _ => path.StartsWith("/admin/employees/", StringComparison.Ordinal) && CanManageMembers || path.StartsWith("/financial-admin/monthly-share-requests/", StringComparison.Ordinal) && IsFinancialAdmin || path.StartsWith("/employee/loans/", StringComparison.Ordinal) && HasLinkedEmployee || path.StartsWith("/admin/loan-requests/", StringComparison.Ordinal) && IsFundAdmin || path.StartsWith("/employee/operational-loans/", StringComparison.Ordinal) && HasLinkedEmployee || path.StartsWith("/financial-admin/loans/", StringComparison.Ordinal) && IsFinancialAdmin
         };
         return new(allowed, allowed ? null : "/Account/AccessDenied");
     }

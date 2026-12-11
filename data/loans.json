@@ -5,5 +5,7 @@
   "requests": [],
   "events": [],
   "messages": [],
-  "lifecycle": []
+  "lifecycle": [],
+  "disbursements": [],
+  "installments": []
 }

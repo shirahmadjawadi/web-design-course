@@ -498,7 +498,7 @@
     "source": "Components/Pages/EmployeeLoanRequests.razor",
     "target": "src/Course.Web/Components/Pages/Loans/EmployeeLoanRequests.razor",
     "sourceSha256": "1450801a458d78819f0a3a4bcb4f26b57acfb4f73e05e5f667735db9110a577e",
-    "copiedSha256": "5668ba29a6bfc9dae2f0915a95b40110fb66f42218474f8f89f3b60b0df80c2a",
+    "copiedSha256": "d7d4ce3b4c41ab7c02538c856e5ddf18d82ae6fb7c43121db166308954ac02d3",
     "adapted": true,
     "lineEndings": "LF"
   },
@@ -506,7 +506,7 @@
     "source": "Components/Pages/EmployeeLoanRequestDetail.razor",
     "target": "src/Course.Web/Components/Pages/Loans/EmployeeLoanRequestDetail.razor",
     "sourceSha256": "9b29b1cbf3033c3353881211fe4e291d9007537d6dae330a31573108dacc572b",
-    "copiedSha256": "e86a40f15bca7a92f7c803fc88e90083c705108dd59b67c135ae76652ad7863d",
+    "copiedSha256": "4cec59d2cfc2b9c425e6247023f86f5a987cdd66a76741dedcc0132981060756",
     "adapted": true,
     "lineEndings": "LF"
   },
@@ -514,7 +514,7 @@
     "source": "Domain/Loans/LoanRequestRules.cs",
     "target": "src/Course.Web/Domain/Loans/CourseLoanRules.cs",
     "sourceSha256": "0b7c2af2cf976a0c1ac76ee7bf95ee0c889be5e5fb092e14f02f476daba72c69",
-    "copiedSha256": "895e3b21c9a4db97f5120de1c5c52cc82ed705b7f21775ae26e100e1c25f9e04",
+    "copiedSha256": "3e015ab9a53ed03a67b26ef9d259ffae2644cd52ef104fba7092e3a815f184b5",
     "adapted": true,
     "lineEndings": "LF"
   },
@@ -522,7 +522,7 @@
     "source": "Domain/Loans/LoanEligibilityHistory.cs",
     "target": "src/Course.Web/Domain/Loans/CourseLoanRules.cs",
     "sourceSha256": "50077ad3f21fb21d833b27bb33b72d84c4859130eb990f0e1fefd7d12d89de99",
-    "copiedSha256": "895e3b21c9a4db97f5120de1c5c52cc82ed705b7f21775ae26e100e1c25f9e04",
+    "copiedSha256": "3e015ab9a53ed03a67b26ef9d259ffae2644cd52ef104fba7092e3a815f184b5",
     "adapted": true,
     "lineEndings": "LF"
   },
@@ -530,7 +530,31 @@
     "source": "Domain/Loans/OperationalLoan.cs",
     "target": "src/Course.Web/Domain/Loans/CourseLoanRules.cs",
     "sourceSha256": "9a2c9b03e7decda26ab3806fa5c217b86c8c40b52102315e7b8d1fc66e46739e",
-    "copiedSha256": "895e3b21c9a4db97f5120de1c5c52cc82ed705b7f21775ae26e100e1c25f9e04",
+    "copiedSha256": "3e015ab9a53ed03a67b26ef9d259ffae2644cd52ef104fba7092e3a815f184b5",
+    "adapted": true,
+    "lineEndings": "LF"
+  },
+  {
+    "source": "Components/Pages/LoanRequestReview.razor",
+    "target": "src/Course.Web/Components/Pages/Loans/EmployeeLoanRequestDetail.razor",
+    "sourceSha256": "3529cbeb35ae688b5a0078e19321824b4e197e74682899064e6a32ad76fe42b5",
+    "copiedSha256": "4cec59d2cfc2b9c425e6247023f86f5a987cdd66a76741dedcc0132981060756",
+    "adapted": true,
+    "lineEndings": "LF"
+  },
+  {
+    "source": "Components/Pages/LoanDisbursements.razor",
+    "target": "src/Course.Web/Components/Pages/Loans/LoanDisbursements.razor",
+    "sourceSha256": "72d0faefa6a40a00963572243439287a9a920e09eb2f1d44ef16f4f27dc71eb3",
+    "copiedSha256": "6cc2c7e71c103763094570c7a770bc00ee0d6991006853882bc3503d5c164258",
+    "adapted": true,
+    "lineEndings": "LF"
+  },
+  {
+    "source": "Components/Pages/EmployeeOperationalLoan.razor",
+    "target": "src/Course.Web/Components/Pages/Loans/EmployeeOperationalLoan.razor",
+    "sourceSha256": "1a68abb6f1b1d77d58bb8d036d222182d6f6dd6cf20693371bb9fdece190c23f",
+    "copiedSha256": "bf4c1c2c37dd03e1fd4c85bd3dbf5da2bff28d8622653e38d116368015337732",
     "adapted": true,
     "lineEndings": "LF"
   }

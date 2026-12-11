@@ -13,12 +13,17 @@ public sealed record LoanPreview(long AmountRials, int Count, long RegularRials,
 public sealed record LoanRequestView(CourseLoanRequest Request, string MemberName, string Status, IReadOnlyList<CourseLoanRequestEvent> Events, IReadOnlyList<CourseLoanMessage> Messages);
 public sealed record LoanRequestPage(IReadOnlyList<LoanRequestView> Items, int Page, int TotalCount);
 public sealed record LoanSubmitResult(bool Saved, string Message, Guid? RequestId = null);
+public sealed record LoanDisbursementCandidate(LoanRequestView Detail, int ProcessingDay, DateOnly FirstDueDate);
+public sealed record LoanDisbursementPage(IReadOnlyList<LoanDisbursementCandidate> Items, int Page, int TotalCount);
+public sealed record OperationalLoanView(CourseLoanDisbursement Loan, string MemberName, string Status, long BalanceRials,
+    long FrozenRials, long AvailableRials, IReadOnlyList<CourseLoanInstallment> Installments);
 
 public sealed class CourseLoanService(CourseLoanData data, CourseMemberData members, CourseContributionData contributions,
     CourseAccountService accounts, TimeProvider time)
 {
     public bool CanManage => accounts.IsFundAdmin;
     public bool HasMember => accounts.HasLinkedEmployee;
+    public bool CanDisburse => accounts.IsFinancialAdmin;
     public CourseLoanPolicy? Policy => CanManage ? data.Policy : null;
     public DateOnly Today => LocalDate(time.GetUtcNow());
     public LoanEligibility Eligibility => accounts.HasLinkedEmployee ? EligibilityFor(accounts.Current!.EmployeeId!.Value) : new(false, 0, 0, "پروندهٔ متصل به حساب لازم است.", null);
@@ -111,13 +116,75 @@ public sealed class CourseLoanService(CourseLoanData data, CourseMemberData memb
         return new(true, "پیام نمونه به گفت‌وگو افزوده شد.");
     }
     private bool Allowed(CourseLoanRequest request) => CanManage || HasMember && request.MemberId == accounts.Current!.EmployeeId;
-    private string Status(Guid id) => data.Events.Where(x => x.RequestId == id).LastOrDefault()?.Kind ?? "PendingReview";
+    private string Status(Guid id) => (data.Events.Where(x => x.RequestId == id).LastOrDefault()?.Kind ?? "PendingReview") switch
+    { "CancellationAccepted" => "Cancelled", "CancellationRejected" => "Approved", var kind => kind };
     private LoanRequestView View(CourseLoanRequest request)
     {
         var member = members.Members.Single(x => x.Id == request.MemberId);
         return new(request, $"{member.FirstName} {member.LastName}", Status(request.Id), data.Events.Where(x => x.RequestId == request.Id).ToArray(), data.Messages.Where(x => x.RequestId == request.Id).ToArray());
     }
     private static DateOnly LocalDate(DateTimeOffset value) => DateOnly.FromDateTime(TimeZoneInfo.ConvertTime(value, TimeZoneInfo.FindSystemTimeZoneById("Asia/Tehran")).DateTime);
-    public static string StatusText(string value) => value switch { "PendingReview" => "در انتظار بررسی", "Approved" => "تأییدشده", "Withdrawn" => "پس‌گرفته‌شده", "CancellationRequested" => "در انتظار بررسی لغو", "Rejected" => "ردشده", "Cancelled" => "لغوشده", "Disbursed" => "پرداخت‌شده", _ => value };
+    public static string StatusText(string value) => value switch { "PendingReview" => "در انتظار بررسی", "Approved" => "تأییدشده", "Withdrawn" => "پس‌گرفته‌شده", "CancellationRequested" => "در انتظار بررسی لغو", "Rejected" => "ردشده", "Cancelled" => "لغوشده", "Disbursed" => "پرداخت‌شده", "CancellationAccepted" => "لغو تأیید شد", "CancellationRejected" => "لغو رد شد", _ => value };
+    public ShareResult Review(Guid id, string action, Guid? expectedEventId, string note, bool confirmed)
+    {
+        if (!CanManage) return Failed("تصمیم درخواست فقط برای مدیر صندوق مجاز است.");
+        if (!confirmed) return Failed("تصمیم نهایی را تأیید کنید.");
+        var request = data.Requests.SingleOrDefault(x => x.Id == id);
+        if (request is null || LastEventId(id) != expectedEventId) return Failed("درخواست تغییر کرده یا پیدا نشد؛ جزئیات را دوباره بررسی کنید.");
+        if (note.Length > 1000 || (action is "Reject" or "RejectCancellation") && string.IsNullOrWhiteSpace(note)) return Failed("برای رد، دلیل الزامی و حداکثر ۱۰۰۰ نویسه است.");
+        var kind = (Status(id), action) switch
+        {
+            ("PendingReview", "Approve") => "Approved", ("PendingReview", "Reject") => "Rejected",
+            ("CancellationRequested", "AcceptCancellation") => "CancellationAccepted", ("CancellationRequested", "RejectCancellation") => "CancellationRejected", _ => null
+        };
+        if (kind is null) return Failed("این اقدام در وضعیت فعلی مجاز نیست.");
+        if (kind == "Approved" && (request.InstallmentCount is < 1 or > 120 || request.AmountRials < request.InstallmentCount)) return Failed("مبلغ و تعداد اقساط ثبت‌شده قابل زمان‌بندی نیستند.");
+        data.Events.Add(new(Guid.NewGuid(), id, kind, note.Trim(), accounts.Current!.Id, time.GetUtcNow()));
+        return new(true, "تصمیم به سابقه افزوده شد؛ تأیید درخواست به معنی پرداخت وام نیست.");
+    }
+    public LoanDisbursementPage AwaitingDisbursement(string? search, int page)
+    {
+        if (!CanDisburse) return new([], 1, 0);
+        var query = (search ?? "").Trim();
+        var all = data.Requests.Where(x => Status(x.Id) == "Approved").Select(View)
+            .Where(x => query.Length == 0 || x.MemberName.Contains(query, StringComparison.OrdinalIgnoreCase)).OrderBy(x => x.Request.OccurredAtUtc).ToArray();
+        var current = Math.Clamp(page, 1, Math.Max(1, (all.Length + 4) / 5));
+        return new(all.Skip((current - 1) * 5).Take(5).Select(x => new LoanDisbursementCandidate(x, contributions.ProcessingDay, CourseLoanRules.FirstDueDate(Today, contributions.ProcessingDay))).ToArray(), current, all.Length);
+    }
+    public ShareResult Disburse(Guid id, Guid? expectedEventId, int expectedProcessingDay, DateOnly expectedFirstDue, string reference, bool confirmed)
+    {
+        if (!CanDisburse) return Failed("ثبت پرداخت فقط برای مدیر مالی مجاز است.");
+        if (!confirmed) return Failed("ثبت نهایی پرداخت و برنامهٔ اقساط را تأیید کنید.");
+        var request = data.Requests.SingleOrDefault(x => x.Id == id);
+        if (request is null || Status(id) != "Approved" || LastEventId(id) != expectedEventId || data.Disbursements.Any(x => x.RequestId == id)) return Failed("درخواست تغییر کرده، پرداخت شده یا در انتظار بررسی لغو است.");
+        if (HasActiveLoan(request.MemberId)) return Failed("این عضو وام فعال دارد.");
+        if (reference.Length > 100) return Failed("مرجع نمونه حداکثر ۱۰۰ نویسه است.");
+        var now = time.GetUtcNow(); var day = contributions.ProcessingDay; var date = LocalDate(now);
+        if (day != expectedProcessingDay || CourseLoanRules.FirstDueDate(date, day) != expectedFirstDue) return Failed("روز پردازش یا اولین سررسید تغییر کرده است؛ فهرست را دوباره باز کنید.");
+        if (request.InstallmentCount is < 1 or > 120 || request.AmountRials < request.InstallmentCount) return Failed("مبلغ و تعداد اقساط قابل زمان‌بندی نیستند.");
+        var loanId = Guid.NewGuid(); var schedule = CourseLoanRules.GenerateSchedule(loanId, request.AmountRials, request.InstallmentCount, date, day);
+        data.Disbursements.Add(new(loanId, id, request.MemberId, request.AmountRials, request.InstallmentCount, day, reference.Trim(), accounts.Current!.Id, now));
+        data.Installments.AddRange(schedule);
+        data.Lifecycle.Add(new(Guid.NewGuid(), loanId, request.MemberId, "Disbursed", data.Policy.WaitingMonths, now));
+        data.Events.Add(new(Guid.NewGuid(), id, "Disbursed", reference.Trim(), accounts.Current.Id, now));
+        return new(true, "پرداخت نمونه ثبت و وام فعال و برنامهٔ اقساط ساخته شد؛ هیچ انتقال وجه واقعی انجام نشد.");
+    }
+    public IReadOnlyList<OperationalLoanView> PaidLoans(bool ownOnly = false) => !CanDisburse && !HasMember ? [] : data.Disbursements
+        .Where(x => CanDisburse && !ownOnly || HasMember && x.MemberId == accounts.Current!.EmployeeId).OrderByDescending(x => x.OccurredAtUtc).Select(OperationalView).ToArray();
+    public OperationalLoanView? OperationalLoan(Guid id, bool ownOnly = false)
+    {
+        var loan = data.Disbursements.SingleOrDefault(x => x.Id == id);
+        if (loan is null || !(CanDisburse && !ownOnly || HasMember && loan.MemberId == accounts.Current!.EmployeeId)) return null;
+        return OperationalView(loan);
+    }
+    private OperationalLoanView OperationalView(CourseLoanDisbursement loan)
+    {
+        var member = members.Members.Single(x => x.Id == loan.MemberId); var balance = EligibilityFor(member.Id).BalanceRials;
+        var active = data.Lifecycle.Where(x => x.LoanId == loan.Id).OrderBy(x => x.OccurredAtUtc).LastOrDefault()?.Kind == "Disbursed";
+        var frozen = HasActiveLoan(member.Id) ? balance : 0;
+        return new(loan, $"{member.FirstName} {member.LastName}", active ? "Active" : "Settled", balance, frozen, balance - frozen, data.Installments.Where(x => x.LoanId == loan.Id).OrderBy(x => x.Sequence).ToArray());
+    }
+    private bool HasActiveLoan(Guid id) => data.Lifecycle.Where(x => x.MemberId == id).GroupBy(x => x.LoanId).Any(g => g.OrderBy(x => x.OccurredAtUtc).Last().Kind == "Disbursed");
+    private Guid? LastEventId(Guid id) => data.Events.LastOrDefault(x => x.RequestId == id)?.Id;
     private static ShareResult Failed(string message) => new(false, message);
 }

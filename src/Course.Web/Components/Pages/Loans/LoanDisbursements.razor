@@ -1,0 +1,20 @@
+@page "/financial-admin/loan-disbursements"
+@inject CourseLoanService Loans
+<PageTitle>پرداخت وام‌های تأییدشدهٔ نمونه</PageTitle>
+@{var resultPage=Loans.AwaitingDisbursement(search,page);}
+<h1>پرداخت وام‌های تأییدشدهٔ نمونه</h1><HelpPanel><p>این فرم فقط ثبت نمایشی با JSON است و وجهی منتقل نمی‌کند. ثبت پرداخت، وام فعال و برنامهٔ اقساط می‌سازد. درخواست در انتظار لغو قابل پرداخت نیست.</p></HelpPanel>
+<SearchBox Id="loan-payment-search" Label="جست‌وجوی عضو" Placeholder="نام عضو" ButtonText="جست‌وجو" Value="@search" ValueChanged="v=>search=v" OnSearch="()=>page=1" />
+<StatusMessage Message="@result?.Message" IsError="@(result is {Saved:false})" />
+@if(resultPage.TotalCount==0){<p class="empty-state">درخواست تأییدشده‌ای در انتظار پرداخت نیست.</p>}
+else{<div class="table-responsive"><table class="table"><thead><tr><th>عضو</th><th>مبلغ (ریال)</th><th>اقساط</th><th>روز پردازش</th><th>اولین سررسید</th><th>عملیات</th></tr></thead><tbody>
+@foreach(var item in resultPage.Items){<tr><td>@item.Detail.MemberName</td><td>@item.Detail.Request.AmountRials.ToString("N0")</td><td>@item.Detail.Request.InstallmentCount</td><td>@item.ProcessingDay</td><td>@PersianDateFormatter.Format(item.FirstDueDate)</td><td><button class="btn btn-primary" @onclick="()=>Select(item)">ثبت پرداخت نمونه</button></td></tr>}
+</tbody></table></div><Pager Page="resultPage.Page" HasNext="@(resultPage.Page*5<resultPage.TotalCount)" TotalPages="@Math.Max(1,(resultPage.TotalCount+4)/5)" OnPrevious="()=>page=resultPage.Page-1" OnNext="()=>page=resultPage.Page+1" />}
+<h2 class="h5 mt-4">پرداخت‌های ثبت‌شده</h2>
+@foreach(var item in Loans.PaidLoans()){<article class="card p-3 mb-2"><a href="@($"financial-admin/loans/{item.Loan.Id}")">@item.MemberName — @item.Loan.PrincipalRials.ToString("N0") ریال</a><p>@PersianDateFormatter.FormatTehran(item.Loan.OccurredAtUtc) — @item.Loan.Reference</p></article>}
+<ConfirmationDialog Open="@(selected is not null)" Title="تأیید ثبت پرداخت وام" ConfirmText="ثبت نهایی پرداخت نمونه" CancelText="بازگشت" ShowConfirm="confirmed" OnConfirm="Pay" OnClose="()=>selected=null">
+@if(selected is not null){<p>@selected.Detail.MemberName — @selected.Detail.Request.AmountRials.ToString("N0") ریال — @selected.Detail.Request.InstallmentCount قسط</p><p>اولین سررسید: @PersianDateFormatter.Format(selected.FirstDueDate)</p>}
+<label for="loan-payment-reference">مرجع پرداخت ساختگی (اختیاری)</label><input id="loan-payment-reference" class="form-control mb-3" maxlength="100" @bind="reference" /><label><input type="checkbox" @bind="confirmed" /> ثبت نهایی پرداخت نمونه و برنامهٔ اقساط را تأیید می‌کنم.</label>
+</ConfirmationDialog>
+@code{private string search="",reference="";private int page=1;private LoanDisbursementCandidate?selected;private ShareResult?result;private bool confirmed;
+private void Select(LoanDisbursementCandidate value){selected=value;reference="";confirmed=false;}
+private void Pay(){if(selected is null)return;result=Loans.Disburse(selected.Detail.Request.Id,selected.Detail.Events.LastOrDefault()?.Id,selected.ProcessingDay,selected.FirstDueDate,reference,confirmed);selected=null;confirmed=false;}}

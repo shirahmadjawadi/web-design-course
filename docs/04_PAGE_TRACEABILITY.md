@@ -34,10 +34,12 @@
 | LoanPolicySettings | /admin/loan-policy | FR-27 | UC-29 | مدیر صندوق | نمایش درخواست وام؛ جزئیات در 13_LOAN_REQUESTS_DEMO.md |
 | EmployeeLoanRequests | /employee/loans | FR-28، FR-29، FR-30 | UC-03 | عضو صندوق | نمایش درخواست وام؛ جزئیات در 13_LOAN_REQUESTS_DEMO.md |
 | EmployeeLoanRequestDetail | /employee/loans/{RequestId:guid} | FR-31، FR-33 | UC-30، UC-31 | عضو صندوق، مدیر صندوق | نمایش درخواست وام؛ جزئیات در 13_LOAN_REQUESTS_DEMO.md |
-| LoanRequestQueue | /admin/loan-requests | FR-32 | UC-07 | مدیر صندوق | مشاهده و گفت‌وگو اجرا شد؛ تصمیم مدیر باقی است |
-| LoanRequestReview | /admin/loan-requests/{RequestId:guid} | FR-32، FR-33 | UC-07، UC-31 | عضو صندوق، مدیر صندوق | مشاهده و گفت‌وگو اجرا شد؛ تصمیم مدیر باقی است |
-| LoanDisbursements | /financial-admin/loan-disbursements | FR-34 | UC-10 | مدیر مالی | برنامه‌ریزی‌شده |
-| EmployeeOperationalLoan | /employee/operational-loans/{LoanId:guid} | FR-35، FR-37، FR-52 | UC-02، UC-10، UC-11 | عضو صندوق، مدیر مالی | برنامه‌ریزی‌شده |
+| LoanRequestQueue | /admin/loan-requests | FR-32 | UC-07 | مدیر صندوق | تصمیم و پرداخت نمونه اجرا شد؛ جزئیات در 14_LOAN_DECISIONS_DEMO.md |
+| LoanRequestReview | /admin/loan-requests/{RequestId:guid} | FR-32، FR-33 | UC-07، UC-31 | عضو صندوق، مدیر صندوق | تصمیم و پرداخت نمونه اجرا شد؛ جزئیات در 14_LOAN_DECISIONS_DEMO.md |
+| LoanDisbursements | /financial-admin/loan-disbursements | FR-34 | UC-10 | مدیر مالی | تصمیم و پرداخت نمونه اجرا شد؛ جزئیات در 14_LOAN_DECISIONS_DEMO.md |
+| EmployeeOperationalLoan | /employee/operational-loans/{LoanId:guid} | FR-35، FR-37، FR-52 | UC-02، UC-10، UC-11 | عضو صندوق، مدیر مالی | تصمیم و پرداخت نمونه اجرا شد؛ جزئیات در 14_LOAN_DECISIONS_DEMO.md |
+| OwnOperationalLoans | /employee/operational-loans | FR-35، FR-52 | UC-02، UC-10 | عضو متصل به پرونده | فهرست شخصی وام‌های ثبت‌شده |
+| FinancialOperationalLoan | /financial-admin/loans/{LoanId:guid} | FR-34، FR-35 | UC-10 | مدیر مالی | جزئیات پرداخت و برنامهٔ اقساط |
 | InstallmentProcessing | /financial-admin/installments | FR-36 | UC-11 | مدیر مالی | برنامه‌ریزی‌شده |
 | LegacyLoans | /admin/employees/{EmployeeId:guid}/legacy-loans | FR-38، FR-39 | UC-32، UC-33 | مدیر صندوق، مدیر کل | برنامه‌ریزی‌شده |
 | ManualBalanceAdjustments | /financial-admin/balance-adjustments | FR-40 | UC-34 | مدیر مالی | برنامه‌ریزی‌شده |
@@ -365,3 +367,7 @@ FR-24 تا FR-26 در نمونهٔ JSON اجرا شدند: روز پردازش،
 ## مرحلهٔ درخواست وام
 
 تنظیمات FR-27، شرایط و پیش‌نمایش و درخواست FR-28 تا FR-30 و گفت‌وگوی FR-33 با JSON اجرا شدند. پس‌گرفتن درخواست و ثبت تقاضای لغو نیز پیاده شد؛ مسیر تعاملی لغو پس از تأیید با تصمیم مدیر در بخش بعد تکمیل می‌شود. صف مدیر اکنون فقط مشاهده و گفت‌وگو دارد؛ FR-32 هنوز کامل نیست. صفحه‌ها، اطلاعات، عملیات و محل دسترسی در 13_LOAN_REQUESTS_DEMO.md آمده‌اند.
+
+## مرحلهٔ تصمیم و پرداخت وام
+
+FR-31، FR-32 و FR-34 در جریان JSON اجرا شده‌اند. وام فعال و برنامهٔ اقساط و مسدودی موجودی نمایش داده می‌شود؛ تسویه و آزادسازی پس از وصول اقساط هنوز باقی است، بنابراین FR-35 و FR-37 کامل اعلام نمی‌شوند. شرح صفحه، اطلاعات و عملیات و محل دسترسی در 14_LOAN_DECISIONS_DEMO.md آمده است.

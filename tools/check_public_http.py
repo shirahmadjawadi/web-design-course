@@ -97,7 +97,9 @@ protected_paths = ['/super-admin/users', '/super-admin', '/admin', '/financial-a
     '/financial-admin/monthly-share-requests/70000000-0000-0000-0000-000000000001',
     '/financial-admin/monthly-processing','/financial-admin/monthly-contributions','/financial-admin/late-contributions','/employee/contributions',
     '/admin/loan-policy','/employee/loans','/employee/loans/80000000-0000-0000-0000-000000000001',
-    '/admin/loan-requests','/admin/loan-requests/80000000-0000-0000-0000-000000000001']
+    '/admin/loan-requests','/admin/loan-requests/80000000-0000-0000-0000-000000000001',
+    '/financial-admin/loan-disbursements','/employee/operational-loans','/employee/operational-loans/90000000-0000-0000-0000-000000000001',
+    '/financial-admin/loans/90000000-0000-0000-0000-000000000001']
 for path in protected_paths:
     status, _, body = get(path)
     text = html.unescape(body.decode('utf-8'))
