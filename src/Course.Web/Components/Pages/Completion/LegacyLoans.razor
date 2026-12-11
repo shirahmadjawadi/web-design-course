@@ -20,7 +20,7 @@
    <section class="card p-3 my-3" @key="loan.Id">
     <h3>@L[loan.Status == "Active" ? "Active" : "Settled"]</h3>
     <dl><dt>@L["OriginalPrincipal"]</dt><dd>@Money(loan.PrincipalRials)</dd><dt>@L["OpeningRemaining"]</dt><dd>@Money(loan.OpeningRemainingRials)</dd><dt>@L["CurrentRemaining"]</dt><dd>@Money(loan.RemainingRials) — @loan.RemainingCount @L["Installments"]</dd></dl>
-    
+
     <div class="table-responsive"><table class="table"><thead><tr><th>@L["Sequence"]</th><th>@L["DueDate"]</th><th>@L["Amount"]</th><th>@L["Status"]</th></tr></thead><tbody>
      @foreach (var item in loan.Installments) { <tr><td>@item.SequenceNumber</td><td>@PersianDateFormatter.Format(item.DueDate)</td><td>@Money(item.AmountRials)</td><td>@L[item.IsPaid ? "Paid" : "Unpaid"]</td></tr> }
     </tbody></table></div>

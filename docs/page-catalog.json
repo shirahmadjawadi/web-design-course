@@ -191,7 +191,7 @@
       "مدیر کل"
     ],
     "source": "Components/Account/Pages/Manage/TwoFactorAuthentication.razor",
-    "status": "Planned"
+    "status": "DesirableDeferred"
   },
   {
     "name": "Account/Pages/ForgotPassword",
@@ -211,7 +211,7 @@
       "مدیر کل"
     ],
     "source": "Components/Account/Pages/ForgotPassword.razor",
-    "status": "Planned"
+    "status": "DesirableDeferred"
   },
   {
     "name": "Account/Pages/Manage/Email",
@@ -231,7 +231,7 @@
       "مدیر کل"
     ],
     "source": "Components/Account/Pages/Manage/Email.razor",
-    "status": "Planned"
+    "status": "DesirableDeferred"
   },
   {
     "name": "NewEmployee",
@@ -315,7 +315,7 @@
       "مدیر کل"
     ],
     "source": "Components/Pages/EmployeeFields.razor",
-    "status": "Planned"
+    "status": "DesirableDeferred"
   },
   {
     "name": "EmployeeImport",
@@ -640,7 +640,9 @@
       "مدیر مالی"
     ],
     "source": "Components/Pages/InstallmentProcessing.razor",
-    "status": "Planned"
+    "status": "FrontendDemoImplemented",
+    "implementedFile": "src/Course.Web/Components/Pages/Completion/InstallmentProcessing.razor",
+    "evidence": "docs/15_PHASE2_DELIVERY.md"
   },
   {
     "name": "LegacyLoans",
@@ -660,7 +662,9 @@
       "مدیر کل"
     ],
     "source": "Components/Pages/LegacyLoans.razor",
-    "status": "Planned"
+    "status": "FrontendDemoImplemented",
+    "implementedFile": "src/Course.Web/Components/Pages/Completion/LegacyLoans.razor",
+    "evidence": "docs/15_PHASE2_DELIVERY.md"
   },
   {
     "name": "ManualBalanceAdjustments",
@@ -677,11 +681,14 @@
       "مدیر مالی"
     ],
     "source": "Components/Pages/ManualBalanceAdjustments.razor",
-    "status": "Planned"
+    "status": "FrontendDemoImplemented",
+    "implementedFile": "src/Course.Web/Components/Pages/Completion/ManualBalanceAdjustments.razor",
+    "evidence": "docs/15_PHASE2_DELIVERY.md"
   },
   {
     "name": "FinancialCorrectionCreate",
     "routes": [
+      "/financial-admin/corrections",
       "/financial-admin/corrections/{Kind}/{TargetId:guid}"
     ],
     "requirements": [
@@ -694,7 +701,9 @@
       "مدیر مالی"
     ],
     "source": "Components/Pages/FinancialCorrectionCreate.razor",
-    "status": "Planned"
+    "status": "FrontendDemoImplemented",
+    "implementedFile": "src/Course.Web/Components/Pages/Completion/FinancialCorrections.razor",
+    "evidence": "docs/15_PHASE2_DELIVERY.md"
   },
   {
     "name": "FinancialCorrectionHistory",
@@ -711,7 +720,9 @@
       "مدیر مالی"
     ],
     "source": "Components/Pages/FinancialCorrectionHistory.razor",
-    "status": "Planned"
+    "status": "FrontendDemoImplemented",
+    "implementedFile": "src/Course.Web/Components/Pages/Completion/FinancialCorrections.razor",
+    "evidence": "docs/15_PHASE2_DELIVERY.md"
   },
   {
     "name": "FundCash",
@@ -731,7 +742,9 @@
       "مدیر کل"
     ],
     "source": "Components/Pages/FundCash.razor",
-    "status": "Planned"
+    "status": "FrontendDemoImplemented",
+    "implementedFile": "src/Course.Web/Components/Pages/Completion/FundCash.razor",
+    "evidence": "docs/15_PHASE2_DELIVERY.md"
   },
   {
     "name": "ProductAdministration",
@@ -748,7 +761,7 @@
       "مدیر صندوق"
     ],
     "source": "Components/Pages/ProductAdministration.razor",
-    "status": "Planned"
+    "status": "DesirableDeferred"
   },
   {
     "name": "ProductEditor",
@@ -766,7 +779,7 @@
       "مدیر صندوق"
     ],
     "source": "Components/Pages/ProductEditor.razor",
-    "status": "Planned"
+    "status": "DesirableDeferred"
   },
   {
     "name": "ProductDetails",
@@ -783,7 +796,7 @@
       "مدیر صندوق"
     ],
     "source": "Components/Pages/ProductDetails.razor",
-    "status": "Planned"
+    "status": "DesirableDeferred"
   },
   {
     "name": "EmployeeProducts",
@@ -805,7 +818,7 @@
       "مدیر مالی"
     ],
     "source": "Components/Pages/EmployeeProducts.razor",
-    "status": "Planned"
+    "status": "DesirableDeferred"
   },
   {
     "name": "ProductOrders",
@@ -827,7 +840,7 @@
       "مدیر صندوق"
     ],
     "source": "Components/Pages/ProductOrders.razor",
-    "status": "Planned"
+    "status": "DesirableDeferred"
   },
   {
     "name": "PurchaseProcessing",
@@ -848,7 +861,7 @@
       "مدیر مالی"
     ],
     "source": "Components/Pages/PurchaseProcessing.razor",
-    "status": "Planned"
+    "status": "DesirableDeferred"
   },
   {
     "name": "AdminDashboard",
@@ -869,9 +882,9 @@
       "مدیر مالی"
     ],
     "source": "Components/Pages/AdminDashboard.razor",
-    "status": "AccountSummaryOnly",
+    "status": "FrontendDemoImplemented",
     "implementedFile": "src/Course.Web/Components/Pages/Account/AccountDashboard.razor",
-    "evidence": "docs/09_ACCOUNT_DEMO.md; docs/08_VALIDATION.md"
+    "evidence": "docs/15_PHASE2_DELIVERY.md"
   },
   {
     "name": "FinancialAdminDashboard",
@@ -890,9 +903,9 @@
       "مدیر مالی"
     ],
     "source": "Components/Pages/FinancialAdminDashboard.razor",
-    "status": "AccountSummaryOnly",
+    "status": "FrontendDemoImplemented",
     "implementedFile": "src/Course.Web/Components/Pages/Account/AccountDashboard.razor",
-    "evidence": "docs/09_ACCOUNT_DEMO.md; docs/08_VALIDATION.md"
+    "evidence": "docs/15_PHASE2_DELIVERY.md"
   },
   {
     "name": "EmployeeDashboard",
@@ -911,9 +924,9 @@
       "مدیر مالی"
     ],
     "source": "Components/Pages/EmployeeDashboard.razor",
-    "status": "AccountSummaryOnly",
+    "status": "FrontendDemoImplemented",
     "implementedFile": "src/Course.Web/Components/Pages/Account/AccountDashboard.razor",
-    "evidence": "docs/09_ACCOUNT_DEMO.md; docs/08_VALIDATION.md"
+    "evidence": "docs/15_PHASE2_DELIVERY.md"
   },
   {
     "name": "EmployeeContributions",
@@ -949,7 +962,9 @@
       "عضو صندوق"
     ],
     "source": "Components/Pages/EmployeeBalanceAdjustments.razor",
-    "status": "Planned"
+    "status": "FrontendDemoImplemented",
+    "implementedFile": "src/Course.Web/Components/Pages/Completion/FinancialCorrections.razor",
+    "evidence": "docs/15_PHASE2_DELIVERY.md"
   },
   {
     "name": "EmployeeFinancialCorrections",
@@ -966,7 +981,9 @@
       "عضو صندوق"
     ],
     "source": "Components/Pages/EmployeeFinancialCorrections.razor",
-    "status": "Planned"
+    "status": "FrontendDemoImplemented",
+    "implementedFile": "src/Course.Web/Components/Pages/Completion/FinancialCorrections.razor",
+    "evidence": "docs/15_PHASE2_DELIVERY.md"
   },
   {
     "name": "FinancialActivity",
@@ -986,7 +1003,9 @@
       "مدیر کل"
     ],
     "source": "Components/Pages/FinancialActivity.razor",
-    "status": "Planned"
+    "status": "FrontendDemoImplemented",
+    "implementedFile": "src/Course.Web/Components/Pages/Completion/FinancialActivity.razor",
+    "evidence": "docs/15_PHASE2_DELIVERY.md"
   },
   {
     "name": "PayrollSummary",
@@ -1006,7 +1025,9 @@
       "مدیر کل"
     ],
     "source": "Components/Pages/PayrollSummary.razor",
-    "status": "Planned"
+    "status": "FrontendDemoImplemented",
+    "implementedFile": "src/Course.Web/Components/Pages/Completion/PayrollSummary.razor",
+    "evidence": "docs/15_PHASE2_DELIVERY.md"
   },
   {
     "name": "Home",
@@ -1091,7 +1112,9 @@
       "مدیر صندوق"
     ],
     "source": "Components/Pages/AdminNews.razor",
-    "status": "Planned"
+    "status": "FrontendDemoImplemented",
+    "implementedFile": "src/Course.Web/Components/Pages/Completion/AdminNews.razor",
+    "evidence": "docs/15_PHASE2_DELIVERY.md"
   },
   {
     "name": "AdminNewsEdit",
@@ -1112,7 +1135,9 @@
       "مدیر صندوق"
     ],
     "source": "Components/Pages/AdminNewsEdit.razor",
-    "status": "Planned"
+    "status": "FrontendDemoImplemented",
+    "implementedFile": "src/Course.Web/Components/Pages/Completion/AdminNewsEdit.razor",
+    "evidence": "docs/15_PHASE2_DELIVERY.md"
   },
   {
     "name": "FundDocument",
@@ -1153,7 +1178,9 @@
       "مدیر صندوق"
     ],
     "source": "Components/Pages/AdminDocuments.razor",
-    "status": "Planned"
+    "status": "FrontendDemoImplemented",
+    "implementedFile": "src/Course.Web/Components/Pages/Completion/AdminDocuments.razor",
+    "evidence": "docs/15_PHASE2_DELIVERY.md"
   },
   {
     "name": "EmployeeNotifications",
@@ -1170,7 +1197,9 @@
       "عضو صندوق"
     ],
     "source": "Components/Pages/EmployeeNotifications.razor",
-    "status": "Planned"
+    "status": "FrontendDemoImplemented",
+    "implementedFile": "src/Course.Web/Components/Pages/Completion/EmployeeNotifications.razor",
+    "evidence": "docs/15_PHASE2_DELIVERY.md"
   },
   {
     "name": "Account/Pages/Manage/PersonalData",
@@ -1190,7 +1219,7 @@
       "مدیر کل"
     ],
     "source": "Components/Account/Pages/Manage/PersonalData.razor",
-    "status": "Planned"
+    "status": "DesirableDeferred"
   },
   {
     "name": "FinancialSandbox",
@@ -1207,7 +1236,7 @@
       "مدیر کل"
     ],
     "source": "Components/Pages/FinancialSandbox.razor",
-    "status": "Planned"
+    "status": "DesirableDeferred"
   },
   {
     "name": "EmployeeProfilePage",
@@ -1310,5 +1339,23 @@
     "status": "LoanDecisionAndPaymentDemo",
     "implementedFile": "src/Course.Web/Components/Pages/Loans/EmployeeOperationalLoan.razor",
     "evidence": "docs/14_LOAN_DECISIONS_DEMO.md"
+  },
+  {
+    "name": "EmployeeFinancialHistory",
+    "routes": [
+      "/employee/financial-history"
+    ],
+    "requirements": [
+      "FR-52"
+    ],
+    "useCases": [
+      "UC-40"
+    ],
+    "roles": [
+      "عضو صندوق"
+    ],
+    "status": "FrontendDemoImplemented",
+    "implementedFile": "src/Course.Web/Components/Pages/Completion/FinancialCorrections.razor",
+    "evidence": "docs/15_PHASE2_DELIVERY.md"
   }
 ]

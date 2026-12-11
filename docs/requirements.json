@@ -12,7 +12,7 @@
       "Account/Pages/Login",
       "Layout/NavMenu"
     ],
-    "implementationStatus": "AccountDemoImplemented"
+    "implementationStatus": "FrontendDemoImplemented"
   },
   {
     "number": 2,
@@ -32,7 +32,7 @@
       "AccountAdministration",
       "MyEmployeeProfile"
     ],
-    "implementationStatus": "PartialAccountAndMemberDemo"
+    "implementationStatus": "FrontendDemoImplemented"
   },
   {
     "number": 3,
@@ -46,7 +46,7 @@
     "pages": [
       "AccountAdministration"
     ],
-    "implementationStatus": "AccountDemoImplemented"
+    "implementationStatus": "FrontendDemoImplemented"
   },
   {
     "number": 4,
@@ -60,7 +60,7 @@
     "pages": [
       "AccountAdministration"
     ],
-    "implementationStatus": "MemberDemoImplemented"
+    "implementationStatus": "FrontendDemoImplemented"
   },
   {
     "number": 5,
@@ -74,7 +74,7 @@
     "pages": [
       "Account/Pages/Manage/AcceptFundDocuments"
     ],
-    "implementationStatus": "AccountDemoImplemented"
+    "implementationStatus": "FrontendDemoImplemented"
   },
   {
     "number": 6,
@@ -88,7 +88,7 @@
     "pages": [
       "Account/Pages/Manage/ChangePassword"
     ],
-    "implementationStatus": "AccountDemoImplemented"
+    "implementationStatus": "FrontendDemoImplemented"
   },
   {
     "number": 7,
@@ -102,7 +102,7 @@
     "pages": [
       "Account/Pages/Manage/TwoFactorAuthentication"
     ],
-    "implementationStatus": "Planned"
+    "implementationStatus": "DesirableDeferred"
   },
   {
     "number": 8,
@@ -117,7 +117,7 @@
       "Account/Pages/ForgotPassword",
       "Account/Pages/Manage/Email"
     ],
-    "implementationStatus": "Planned"
+    "implementationStatus": "DesirableDeferred"
   },
   {
     "number": 9,
@@ -131,7 +131,7 @@
     "pages": [
       "NewEmployee"
     ],
-    "implementationStatus": "MemberDemoImplemented"
+    "implementationStatus": "FrontendDemoImplemented"
   },
   {
     "number": 10,
@@ -146,7 +146,7 @@
       "Employees",
       "EmployeeProfilePage"
     ],
-    "implementationStatus": "MemberDemoImplemented"
+    "implementationStatus": "FrontendDemoImplemented"
   },
   {
     "number": 11,
@@ -161,7 +161,7 @@
       "EditEmployeeProfile",
       "EmployeeProfilePage"
     ],
-    "implementationStatus": "MemberDemoImplemented"
+    "implementationStatus": "FrontendDemoImplemented"
   },
   {
     "number": 12,
@@ -175,7 +175,7 @@
     "pages": [
       "EmployeeFields"
     ],
-    "implementationStatus": "Planned"
+    "implementationStatus": "DesirableDeferred"
   },
   {
     "number": 13,
@@ -189,7 +189,7 @@
     "pages": [
       "EmployeeImport"
     ],
-    "implementationStatus": "MemberDemoImplemented"
+    "implementationStatus": "FrontendDemoImplemented"
   },
   {
     "number": 14,
@@ -203,7 +203,7 @@
     "pages": [
       "EmployeeImport"
     ],
-    "implementationStatus": "MemberDemoImplemented"
+    "implementationStatus": "FrontendDemoImplemented"
   },
   {
     "number": 15,
@@ -217,7 +217,7 @@
     "pages": [
       "MyEmployeeProfile"
     ],
-    "implementationStatus": "MemberDemoImplemented"
+    "implementationStatus": "FrontendDemoImplemented"
   },
   {
     "number": 16,
@@ -232,7 +232,7 @@
       "MembershipEligibilityAdministration",
       "EmployeeProfilePage"
     ],
-    "implementationStatus": "MemberDemoImplemented"
+    "implementationStatus": "FrontendDemoImplemented"
   },
   {
     "number": 17,
@@ -248,7 +248,7 @@
       "NewEmployee",
       "EmployeeProfilePage"
     ],
-    "implementationStatus": "MemberDemoImplemented"
+    "implementationStatus": "FrontendDemoImplemented"
   },
   {
     "number": 18,
@@ -262,7 +262,7 @@
     "pages": [
       "MonthlyShareOptions"
     ],
-    "implementationStatus": "ShareDemoImplemented"
+    "implementationStatus": "FrontendDemoImplemented"
   },
   {
     "number": 19,
@@ -278,7 +278,7 @@
       "NewEmployee",
       "EmployeeMonthlyShare"
     ],
-    "implementationStatus": "ShareDemoImplemented"
+    "implementationStatus": "FrontendDemoImplemented"
   },
   {
     "number": 20,
@@ -292,7 +292,7 @@
     "pages": [
       "EmployeeMonthlyShare"
     ],
-    "implementationStatus": "ShareDemoImplemented"
+    "implementationStatus": "FrontendDemoImplemented"
   },
   {
     "number": 21,
@@ -307,7 +307,7 @@
       "MonthlyShareChangeReview",
       "MonthlyShareChangeRequests"
     ],
-    "implementationStatus": "ShareDemoImplemented"
+    "implementationStatus": "FrontendDemoImplemented"
   },
   {
     "number": 22,
@@ -321,7 +321,7 @@
     "pages": [
       "EditEmployeeProfile"
     ],
-    "implementationStatus": "ShareDemoImplemented"
+    "implementationStatus": "FrontendDemoImplemented"
   },
   {
     "number": 23,
@@ -336,7 +336,7 @@
       "EmployeeMonthlyShare",
       "MonthlyShareChangeRequests"
     ],
-    "implementationStatus": "ShareDemoImplemented"
+    "implementationStatus": "FrontendDemoImplemented"
   },
   {
     "number": 24,
@@ -350,7 +350,7 @@
     "pages": [
       "MonthlyProcessingSettings"
     ],
-    "implementationStatus": "ContributionDemoImplemented"
+    "implementationStatus": "FrontendDemoImplemented"
   },
   {
     "number": 25,
@@ -364,7 +364,7 @@
     "pages": [
       "MonthlyContributionProcessing"
     ],
-    "implementationStatus": "ContributionDemoImplemented"
+    "implementationStatus": "FrontendDemoImplemented"
   },
   {
     "number": 26,
@@ -379,7 +379,7 @@
       "MonthlyContributionProcessing",
       "LateContributions"
     ],
-    "implementationStatus": "ContributionDemoImplemented"
+    "implementationStatus": "FrontendDemoImplemented"
   },
   {
     "number": 27,
@@ -393,7 +393,7 @@
     "pages": [
       "LoanPolicySettings"
     ],
-    "implementationStatus": "LoanRequestDemoImplemented"
+    "implementationStatus": "FrontendDemoImplemented"
   },
   {
     "number": 28,
@@ -407,7 +407,7 @@
     "pages": [
       "EmployeeLoanRequests"
     ],
-    "implementationStatus": "LoanRequestDemoImplemented"
+    "implementationStatus": "FrontendDemoImplemented"
   },
   {
     "number": 29,
@@ -421,7 +421,7 @@
     "pages": [
       "EmployeeLoanRequests"
     ],
-    "implementationStatus": "LoanRequestDemoImplemented"
+    "implementationStatus": "FrontendDemoImplemented"
   },
   {
     "number": 30,
@@ -435,7 +435,7 @@
     "pages": [
       "EmployeeLoanRequests"
     ],
-    "implementationStatus": "LoanRequestDemoImplemented"
+    "implementationStatus": "FrontendDemoImplemented"
   },
   {
     "number": 31,
@@ -449,7 +449,7 @@
     "pages": [
       "EmployeeLoanRequestDetail"
     ],
-    "implementationStatus": "LoanDecisionAndPaymentDemo"
+    "implementationStatus": "FrontendDemoImplemented"
   },
   {
     "number": 32,
@@ -464,7 +464,7 @@
       "LoanRequestQueue",
       "LoanRequestReview"
     ],
-    "implementationStatus": "LoanDecisionAndPaymentDemo"
+    "implementationStatus": "FrontendDemoImplemented"
   },
   {
     "number": 33,
@@ -479,7 +479,7 @@
       "EmployeeLoanRequestDetail",
       "LoanRequestReview"
     ],
-    "implementationStatus": "LoanRequestDemoImplemented"
+    "implementationStatus": "FrontendDemoImplemented"
   },
   {
     "number": 34,
@@ -494,7 +494,7 @@
       "LoanDisbursements",
       "FinancialOperationalLoan"
     ],
-    "implementationStatus": "LoanDecisionAndPaymentDemo"
+    "implementationStatus": "FrontendDemoImplemented"
   },
   {
     "number": 35,
@@ -511,7 +511,7 @@
       "OwnOperationalLoans",
       "FinancialOperationalLoan"
     ],
-    "implementationStatus": "PartialActiveLoanFreeze"
+    "implementationStatus": "FrontendDemoImplemented"
   },
   {
     "number": 36,
@@ -525,7 +525,7 @@
     "pages": [
       "InstallmentProcessing"
     ],
-    "implementationStatus": "Planned"
+    "implementationStatus": "FrontendDemoImplemented"
   },
   {
     "number": 37,
@@ -540,7 +540,7 @@
     "pages": [
       "EmployeeOperationalLoan"
     ],
-    "implementationStatus": "PartialScheduleView"
+    "implementationStatus": "FrontendDemoImplemented"
   },
   {
     "number": 38,
@@ -554,7 +554,7 @@
     "pages": [
       "LegacyLoans"
     ],
-    "implementationStatus": "Planned"
+    "implementationStatus": "FrontendDemoImplemented"
   },
   {
     "number": 39,
@@ -568,7 +568,7 @@
     "pages": [
       "LegacyLoans"
     ],
-    "implementationStatus": "Planned"
+    "implementationStatus": "FrontendDemoImplemented"
   },
   {
     "number": 40,
@@ -582,7 +582,7 @@
     "pages": [
       "ManualBalanceAdjustments"
     ],
-    "implementationStatus": "Planned"
+    "implementationStatus": "FrontendDemoImplemented"
   },
   {
     "number": 41,
@@ -597,7 +597,7 @@
       "FinancialCorrectionCreate",
       "FinancialCorrectionHistory"
     ],
-    "implementationStatus": "Planned"
+    "implementationStatus": "FrontendDemoImplemented"
   },
   {
     "number": 42,
@@ -611,7 +611,7 @@
     "pages": [
       "FundCash"
     ],
-    "implementationStatus": "Planned"
+    "implementationStatus": "FrontendDemoImplemented"
   },
   {
     "number": 43,
@@ -625,7 +625,7 @@
     "pages": [
       "FundCash"
     ],
-    "implementationStatus": "Planned"
+    "implementationStatus": "FrontendDemoImplemented"
   },
   {
     "number": 44,
@@ -640,7 +640,7 @@
       "ProductAdministration",
       "ProductEditor"
     ],
-    "implementationStatus": "Planned"
+    "implementationStatus": "DesirableDeferred"
   },
   {
     "number": 45,
@@ -654,7 +654,7 @@
     "pages": [
       "ProductDetails"
     ],
-    "implementationStatus": "Planned"
+    "implementationStatus": "DesirableDeferred"
   },
   {
     "number": 46,
@@ -668,7 +668,7 @@
     "pages": [
       "EmployeeProducts"
     ],
-    "implementationStatus": "Planned"
+    "implementationStatus": "DesirableDeferred"
   },
   {
     "number": 47,
@@ -683,7 +683,7 @@
     "pages": [
       "ProductOrders"
     ],
-    "implementationStatus": "Planned"
+    "implementationStatus": "DesirableDeferred"
   },
   {
     "number": 48,
@@ -697,7 +697,7 @@
     "pages": [
       "ProductOrders"
     ],
-    "implementationStatus": "Planned"
+    "implementationStatus": "DesirableDeferred"
   },
   {
     "number": 49,
@@ -713,7 +713,7 @@
       "EmployeeProducts",
       "PurchaseProcessing"
     ],
-    "implementationStatus": "Planned"
+    "implementationStatus": "DesirableDeferred"
   },
   {
     "number": 50,
@@ -727,7 +727,7 @@
     "pages": [
       "PurchaseProcessing"
     ],
-    "implementationStatus": "Planned"
+    "implementationStatus": "DesirableDeferred"
   },
   {
     "number": 51,
@@ -744,7 +744,7 @@
       "EmployeeDashboard",
       "AccountAdministration"
     ],
-    "implementationStatus": "PartialAccountDemo"
+    "implementationStatus": "FrontendDemoImplemented"
   },
   {
     "number": 52,
@@ -762,7 +762,7 @@
       "EmployeeFinancialCorrections",
       "OwnOperationalLoans"
     ],
-    "implementationStatus": "PartialContributionsAndLoans"
+    "implementationStatus": "FrontendDemoImplemented"
   },
   {
     "number": 53,
@@ -776,7 +776,7 @@
     "pages": [
       "FinancialActivity"
     ],
-    "implementationStatus": "Planned"
+    "implementationStatus": "FrontendDemoImplemented"
   },
   {
     "number": 54,
@@ -790,7 +790,7 @@
     "pages": [
       "PayrollSummary"
     ],
-    "implementationStatus": "Planned"
+    "implementationStatus": "FrontendDemoImplemented"
   },
   {
     "number": 55,
@@ -805,7 +805,7 @@
       "PayrollSummary",
       "FinancialActivity"
     ],
-    "implementationStatus": "Planned"
+    "implementationStatus": "FrontendDemoImplemented"
   },
   {
     "number": 56,
@@ -824,7 +824,7 @@
       "AdminNews",
       "AdminNewsEdit"
     ],
-    "implementationStatus": "Planned"
+    "implementationStatus": "FrontendDemoImplemented"
   },
   {
     "number": 57,
@@ -841,7 +841,7 @@
       "FundDocument",
       "AdminDocuments"
     ],
-    "implementationStatus": "Planned"
+    "implementationStatus": "FrontendDemoImplemented"
   },
   {
     "number": 58,
@@ -855,7 +855,7 @@
     "pages": [
       "EmployeeNotifications"
     ],
-    "implementationStatus": "Planned"
+    "implementationStatus": "FrontendDemoImplemented"
   },
   {
     "number": 59,
@@ -870,7 +870,7 @@
       "AdminDashboard",
       "Layout/NavMenu"
     ],
-    "implementationStatus": "Planned"
+    "implementationStatus": "FrontendDemoImplemented"
   },
   {
     "number": 60,
@@ -884,7 +884,7 @@
     "pages": [
       "Account/Pages/Manage/PersonalData"
     ],
-    "implementationStatus": "Planned"
+    "implementationStatus": "DesirableDeferred"
   },
   {
     "number": 61,
@@ -898,6 +898,6 @@
     "pages": [
       "FinancialSandbox"
     ],
-    "implementationStatus": "Planned"
+    "implementationStatus": "DesirableDeferred"
   }
 ]
