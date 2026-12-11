@@ -1,0 +1,31 @@
+@using UniversityLoanFund.Web.Localization
+
+<fieldset class="persian-date-input">
+    <legend class="form-label">@Label</legend>
+    <div class="persian-date-input__fields">
+        <div>
+            <label for="@YearId" class="form-label">@YearLabel</label>
+            <InputNumber id="@YearId" class="form-control" @bind-Value="Value.Year" min="1" max="9999" inputmode="numeric" />
+        </div>
+        <div>
+            <label for="@MonthId" class="form-label">@MonthLabel</label>
+            <InputNumber id="@MonthId" class="form-control" @bind-Value="Value.Month" min="1" max="12" inputmode="numeric" />
+        </div>
+        <div>
+            <label for="@DayId" class="form-label">@DayLabel</label>
+            <InputNumber id="@DayId" class="form-control" @bind-Value="Value.Day" min="1" max="31" inputmode="numeric" />
+        </div>
+    </div>
+</fieldset>
+
+@code {
+    [Parameter, EditorRequired] public PersianDateInputValue Value { get; set; } = default!;
+    [Parameter, EditorRequired] public string Label { get; set; } = "";
+    [Parameter, EditorRequired] public string YearLabel { get; set; } = "";
+    [Parameter, EditorRequired] public string MonthLabel { get; set; } = "";
+    [Parameter, EditorRequired] public string DayLabel { get; set; } = "";
+    [Parameter] public string Id { get; set; } = "persian-date";
+    private string YearId => $"{Id}-year";
+    private string MonthId => $"{Id}-month";
+    private string DayId => $"{Id}-day";
+}

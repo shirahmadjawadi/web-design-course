@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Title" xml:space="preserve"><value>موجودی نقدی صندوق</value></data>
+  <data name="Opening" xml:space="preserve"><value>موجودی اولیه صندوق</value></data>
+  <data name="OpeningHelp" xml:space="preserve"><value>موجودی نقدی صندوق پیش از اولین فعالیت ثبت‌شده در سامانه را به ریال وارد کنید. سهم‌ها و اقساط پرداخت‌شده به این مبلغ اضافه و وام‌های پرداخت‌شده از آن کم می‌شوند. موجودی قدیمی اعضا را دوباره به این مبلغ اضافه نکنید.</value></data>
+  <data name="NotConfigured" xml:space="preserve"><value>موجودی اولیه هنوز ثبت نشده است؛ تا ثبت آن، موجودی کل قابل محاسبه نیست.</value></data>
+  <data name="Contributions" xml:space="preserve"><value>سهم‌های پرداخت‌شده، بدون پرداخت‌های برگشت‌خورده</value></data>
+  <data name="Installments" xml:space="preserve"><value>اقساط پرداخت‌شده، بدون پرداخت‌های برگشت‌خورده</value></data>
+  <data name="Disbursed" xml:space="preserve"><value>جمع وام‌های پرداخت‌شده</value></data>
+  <data name="Balance" xml:space="preserve"><value>موجودی کل نقدی صندوق</value></data>
+  <data name="Scope" xml:space="preserve"><value>این مبلغ فقط از دریافت سهم، دریافت قسط و پرداخت وام به دست می‌آید. موجودی سهم اعضا، تغییر دستی موجودی اعضا و خرید اقساطی کالا در این جمع حساب نمی‌شوند.</value></data>
+  <data name="Reason" xml:space="preserve"><value>دلیل ثبت یا اصلاح موجودی اولیه</value></data>
+  <data name="Save" xml:space="preserve"><value>ثبت موجودی اولیه</value></data>
+  <data name="Saved" xml:space="preserve"><value>موجودی اولیه ثبت شد؛ سابقه قبلی حفظ شده است.</value></data>
+  <data name="Invalid" xml:space="preserve"><value>مبلغ را به ریال و به صورت عدد بدون اعشار، صفر یا بیشتر وارد کنید. دلیل را در ۱ تا ۱۰۰۰ حرف بنویسید.</value></data>
+  <data name="Conflict" xml:space="preserve"><value>اطلاعات تغییر کرده است. صفحه را تازه کنید، مبلغ و دلیل را بررسی و دوباره ثبت کنید.</value></data>
+  <data name="Forbidden" xml:space="preserve"><value>اجازه انجام این عملیات را ندارید.</value></data>
+  <data name="Unavailable" xml:space="preserve"><value>دریافت موجودی صندوق ممکن نشد. دوباره تلاش کنید.</value></data>
+  <data name="Refresh" xml:space="preserve"><value>تازه‌سازی موجودی</value></data>
+  <data name="Manage" xml:space="preserve"><value>ثبت یا اصلاح موجودی اولیه صندوق</value></data>
+  <data name="History" xml:space="preserve"><value>آخرین ۲۰ ثبت موجودی اولیه</value></data>
+  <data name="Recorded" xml:space="preserve"><value>زمان ثبت</value></data>
+  <data name="Rials" xml:space="preserve"><value>ریال</value></data>
+  <data name="AsOf" xml:space="preserve"><value>وضعیت تا {0}</value></data>
+  <data name="Negative" xml:space="preserve"><value>موجودی محاسبه‌شده منفی است. موجودی اولیه و سوابق دریافت و پرداخت را بررسی کنید.</value></data>
+</root>

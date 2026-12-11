@@ -1,0 +1,284 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:loan-fund-course:completion:1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "adjustments",
+    "reversals",
+    "cashOpenings",
+    "notices",
+    "noticeReads"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "adjustments": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/adjustment"
+      },
+      "maxItems": 0
+    },
+    "reversals": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/reversal"
+      },
+      "maxItems": 0
+    },
+    "cashOpenings": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/cashOpening"
+      },
+      "maxItems": 0
+    },
+    "notices": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/notice"
+      },
+      "maxItems": 0
+    },
+    "noticeReads": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/noticeRead"
+      },
+      "maxItems": 0
+    }
+  },
+  "$defs": {
+    "adjustment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "memberId",
+        "direction",
+        "amountRials",
+        "reason",
+        "actorId",
+        "occurredAtUtc"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "memberId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "direction": {
+          "enum": [
+            "Credit",
+            "Debit"
+          ]
+        },
+        "amountRials": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9223372036854775807
+        },
+        "reason": {
+          "type": "string"
+        },
+        "actorId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "occurredAtUtc": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "(Z|\\+00:00)$"
+        }
+      }
+    },
+    "reversal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind",
+        "targetId",
+        "reason",
+        "actorId",
+        "occurredAtUtc"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "kind": {
+          "enum": [
+            "Contribution",
+            "LateContribution",
+            "Installment"
+          ]
+        },
+        "targetId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "actorId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "occurredAtUtc": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "(Z|\\+00:00)$"
+        }
+      }
+    },
+    "cashOpening": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "amountRials",
+        "reason",
+        "actorId",
+        "occurredAtUtc"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "amountRials": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9223372036854775807
+        },
+        "reason": {
+          "type": "string"
+        },
+        "actorId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "occurredAtUtc": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "(Z|\\+00:00)$"
+        }
+      }
+    },
+    "notice": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "memberId",
+        "title",
+        "body",
+        "path",
+        "occurredAtUtc"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "memberId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "title": {
+          "type": "string"
+        },
+        "body": {
+          "type": "string"
+        },
+        "path": {
+          "type": "string"
+        },
+        "occurredAtUtc": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "(Z|\\+00:00)$"
+        }
+      }
+    },
+    "noticeRead": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "noticeId",
+        "actorId",
+        "occurredAtUtc"
+      ],
+      "properties": {
+        "noticeId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "actorId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "occurredAtUtc": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "(Z|\\+00:00)$"
+        }
+      }
+    },
+    "state": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "adjustments",
+        "reversals",
+        "cashOpenings",
+        "notices",
+        "noticeReads"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": 1
+        },
+        "adjustments": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/adjustment"
+          }
+        },
+        "reversals": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/reversal"
+          }
+        },
+        "cashOpenings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/cashOpening"
+          }
+        },
+        "notices": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/notice"
+          }
+        },
+        "noticeReads": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/noticeRead"
+          }
+        }
+      }
+    }
+  }
+}

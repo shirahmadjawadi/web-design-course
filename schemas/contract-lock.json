@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "status": "FrozenAtPhase2",
+  "files": {
+    "account-seed.schema.json": "c02b86946a06b40b2813a8790a228a7bfc2e9ac76a0eac2daeefad0a0742cf50",
+    "completion.schema.json": "eca13b0a755d1a94756c99f4ff91c0a301a791e229e72bb813ba5d06d896f95e",
+    "contributions.schema.json": "8e19f3e136c06946af6eb95f90ccd671b96a8046946697715256967d43f59186",
+    "extensions.schema.json": "d134197e46ba35e7a8cf7da8f60544be6fca697ddc67a66d1922774debb47d4a",
+    "loans.schema.json": "e662efdf33fadeef43287fcab3d69e555c846a6eac4567e252203aeb0006f3ff",
+    "members.schema.json": "227d6c3ef272e2658c50189df99b9e72767213cb3bd35a1b62c8cc19c0e7c17d",
+    "public-content.schema.json": "633c3952ba574b8b84aec3382b0f19770b1e0ca5bcad73e6a2e5b99975e10dd7",
+    "shares.schema.json": "0be6d02e6f16f2226bf03a08a9ea299830c5abe62cc6552e9dea801378bccc06"
+  }
+}

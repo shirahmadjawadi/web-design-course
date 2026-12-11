@@ -1,8 +1,10 @@
 using UniversityLoanFund.Domain.Accounts;
+using UniversityLoanFund.Domain.Completion;
+using UniversityLoanFund.Domain.Loans;
 
 namespace UniversityLoanFund.Application.Accounts;
 
-public sealed class CourseAccountService(ICourseAccountStore store, TimeProvider time)
+public sealed class CourseAccountService(ICourseAccountStore store, TimeProvider time, CourseDemoData? demo = null, CourseLoanData? loanData = null)
 {
     private Guid? currentId;
     private long issuedVersion;
@@ -21,6 +23,9 @@ public sealed class CourseAccountService(ICourseAccountStore store, TimeProvider
     public bool CanManageAccounts => IsReady && CurrentRecord!.Role is CourseRoles.SuperAdmin or CourseRoles.FundAdmin;
     public bool IsSuperAdmin => IsReady && CurrentRecord!.Role == CourseRoles.SuperAdmin;
     public bool HasLinkedEmployee => IsReady && CurrentRecord!.EmployeeId is not null;
+    public int UnreadNotices => !HasLinkedEmployee||demo is null?0:demo.Notices.Count(x=>x.MemberId==CurrentRecord!.EmployeeId&&!demo.NoticeReads.Any(r=>r.NoticeId==x.Id&&r.ActorId==CurrentRecord.Id));
+    public int PendingLoans => !IsFundAdmin||loanData is null?0:loanData.Requests.Count(x=>(loanData.Events.LastOrDefault(e=>e.RequestId==x.Id)?.Kind??"PendingReview") is "PendingReview" or "CancellationRequested");
+    internal void RefreshDisplay()=>Changed?.Invoke();
     public bool CanManageMembers => CanManageAccounts;
     public bool IsFundAdmin => IsReady && CurrentRecord!.Role == CourseRoles.FundAdmin;
     public bool IsFinancialAdmin => IsReady && CurrentRecord!.Role == CourseRoles.FinancialAdmin;
@@ -115,7 +120,10 @@ public sealed class CourseAccountService(ICourseAccountStore store, TimeProvider
             "/admin" => IsReady && CurrentRecord.Role == CourseRoles.FundAdmin,
             "/financial-admin" => IsReady && CurrentRecord.Role == CourseRoles.FinancialAdmin,
             "/employee" => HasLinkedEmployee,
-            "/employee/profile" => HasLinkedEmployee,
+            "/employee/profile" or "/employee/notifications" or "/employee/corrections" or "/employee/balance-adjustments" or "/employee/financial-history" => HasLinkedEmployee,
+            "/admin/news" or "/admin/documents" or "/admin/fund-cash" => IsFundAdmin,
+            "/admin/financial-activity" or "/admin/financial-activity/export" or "/financial-admin/payroll-summary" or "/financial-admin/payroll-export" or "/financial-admin/corrections/history" => IsFundAdmin || IsFinancialAdmin || IsSuperAdmin,
+            "/financial-admin/installments" or "/financial-admin/balance-adjustments" or "/financial-admin/corrections" => IsFinancialAdmin,
             "/employee/monthly-share" => HasLinkedEmployee,
             "/employee/contributions" => HasLinkedEmployee,
             "/employee/loans" => HasLinkedEmployee,
@@ -131,7 +139,7 @@ public sealed class CourseAccountService(ICourseAccountStore store, TimeProvider
             "/Account/Manage" => IsReady,
             "/Account/Manage/ChangePassword" => CurrentRecord.DocumentsAcceptedAtUtc is not null || IsReady,
             "/Account/Manage/AcceptFundDocuments" => true,
-            _ => path.StartsWith("/admin/employees/", StringComparison.Ordinal) && CanManageMembers || path.StartsWith("/financial-admin/monthly-share-requests/", StringComparison.Ordinal) && IsFinancialAdmin || path.StartsWith("/employee/loans/", StringComparison.Ordinal) && HasLinkedEmployee || path.StartsWith("/admin/loan-requests/", StringComparison.Ordinal) && IsFundAdmin || path.StartsWith("/employee/operational-loans/", StringComparison.Ordinal) && HasLinkedEmployee || path.StartsWith("/financial-admin/loans/", StringComparison.Ordinal) && IsFinancialAdmin
+            _ => path.StartsWith("/admin/news/", StringComparison.Ordinal) && IsFundAdmin || path.StartsWith("/financial-admin/corrections/", StringComparison.Ordinal) && IsFinancialAdmin || path.StartsWith("/admin/employees/", StringComparison.Ordinal) && CanManageMembers || path.StartsWith("/financial-admin/monthly-share-requests/", StringComparison.Ordinal) && IsFinancialAdmin || path.StartsWith("/employee/loans/", StringComparison.Ordinal) && HasLinkedEmployee || path.StartsWith("/admin/loan-requests/", StringComparison.Ordinal) && IsFundAdmin || path.StartsWith("/employee/operational-loans/", StringComparison.Ordinal) && HasLinkedEmployee || path.StartsWith("/financial-admin/loans/", StringComparison.Ordinal) && IsFinancialAdmin
         };
         return new(allowed, allowed ? null : "/Account/AccessDenied");
     }

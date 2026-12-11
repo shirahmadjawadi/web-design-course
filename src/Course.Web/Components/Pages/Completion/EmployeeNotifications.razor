@@ -1,0 +1,16 @@
+@page "/employee/notifications"
+@using UniversityLoanFund.Web.Localization
+@inject CourseCompletionService Service
+@inject NavigationManager Navigation
+@inject IStringLocalizer<NotificationResources> L
+<PageTitle>@L["NotificationsTitle"]</PageTitle><main dir="rtl" class="content px-4"><h1>@L["NotificationsTitle"]</h1>
+<div class="btn-group"><button class="btn btn-outline-secondary" @onclick="()=>FilterAsync(NotificationFilter.All)">@L["All"]</button><button class="btn btn-outline-secondary" @onclick="()=>FilterAsync(NotificationFilter.Unread)">@L["Unread"]</button><button class="btn btn-outline-secondary" @onclick="()=>FilterAsync(NotificationFilter.Read)">@L["Read"]</button></div>
+@if(model is null||model.Items.Count==0){<p class="empty-state">@L["NoNotifications"]</p>}else{<p>@model.UnreadCount @L["UnreadCount"]</p><PagedList Page="page" HasNext="@(page*PageSize<model.TotalCount)" OnPrevious="PreviousAsync" OnNext="NextAsync" OnPageSelected="JumpAsync" TotalPages="@Math.Max(1, (model.TotalCount + PageSize - 1) / PageSize)"><ul class="list-group">@foreach(var item in model.Items){<li class="list-group-item d-flex flex-column flex-sm-row justify-content-between gap-2"><span>@if(item.ReadAtUtc is null){<strong>@L["New"] — </strong>}<strong>@L[item.Type.ToString()]</strong><br/><small class="text-muted">@PersianDateFormatter.FormatTehran(item.CreatedAtUtc)</small> @Details(item)</span><button class="btn btn-link align-self-start" @onclick="()=>OpenAsync(item.Id)">@L["Open"]</button></li>}</ul></PagedList>}</main>
+@code{
+ private const int PageSize=5;private PageModel?model;private int page=1;private NotificationFilter filter;
+ protected override void OnInitialized()=>LoadAsync();private void LoadAsync(){var all=Service.OwnNotices.Where(x=>filter==NotificationFilter.All||Service.Read(x.Id)==(filter==NotificationFilter.Read)).ToArray();model=new(all.Skip((page-1)*PageSize).Take(PageSize).Select(x=>new Row(x.Id,x.Title,x.Body,x.OccurredAtUtc,Service.Read(x.Id)?x.OccurredAtUtc:null)).ToArray(),all.Length,Service.OwnNotices.Count(x=>!Service.Read(x.Id)));}
+ private void FilterAsync(NotificationFilter value){filter=value;page=1;LoadAsync();}private void PreviousAsync(){page=Math.Max(1,page-1);LoadAsync();}private void NextAsync(){page++;LoadAsync();}private void JumpAsync(int value){page=value;LoadAsync();}
+ private void OpenAsync(Guid id){var item=Service.OwnNotices.SingleOrDefault(x=>x.Id==id);if(item is null)return;Service.MarkRead(id);Navigation.NavigateTo(item.Path);}
+ private static string Details(Row row)=>row.Body;
+ private enum NotificationFilter{All,Unread,Read}private sealed record PageModel(IReadOnlyList<Row>Items,int TotalCount,int UnreadCount);private sealed record Row(Guid Id,string Type,string Body,DateTimeOffset CreatedAtUtc,DateTimeOffset?ReadAtUtc);
+}

@@ -5,7 +5,7 @@ using UniversityLoanFund.Domain.Shares;
 
 namespace UniversityLoanFund.Application.Shares;
 
-public sealed class CourseShareService(CourseShareData data, CourseMemberData members, CourseAccountService accounts, TimeProvider time)
+public sealed class CourseShareService(CourseShareData data, CourseMemberData members, CourseAccountService accounts, TimeProvider time, UniversityLoanFund.Domain.Completion.CourseDemoData? demo = null)
 {
     public event Action? Changed;
     public bool CanManageOptions => accounts.IsFundAdmin;
@@ -113,6 +113,7 @@ public sealed class CourseShareService(CourseShareData data, CourseMemberData me
         DateOnly? date = approved ? NextEffectiveDate : null;
         data.Decisions.Add(new(Guid.NewGuid(), id, approved ? "Approved" : "Rejected", accounts.Current!.Id, note.Trim(), date, time.GetUtcNow()));
         if (approved) AddSelection(request.MemberId, Active(request.OptionId)!, date!.Value, "تأیید مدیر مالی", id);
+        Notify(request.MemberId,"نتیجهٔ تغییر سهم",approved?"تغییر سهم تأیید شد.":note,"employee/monthly-share");
         Changed?.Invoke(); return new(true, approved ? "تأیید شد؛ سهم جدید از ابتدای ماه شمسی بعد اعمال می‌شود." : "درخواست با ثبت دلیل رد شد.");
     }
     public ShareResult Assign(Guid memberId, Guid optionId, Guid? expectedSelectionId, string reason)
@@ -140,4 +141,10 @@ public sealed class CourseShareService(CourseShareData data, CourseMemberData me
     }
     public static string StatusText(string status) => status switch { "Pending" => "در انتظار", "Approved" => "تأییدشده", "Rejected" => "ردشده", "Cancelled" => "لغوشده", _ => "نامشخص" };
     private static ShareResult Failed(string message) => new(false, message);
+
+    private void Notify(Guid member,string title,string body,string path)
+    {
+        demo?.Notices.Add(new(Guid.NewGuid(),member,title,body,path,time.GetUtcNow()));
+        accounts.RefreshDisplay();
+    }
 }

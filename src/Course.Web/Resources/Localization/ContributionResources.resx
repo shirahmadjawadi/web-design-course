@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?><root>
+<resheader name="resmimetype"><value>text/microsoft-resx</value></resheader><resheader name="version"><value>2.0</value></resheader><resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader><resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+<data name="ProcessingTitle" xml:space="preserve"><value>بررسی سهم‌های ماهانه</value></data><data name="EmployeeTitle" xml:space="preserve"><value>سوابق و مانده سهم ماهانه</value></data>
+<data name="NoDue" xml:space="preserve"><value>دوره سررسیدشده‌ای برای بررسی وجود ندارد.</value></data><data name="NoRecords" xml:space="preserve"><value>سابقه‌ای ثبت نشده است.</value></data>
+<data name="Period" xml:space="preserve"><value>دوره</value></data><data name="Employee" xml:space="preserve"><value>کارمند</value></data><data name="Amount" xml:space="preserve"><value>مبلغ</value></data>
+<data name="Paid" xml:space="preserve"><value>پرداخت کرده</value></data><data name="Unpaid" xml:space="preserve"><value>پرداخت‌نشده</value></data><data name="Balance" xml:space="preserve"><value>مانده سهم پرداخت‌شده</value></data>
+<data name="Rials" xml:space="preserve"><value>ریال</value></data><data name="Tomans" xml:space="preserve"><value>تومان</value></data><data name="Search" xml:space="preserve"><value>جستجو</value></data>
+<data name="ConfirmWarning" xml:space="preserve"><value>فهرست را بررسی کرده‌ام. اصلاح اشتباهات پس از ثبت از بخش اصلاحات مالی، با حفظ سوابق و ثبت دلیل امکان‌پذیر است.</value></data><data name="Finalize" xml:space="preserve"><value>نهایی‌سازی دوره</value></data>
+<data name="Saved" xml:space="preserve"><value>دوره با موفقیت نهایی شد.</value></data><data name="Conflict" xml:space="preserve"><value>این دوره هم‌زمان تغییر کرده است؛ صفحه را دوباره بارگذاری کنید.</value></data><data name="Invalid" xml:space="preserve"><value>فهرست ارسالی کامل یا معتبر نیست.</value></data>
+<data name="FinalizedAt" xml:space="preserve"><value>تاریخ نهایی‌سازی</value></data><data name="DraftNotice" xml:space="preserve"><value>نمایش این فهرست هیچ پرداختی ثبت نمی‌کند. همه موارد فقط برای سهولت بررسی علامت خورده‌اند.</value></data>
+<data name="Previous" xml:space="preserve"><value>صفحه قبل</value></data><data name="Next" xml:space="preserve"><value>صفحه بعد</value></data>
+<data name="FinalizedHistory" xml:space="preserve"><value>سوابق دوره‌های نهایی‌شده</value></data><data name="TotalCount" xml:space="preserve"><value>تعداد کل</value></data><data name="PaidCount" xml:space="preserve"><value>پرداخت‌شده</value></data><data name="UnpaidCount" xml:space="preserve"><value>پرداخت‌نشده</value></data><data name="PaidTotal" xml:space="preserve"><value>جمع پرداخت‌شده</value></data>
+  <data name="ContributionProcessingNavTitle" xml:space="preserve"><value>بررسی و ثبت سهم‌های ماهانه</value></data>
+<data name="CorrectionLink" xml:space="preserve"><value>اصلاح پرداخت ثبت‌شده</value></data>
+<data name="ReviewPeriod" xml:space="preserve"><value>این سهم‌ها مربوط به {0} {1} هستند؛ وضعیت پرداخت همهٔ ردیف‌ها را بررسی و این دوره را نهایی کنید.</value></data>
+<data name="FinalizePeriod" xml:space="preserve"><value>نهایی‌سازی دورهٔ {0} {1}</value></data>
+</root>

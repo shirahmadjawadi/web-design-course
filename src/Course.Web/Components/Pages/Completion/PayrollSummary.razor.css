@@ -1,0 +1,14 @@
+.payroll-filter { display: flex; flex-wrap: wrap; align-items: end; gap: 1rem; padding: 1.25rem; margin: 1.5rem 0; border: 1px solid var(--bs-border-color, #d8e4e8); border-radius: 1rem; background: #f5f8f9; }
+.payroll-filter > div { flex: 1 1 10rem; max-width: 16rem; }
+.payroll-filter ::deep .form-control, .payroll-filter ::deep .form-select { min-height: 2.8rem; }
+.payroll-filter .btn { min-height: 2.8rem; }
+.payroll-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; margin-bottom: 1rem; }
+.payroll-heading h2 { margin: 0; }
+.payroll-totals { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.payroll-totals strong { display: block; font-size: 1.3rem; margin-top: .5rem; }
+.payroll-categories { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; margin: 1rem 0; }
+th, td { padding: .9rem .75rem; }
+th { white-space: nowrap; }
+td:nth-child(4), td:nth-child(5) { white-space: nowrap; }
+.badge { font-weight: 400; white-space: normal; line-height: 1.7; }
+@media(max-width: 575.98px) { .payroll-totals { grid-template-columns: 1fr; } .payroll-filter > div { max-width: none; } .payroll-filter .btn { width: 100%; } }

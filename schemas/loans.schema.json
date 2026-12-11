@@ -12,7 +12,11 @@
     "messages",
     "lifecycle",
     "disbursements",
-    "installments"
+    "installments",
+    "receipts",
+    "reviews",
+    "legacyOpenings",
+    "revisions"
   ],
   "properties": {
     "schemaVersion": {
@@ -67,6 +71,34 @@
       "type": "array",
       "items": {
         "$ref": "#/$defs/installment"
+      },
+      "maxItems": 0
+    },
+    "receipts": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/installmentReceipt"
+      },
+      "maxItems": 0
+    },
+    "reviews": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/installmentReview"
+      },
+      "maxItems": 0
+    },
+    "legacyOpenings": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/legacyOpening"
+      },
+      "maxItems": 0
+    },
+    "revisions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/legacyRevision"
       },
       "maxItems": 0
     }
@@ -331,7 +363,11 @@
         "messages",
         "lifecycle",
         "disbursements",
-        "installments"
+        "installments",
+        "receipts",
+        "reviews",
+        "legacyOpenings",
+        "revisions"
       ],
       "properties": {
         "schemaVersion": {
@@ -381,6 +417,30 @@
           "items": {
             "$ref": "#/$defs/installment"
           }
+        },
+        "receipts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/installmentReceipt"
+          }
+        },
+        "reviews": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/installmentReview"
+          }
+        },
+        "legacyOpenings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/legacyOpening"
+          }
+        },
+        "revisions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/legacyRevision"
+          }
         }
       }
     },
@@ -404,8 +464,15 @@
           "format": "uuid"
         },
         "requestId": {
-          "type": "string",
-          "format": "uuid"
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "uuid"
+            },
+            {
+              "type": "null"
+            }
+          ]
         },
         "memberId": {
           "type": "string",
@@ -473,6 +540,225 @@
         "dueDate": {
           "type": "string",
           "format": "date"
+        }
+      }
+    },
+    "installmentReceipt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "installmentId",
+        "amountRials",
+        "kind",
+        "actorId",
+        "occurredAtUtc"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "installmentId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "amountRials": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9223372036854775807
+        },
+        "kind": {
+          "enum": [
+            "Batch",
+            "Late"
+          ]
+        },
+        "actorId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "occurredAtUtc": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "(Z|\\+00:00)$"
+        }
+      }
+    },
+    "installmentDecision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "installmentId",
+        "amountRials",
+        "paid"
+      ],
+      "properties": {
+        "installmentId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "amountRials": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9223372036854775807
+        },
+        "paid": {
+          "type": "boolean"
+        }
+      }
+    },
+    "installmentReview": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "year",
+        "month",
+        "decisions",
+        "actorId",
+        "occurredAtUtc"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "year": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2147483647
+        },
+        "month": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2147483647
+        },
+        "decisions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/installmentDecision"
+          }
+        },
+        "actorId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "occurredAtUtc": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "(Z|\\+00:00)$"
+        }
+      }
+    },
+    "legacyOpening": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "loanId",
+        "originalPaidRials",
+        "originalPaidCount",
+        "openingRemainingRials",
+        "reason",
+        "actorId",
+        "occurredAtUtc"
+      ],
+      "properties": {
+        "loanId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "originalPaidRials": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9223372036854775807
+        },
+        "originalPaidCount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2147483647
+        },
+        "openingRemainingRials": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9223372036854775807
+        },
+        "reason": {
+          "type": "string"
+        },
+        "actorId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "occurredAtUtc": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "(Z|\\+00:00)$"
+        }
+      }
+    },
+    "legacyRevision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "loanId",
+        "number",
+        "amounts",
+        "reason",
+        "actorId",
+        "occurredAtUtc"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "loanId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "number": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2147483647
+        },
+        "amounts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/revisedAmount"
+          }
+        },
+        "reason": {
+          "type": "string"
+        },
+        "actorId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "occurredAtUtc": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "(Z|\\+00:00)$"
+        }
+      }
+    },
+    "revisedAmount": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "installmentId",
+        "amountRials"
+      ],
+      "properties": {
+        "installmentId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "amountRials": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9223372036854775807
         }
       }
     }

@@ -2,6 +2,7 @@
 @inject CourseMemberService Members
 <PageTitle>ویرایش پروندهٔ نمونه</PageTitle>
 <div class="employee-page"><h1>ویرایش پروندهٔ نمونه</h1><p><a href="@($"admin/employees/{Id}")">بازگشت به پرونده</a></p>
+<p><a href="@($"admin/employees/{Id}/legacy-loans")">ثبت و اصلاح وام قدیمی</a></p>
 @if (profile is null) { <p>پرونده پیدا نشد.</p> }
 else
 {

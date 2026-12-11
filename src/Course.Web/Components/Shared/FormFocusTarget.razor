@@ -1,0 +1,15 @@
+<div tabindex="-1" @ref="target">@ChildContent</div>
+
+@code {
+    [Parameter] public int Revision { get; set; }
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+    private ElementReference target;
+    private int focusedRevision;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (Revision == focusedRevision) return;
+        focusedRevision = Revision;
+        await target.FocusAsync();
+    }
+}

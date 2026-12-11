@@ -1,0 +1,17 @@
+@page "/financial-admin/corrections"
+@page "/financial-admin/corrections/{Kind}/{TargetId:guid}"
+@page "/financial-admin/corrections/history"
+@page "/employee/corrections"
+@page "/employee/financial-history"
+@page "/employee/balance-adjustments"
+@inject CourseCompletionService Service
+@inject CourseAccountService Accounts
+@inject NavigationManager Navigation
+@{var personal=Navigation.ToBaseRelativePath(Navigation.Uri).StartsWith("employee/",StringComparison.Ordinal);var adjustments=Navigation.Uri.Contains("balance-adjustments",StringComparison.Ordinal);var full=Navigation.Uri.EndsWith("/financial-history",StringComparison.Ordinal);var history=personal||Navigation.Uri.EndsWith("/history",StringComparison.Ordinal);var data=Service.Activity(page,personal?Accounts.Current?.EmployeeId:null,history&&!adjustments&&!full,adjustments);}
+<PageTitle>تاریخچه و اصلاحات مالی</PageTitle><main class="content px-3 px-md-4" dir="rtl"><h1>@(full?"گردش مالی من":adjustments?"تعدیلات موجودی من":history?"تاریخچهٔ اصلاحات":"اصلاح پرداخت ثبت‌شده")</h1>
+@if(personal){<p>موجودی فعلی نمونه: @Service.OwnBalance.ToString("N0") ریال</p>}
+@if(!personal&&Service.CanWriteFinance&&TargetId!=Guid.Empty){<section class="card p-3"><h2 class="h5">اصلاح کامل پرداخت با حفظ اصل سابقه</h2><label for="correction-reason">دلیل الزامی</label><textarea id="correction-reason" class="form-control" maxlength="1000" @bind="reason"></textarea><label><input type="checkbox" @bind="confirmed"/> اصل پرداخت باقی می‌ماند و رکورد اصلاحی افزوده می‌شود.</label><button class="btn btn-primary" disabled="@(!confirmed)" @onclick="Reverse">ثبت اصلاحیه</button><StatusMessage Message="@result?.Message" IsError="@(result is {Saved:false})" /></section>}
+<div class="table-responsive"><table class="table"><thead><tr><th>زمان</th><th>نوع</th><th>عضو</th><th>مبلغ (ریال)</th><th>عامل</th><th>شرح و عملیات</th></tr></thead><tbody>
+@foreach(var item in data.Items){<tr><td>@PersianDateFormatter.FormatTehran(item.AtUtc)</td><td>@item.Kind</td><td>@item.Employee</td><td>@item.AmountRials.ToString("N0")</td><td>@item.Actor</td><td>@item.Details @if(!personal&&!history&&item.CanReverse&&Service.CanWriteFinance){<a href="@($"financial-admin/corrections/{item.Kind}/{item.Id}")">اصلاح کامل</a>}</td></tr>}
+</tbody></table></div><Pager Page="page" HasNext="data.HasNext" OnPrevious="()=>page=Math.Max(1,page-1)" OnNext="()=>page++" /></main>
+@code{[Parameter]public string Kind{get;set;}="";[Parameter]public Guid TargetId{get;set;}private int page=1;private string reason="";private bool confirmed;private ShareResult?result;public override Task SetParametersAsync(ParameterView parameters){Kind="";TargetId=Guid.Empty;return base.SetParametersAsync(parameters);}protected override void OnParametersSet(){reason="";confirmed=false;result=null;}private void Reverse(){result=Service.Reverse(Kind,TargetId,reason,confirmed);confirmed=false;}}

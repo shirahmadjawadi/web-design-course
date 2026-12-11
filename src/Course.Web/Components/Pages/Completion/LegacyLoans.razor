@@ -1,0 +1,98 @@
+@page "/admin/employees/{EmployeeId:guid}/legacy-loans"
+@using UniversityLoanFund.Application.Loans
+@using UniversityLoanFund.Domain.Loans
+@using UniversityLoanFund.Web.Localization
+@inject CourseLoanService Service
+@inject IStringLocalizer<LegacyLoanResources> L
+
+<PageTitle>@L["Title"]</PageTitle>
+<main dir="rtl" class="content px-3 px-md-4">
+ <h1>@L["Title"]</h1>
+ <a href="@($"admin/employees/{EmployeeId}/edit")">@L["Back"]</a>
+ @if (model is null) { <p>@L["NotFound"]</p> }
+ else
+ {
+  <h2 class="mt-3">@model.EmployeeName</h2>
+  <HelpPanel><p>@L["Help"]</p></HelpPanel>
+  @if (message is not null) { <p role="status" class="alert @(saved ? "alert-success" : "alert-danger")">@message</p> }
+  @foreach (var loan in model.Loans)
+  {
+   <section class="card p-3 my-3" @key="loan.Id">
+    <h3>@L[loan.Status == "Active" ? "Active" : "Settled"]</h3>
+    <dl><dt>@L["OriginalPrincipal"]</dt><dd>@Money(loan.PrincipalRials)</dd><dt>@L["OpeningRemaining"]</dt><dd>@Money(loan.OpeningRemainingRials)</dd><dt>@L["CurrentRemaining"]</dt><dd>@Money(loan.RemainingRials) — @loan.RemainingCount @L["Installments"]</dd></dl>
+    
+    <div class="table-responsive"><table class="table"><thead><tr><th>@L["Sequence"]</th><th>@L["DueDate"]</th><th>@L["Amount"]</th><th>@L["Status"]</th></tr></thead><tbody>
+     @foreach (var item in loan.Installments) { <tr><td>@item.SequenceNumber</td><td>@PersianDateFormatter.Format(item.DueDate)</td><td>@Money(item.AmountRials)</td><td>@L[item.IsPaid ? "Paid" : "Unpaid"]</td></tr> }
+    </tbody></table></div>
+    @if (loan.Status == "Active" && editing?.Id != loan.Id) { <button type="button" class="btn btn-outline-primary" disabled="@busy" @onclick="() => Edit(loan)">@L["EditAmounts"]</button> }
+    @if (editing?.Id == loan.Id)
+    {
+     <EditForm Model="revision" OnSubmit="ReviseAsync" FormName="revise-legacy-loan">
+      <ValidationSummary />
+      <HelpPanel><p>@L["RevisionHelp"]</p></HelpPanel>
+      @foreach (var row in revision.Rows)
+      {
+       <div class="mb-2" @key="row.Id"><label for="@($"revise-{row.Id}")">@L["Sequence"] @row.Sequence — @PersianDateFormatter.Format(row.DueDate)</label><InputRialAmount id="@($"revise-{row.Id}")" class="form-control" @bind-Value="row.Amount" ParsingErrorMessage="@L["InvalidAmount"]" /></div>
+      }
+      <p class="mt-2" data-plan-total="revision">@L["Total"]: @TotalText(revision.Rows)</p>
+      <label for="revision-reason">@L["Reason"]</label><InputTextArea id="revision-reason" class="form-control" @bind-Value="revision.Reason" maxlength="1000" />
+      <button type="submit" class="btn btn-primary mt-2" disabled="@busy">@L["SaveRevision"]</button>
+      <button type="button" class="btn btn-outline-secondary mt-2" disabled="@busy" @onclick="() => editing = null">@L["Cancel"]</button>
+     </EditForm>
+    }
+    <details class="mt-3"><summary>@L["History"]</summary>
+     @foreach (var entry in loan.History)
+     {
+      <p>@L["Version"] @entry.Number — @PersianDateFormatter.FormatTehran(entry.AtUtc) — @entry.Actor<br />@entry.Reason<br />@string.Join(" / ", entry.Amounts.Select(Money))</p>
+     }
+    </details>
+   </section>
+  }
+  @if (model.HasActiveLoan || model.HasPendingRequest) { <p class="alert alert-warning">@L[model.HasActiveLoan ? "ActiveLoan" : "PendingRequest"]</p> }
+  else
+  {
+   <section class="card p-3 my-4"><h3>@L["New"]</h3>
+    <EditForm Model="input" OnSubmit="ImportAsync" FormName="import-legacy-loan" novalidate>
+     <ValidationSummary />
+     <fieldset disabled="@busy">
+      <div class="row g-3">
+       <div class="col-md-6"><label for="original-principal">@L["OriginalPrincipal"]</label><InputRialAmount id="original-principal" class="form-control" @bind-Value="input.Principal" ParsingErrorMessage="@L["InvalidAmount"]" /></div>
+       <div class="col-md-6"><label for="original-count">@L["OriginalCount"]</label><InputNumber id="original-count" class="form-control" @bind-Value="input.OriginalCount" min="1" max="120" /></div>
+       <div class="col-md-6"><label for="remaining-principal">@L["OpeningRemaining"]</label><InputRialAmount id="remaining-principal" class="form-control" @bind-Value="input.Remaining" ParsingErrorMessage="@L["InvalidAmount"]" /></div>
+       <div class="col-md-6"><label for="remaining-count">@L["RemainingCount"]</label><InputNumber id="remaining-count" class="form-control" @bind-Value="input.RemainingCount" min="1" max="120" /></div>
+       <div class="col-md-6"><PersianDateInput Id="legacy-disbursed" Value="input.Disbursed" Label="@L["DisbursedOn"]" YearLabel="@L["Year"]" MonthLabel="@L["Month"]" DayLabel="@L["Day"]" /></div>
+       <div class="col-md-6"><PersianDateInput Id="legacy-first-due" Value="input.FirstDue" Label="@L["FirstDue"]" YearLabel="@L["Year"]" MonthLabel="@L["Month"]" DayLabel="@L["Day"]" /></div>
+      </div>
+      <HelpPanel><p>@L["DueHelp"]</p></HelpPanel>
+      <button type="button" class="btn btn-outline-primary my-2" @onclick="Generate">@L["Generate"]</button>
+      @foreach (var row in input.Rows)
+      {
+       <div class="mb-2" @key="row"><label for="@($"amount-{row.Sequence}")">@L["Sequence"] @row.Sequence — @L["Amount"]</label><InputRialAmount id="@($"amount-{row.Sequence}")" class="form-control" @bind-Value="row.Amount" ParsingErrorMessage="@L["InvalidAmount"]" /></div>
+      }
+      <p class="mt-2" data-plan-total="opening">@L["Total"]: @TotalText(input.Rows)</p>
+      <label for="legacy-reference">@L["Reference"]</label><InputText id="legacy-reference" class="form-control" @bind-Value="input.Reference" maxlength="100" />
+      <label for="legacy-reason">@L["Reason"]</label><InputTextArea id="legacy-reason" class="form-control" @bind-Value="input.Reason" maxlength="1000" />
+      <div class="form-check my-2"><InputCheckbox id="legacy-confirm" class="form-check-input" @bind-Value="input.Confirmed" /><label for="legacy-confirm" class="form-check-label">@L["Confirm"]</label></div>
+      <button type="submit" class="btn btn-primary" disabled="@(!input.Confirmed)">@L["Save"]</button>
+     </fieldset>
+    </EditForm>
+   </section>
+  }
+ }
+</main>
+
+@code {
+ [Parameter] public Guid EmployeeId {get;set;}
+ private LegacyLoanPage? model; private LegacyLoanRow? editing; private Input input=new(); private RevisionInput revision=new(); private string?message; private bool saved; private bool busy=false;
+ protected override void OnParametersSet()=>Load();
+ private void Load()=>model=Service.LegacyPage(EmployeeId);
+ private void Generate()=>input.Rows=CourseLoanService.EqualAmounts(input.Remaining,input.RemainingCount).Select((amount,index)=>new AmountRow{Sequence=index+1,Amount=amount}).ToList();
+ private void ImportAsync(EditContext context){if(!context.Validate()||!PersianDateConverter.TryConvert(input.Disbursed,out var disbursed)||!PersianDateConverter.TryConvert(input.FirstDue,out var first)){message="تاریخ‌ها و مبالغ را بررسی کنید.";saved=false;return;}var result=Service.ImportLegacy(EmployeeId,input.Principal,input.OriginalCount,input.Remaining,disbursed,first,input.Rows.Select(x=>x.Amount).ToArray(),input.Reason,input.Reference,input.Confirmed);saved=result.Saved;message=result.Message;if(saved)input=new();Load();}
+ private void Edit(LegacyLoanRow loan){editing=loan;revision=new(){Rows=loan.Installments.Where(x=>!x.IsPaid).Select(x=>new AmountRow{Id=x.Id,Sequence=x.SequenceNumber,DueDate=x.DueDate,Amount=x.AmountRials}).ToList()};}
+ private void ReviseAsync(EditContext context){if(editing is null||!context.Validate())return;var result=Service.ReviseLegacy(editing.Id,editing.Revision,revision.Rows.ToDictionary(x=>x.Id,x=>x.Amount),revision.Reason);saved=result.Saved;message=result.Message;if(saved)editing=null;Load();}
+ private string Money(long value)=>$"{value:N0} ریال";
+ private string TotalText(List<AmountRow> rows){try{return Money(rows.Sum(x=>x.Amount));}catch(OverflowException){return "مبلغ نامعتبر";}}
+ private sealed class AmountRow{public Guid Id{get;set;}public int Sequence{get;set;}public DateOnly DueDate{get;set;}public long Amount{get;set;}}
+ private sealed class RevisionInput{public List<AmountRow> Rows{get;set;}=[];public string Reason{get;set;}="";}
+ private sealed class Input{public long Principal{get;set;}public long Remaining{get;set;}public int OriginalCount{get;set;}=12;public int RemainingCount{get;set;}=1;public PersianDateInputValue Disbursed{get;}=new();public PersianDateInputValue FirstDue{get;}=new();public List<AmountRow> Rows{get;set;}=[];public string Reason{get;set;}="";public string Reference{get;set;}="";public bool Confirmed{get;set;}}
+}

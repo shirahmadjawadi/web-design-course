@@ -1,0 +1,12 @@
+@page "/admin/financial-activity"
+@using UniversityLoanFund.Web.Localization
+@inject IStringLocalizer<PurchaseResources> PayrollL
+@inject CourseCompletionService Store
+@inject IStringLocalizer<FinancialCorrectionResources> L
+<PageTitle>@L["ActivityTitle"]</PageTitle>
+<main dir="rtl" class="content px-4"><h1>@L["ActivityTitle"]</h1>
+<p><a class="btn btn-primary" href="/admin/financial-activity/export">@L["ExportExcel"]</a> <a href="/financial-admin/corrections/history">@L["History"]</a> <a href="/financial-admin/payroll-summary">@PayrollL["Payroll"]</a></p>
+<PagedList Page="page" HasNext="data.HasNext" OnPrevious="PreviousAsync" OnNext="NextAsync"  OnPageSelected="JumpAsync"><div class="table-responsive"><table class="table"><thead><tr><th>@L["Date"]</th><th>@L["Kind"]</th><th>@L["Employee"]</th><th>@L["Amount"]</th><th>@L["Actor"]</th><th>@L["Reason"]</th></tr></thead><tbody>
+@foreach(var item in data.Items){<tr><td>@PersianDateFormatter.FormatTehran(item.AtUtc)</td><td>@item.Kind</td><td>@item.Employee</td><td>@item.AmountRials.ToString("N0")</td><td><bdi>@item.Actor</bdi></td><td>@item.Details</td></tr>}
+</tbody></table></div></PagedList></main>
+@code{private int page=1;private FinancialActivityPage data=new([],1,false);protected override void OnInitialized()=>LoadAsync();private void LoadAsync()=>data=Store.Activity(page);private void PreviousAsync(){page=Math.Max(1,page-1);LoadAsync();}private void NextAsync(){page++;LoadAsync();}private void JumpAsync(int value){page=value;LoadAsync();}}

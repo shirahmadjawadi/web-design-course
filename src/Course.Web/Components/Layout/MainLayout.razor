@@ -6,7 +6,8 @@
 <a href="#main-content" class="skip-link">رفتن به محتوای اصلی</a>
 <header class="course-header">
     <a class="course-brand" href="/">صندوق وام نمونه</a>
-    <nav aria-label="منوی اصلی" class="course-nav">
+    <button class="btn btn-outline-primary course-menu-button" type="button" aria-controls="course-menu" aria-expanded="@menuOpen" @onclick="()=>menuOpen=!menuOpen">منو</button>
+    <nav id="course-menu" data-open="@menuOpen.ToString().ToLowerInvariant()" aria-label="منوی اصلی" class="course-nav">
         <NavLink href="/" Match="NavLinkMatch.All">خانه</NavLink>
         <NavLink href="news">اخبار</NavLink>
         <NavLink href="fund-documents/FundCharter">اساسنامه</NavLink>
@@ -27,22 +28,27 @@
             @if (Accounts.HasLinkedEmployee) { <NavLink href="employee/loans">درخواست وام</NavLink> }
             @if (Accounts.HasLinkedEmployee) { <NavLink href="employee/operational-loans">وام‌های من</NavLink> }
             @if (Accounts.IsFinancialAdmin) { <NavLink href="financial-admin/loan-disbursements">پرداخت وام</NavLink> }
-            @if (Accounts.IsFundAdmin) { <NavLink href="admin/loan-policy">تنظیمات وام</NavLink><NavLink href="admin/loan-requests">بررسی درخواست‌های وام</NavLink> }
+            @if (Accounts.IsFundAdmin) { <NavLink href="admin/loan-policy">تنظیمات وام</NavLink><NavLink href="admin/loan-requests">بررسی درخواست‌های وام (@Accounts.PendingLoans)</NavLink> }
             @if (Accounts.IsFinancialAdmin) { <NavLink href="financial-admin/monthly-processing">روز پردازش</NavLink><NavLink href="financial-admin/monthly-contributions">پردازش سهم‌ها</NavLink><NavLink href="financial-admin/late-contributions">وصول دیرهنگام</NavLink> }
             @if (Accounts.IsFundAdmin) { <NavLink href="admin/monthly-share-options">مبالغ سهم</NavLink> }
             @if (Accounts.IsFinancialAdmin) { <NavLink href="financial-admin/monthly-share-requests">درخواست تغییر سهم (@Shares.PendingCount)</NavLink> }
             @if (Accounts.IsFundAdmin) { <NavLink href="admin/membership-eligibility">سوابق عضویت</NavLink> }
             @if (Accounts.IsFinancialAdmin) { <NavLink href="financial-admin/opening-balance-proposals">موجودی اولیه</NavLink> }
+            @if (Accounts.HasLinkedEmployee) { <NavLink href="employee/financial-history">گردش مالی من</NavLink><NavLink href="employee/notifications">اعلان‌ها (@Accounts.UnreadNotices)</NavLink> }
+            @if (Accounts.IsFinancialAdmin) { <NavLink href="financial-admin/installments">وصول اقساط</NavLink><NavLink href="financial-admin/balance-adjustments">تعدیل موجودی</NavLink><NavLink href="financial-admin/corrections">اصلاح پرداخت</NavLink> }
+            @if (Accounts.IsFundAdmin) { <NavLink href="admin/fund-cash">مبنای نقدی</NavLink><NavLink href="admin/news">مدیریت اخبار</NavLink><NavLink href="admin/documents">مدیریت اسناد</NavLink> }
+            @if (Accounts.IsFundAdmin || Accounts.IsFinancialAdmin || Accounts.IsSuperAdmin) { <NavLink href="admin/financial-activity">فعالیت مالی</NavLink><NavLink href="financial-admin/payroll-summary">گزارش ماهانه و اکسل</NavLink> }
             @if (Accounts.IsReady) { <NavLink href="Account/Manage/ChangePassword">تغییر رمز</NavLink> }
             <button type="button" class="btn btn-outline-secondary" @onclick="Logout">خروج</button>
         }
     </nav>
 </header>
-<div class="course-notice" role="note">نسخهٔ آموزشی؛ اطلاعات و اسناد نمونه هستند. نمونه‌ها با بارگذاری کامل صفحه از نو آغاز می‌شوند.</div>
+<div class="course-notice" role="note">نسخهٔ آموزشی؛ اطلاعات و اسناد نمونه هستند. حالت حساب و امور مالی با بارگذاری کامل صفحه از نو آغاز می‌شود؛ محتوای منتشرشده تا راه‌اندازی مجدد برنامه باقی می‌ماند.</div>
 <div id="main-content" class="course-content" tabindex="-1">@Body</div>
 <footer class="course-footer">سامانهٔ نمونهٔ صندوق وام — پروژهٔ درس طراحی وب</footer>
 <div id="blazor-error-ui" role="alert">ارتباط صفحه قطع شد. <a href="" class="reload">بارگذاری مجدد</a></div>
 @code {
+    private bool menuOpen;
     protected override void OnInitialized() { Accounts.Changed += Changed; Shares.Changed += Changed; }
     private void Changed() => _ = InvokeAsync(StateHasChanged);
     private void Logout() { Accounts.Logout(); Navigation.NavigateTo("/Account/Login"); }

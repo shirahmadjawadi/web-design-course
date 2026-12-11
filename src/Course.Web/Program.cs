@@ -15,6 +15,8 @@ using UniversityLoanFund.Application.Contributions;
 using UniversityLoanFund.Infrastructure.Contributions;
 using UniversityLoanFund.Application.Loans;
 using UniversityLoanFund.Infrastructure.Loans;
+using UniversityLoanFund.Application.Completion;
+using UniversityLoanFund.Infrastructure.Completion;
 
 var builder = WebApplication.CreateBuilder(args);
 // This course composition deliberately ignores machine/deployment configuration.
@@ -46,6 +48,12 @@ builder.Services.AddScoped<CourseContributionService>();
 builder.Services.AddSingleton(provider => new LoanSeed(JsonCourseLoanData.LoadSeed(Path.Combine(AppContext.BaseDirectory, "Data", "loans.json"))));
 builder.Services.AddScoped(provider => JsonCourseLoanData.Clone(provider.GetRequiredService<LoanSeed>().Data));
 builder.Services.AddScoped<CourseLoanService>();
+builder.Services.AddSingleton(provider=>new CompletionSeed(JsonCourseDemoData.LoadSeed(Path.Combine(AppContext.BaseDirectory,"Data","completion.json"))));
+builder.Services.AddScoped(provider=>JsonCourseDemoData.Clone(provider.GetRequiredService<CompletionSeed>().Data));
+builder.Services.AddScoped<CourseCompletionService>();
+builder.Services.AddSingleton<ICourseWorkbookExport,CourseWorkbookExport>();
+builder.Services.AddScoped<CourseContentAdministration>();
+builder.Services.AddSingleton<ICourseManagedContent>(provider=>(ICourseManagedContent)provider.GetRequiredService<IPublicContentStore>());
 builder.Services.AddSingleton<ICourseMemberWorkbook, CourseMemberWorkbook>();
 builder.Services.AddAntiforgery(options => options.Cookie.Name = ".LoanFund.Course.Antiforgery");
 
@@ -56,6 +64,7 @@ _ = app.Services.GetRequiredService<MemberSeed>();
 _ = app.Services.GetRequiredService<ShareSeed>();
 _ = app.Services.GetRequiredService<ContributionSeed>();
 _ = app.Services.GetRequiredService<LoanSeed>();
+_ = app.Services.GetRequiredService<CompletionSeed>();
 app.UseExceptionHandler("/Error");
 app.Use(async (context, next) =>
 {
@@ -85,6 +94,7 @@ app.MapGet("/documents/{kind}", async (string kind, FundContentService service, 
     return file is null ? Results.NotFound() : Results.File(file.Content, file.ContentType, file.FileName);
 });
 app.MapRazorComponents<App>().AddInteractiveServerRenderMode();
+app.MapGet("/news/{id:guid}/cover",(Guid id,IPublicContentStore store)=>((JsonPublicContentStore)store).PublishedImage(id) is {} image?Results.File(image.Content,image.Mime):Results.NotFound());
 app.Run();
 
 public partial class Program;
@@ -92,3 +102,4 @@ internal sealed record MemberSeed(UniversityLoanFund.Domain.Members.CourseMember
 internal sealed record ShareSeed(UniversityLoanFund.Domain.Shares.CourseShareData Data);
 internal sealed record ContributionSeed(UniversityLoanFund.Domain.Contributions.CourseContributionData Data);
 internal sealed record LoanSeed(UniversityLoanFund.Domain.Loans.CourseLoanData Data);
+internal sealed record CompletionSeed(UniversityLoanFund.Domain.Completion.CourseDemoData Data);

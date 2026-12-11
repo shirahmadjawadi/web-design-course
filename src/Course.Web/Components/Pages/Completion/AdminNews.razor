@@ -1,0 +1,22 @@
+@page "/admin/news"
+@using Microsoft.Extensions.Localization
+@using UniversityLoanFund.Application.Content
+@using UniversityLoanFund.Domain.Content
+@using UniversityLoanFund.Web.Localization
+@inject CourseContentAdministration Service
+@inject CourseAccountService Accounts
+@inject IStringLocalizer<ContentResources> L
+<PageTitle>@L["ManageNews"]</PageTitle><main class="container py-4" dir="rtl"><div class="d-flex justify-content-between align-items-center gap-2"><h1>@L["ManageNews"]</h1><a class="btn btn-primary" href="admin/news/create">@L["CreateNews"]</a></div>
+<div class="row g-2 my-3"><div class="col-md"><label class="visually-hidden" for="news-search">@L["SearchTitle"]</label><input id="news-search" class="form-control" placeholder="@L["SearchTitle"]" @bind="search" disabled="@busy"/></div><div class="col-md"><label class="visually-hidden" for="news-status">@L["AllStatuses"]</label><select id="news-status" class="form-select" @bind="status" disabled="@busy"><option value="">@L["AllStatuses"]</option><option value="Draft">@L["Draft"]</option><option value="Published">@L["Published"]</option></select></div><div class="col-auto"><button class="btn btn-secondary" disabled="@busy" @onclick="Search">@L["Search"]</button></div></div>
+@if(error is not null){<p class="alert alert-warning" role="alert">@error</p>}<PagedList Page="currentPage" HasNext="currentPage * PageSize < total" OnPrevious="Previous" OnNext="Next" OnPageSelected="JumpToPageAsync" TotalPages="@Math.Max(1, (total + PageSize - 1) / PageSize)" Busy="@(busy)">@if(items.Count==0){<p class="empty-state" role="status">@L["NoManagedNews"]</p>}else{@foreach(var n in items){<article class="card p-3 mb-2"><div class="d-flex justify-content-between gap-2"><h2 class="h5">@n.Title</h2><span class="badge @(n.Status==FundNewsStatus.Published?"bg-success":"bg-secondary")">@(n.Status==FundNewsStatus.Published?L["Published"]:L["Draft"])</span></div><p class="text-break" style="white-space:pre-line">@n.Body</p><div class="d-flex gap-2"><a class="btn btn-sm btn-outline-secondary" href="admin/news/@n.Id/edit">@L["EditNews"]</a><button @ref="triggerButton" class="btn btn-sm btn-outline-primary" disabled="@busy" @onclick="()=>pending=n">@(n.Status==FundNewsStatus.Published?L["Unpublish"]:L["Publish"])</button></div></article>}}
+</PagedList>
+<ConfirmationDialog Open="@(pending is not null)" Busy="@busy" Title="@(pending?.Status==FundNewsStatus.Published?L["ConfirmUnpublish"].Value:L["ConfirmPublish"].Value)" ConfirmText="@L["Confirm"]" CancelText="@L["Cancel"]" OnConfirm="ConfirmToggle" OnClose="CancelToggle" ReturnFocusTo="triggerButton" /></main>
+@code{
+ private async Task JumpToPageAsync(int value) { if (busy) return; currentPage=value; await Load(); }
+
+ private const int PageSize=10;private ContentActor actor=new("",false);private IReadOnlyList<NewsView>items=[];private NewsView?pending;private string search="",status="";private string?error;private int currentPage=1,total;private bool busy;private ElementReference triggerButton;
+ protected override async Task OnInitializedAsync(){actor=new(Accounts.Current?.Id.ToString()??"",Accounts.IsFundAdmin);await Load();}
+ private async Task Load(){busy=true;try{var result=await Service.ManageNewsAsync(actor,search,string.IsNullOrEmpty(status)?null:status,currentPage,PageSize);items=result.Items;total=result.TotalCount;}finally{busy=false;}}
+ private async Task Search(){currentPage=1;await Load();}private async Task Previous(){currentPage--;await Load();}private async Task Next(){currentPage++;await Load();}private void CancelToggle()=>pending=null;
+ private async Task ConfirmToggle(){if(pending is null||busy)return;busy=true;try{var result=await Service.SetPublishedAsync(actor,pending.Id,pending.Status!=FundNewsStatus.Published,pending.RowVersion);error=result==ContentCommandResult.Conflict?L["Conflict"].Value:result==ContentCommandResult.Saved?null:L["CommandFailed"].Value;if(result==ContentCommandResult.Saved)await Load();}catch{error=L["CommandFailed"].Value;}finally{pending=null;busy=false;}}
+}

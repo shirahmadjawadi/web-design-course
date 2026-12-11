@@ -1,48 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <root>
-  <resheader name="resmimetype">
-    <value>text/microsoft-resx</value>
-  </resheader>
-  <resheader name="version">
-    <value>2.0</value>
-  </resheader>
-  <resheader name="reader">
-    <value>System.Resources.ResXResourceReader, System.Windows.Forms</value>
-  </resheader>
-  <resheader name="writer">
-    <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
-  </resheader>
-  <data name="News" xml:space="preserve">
-    <value>اخبار صندوق</value>
-  </data>
-  <data name="LatestNews" xml:space="preserve">
-    <value>تازه‌ترین اخبار صندوق</value>
-  </data>
-  <data name="NoNews" xml:space="preserve">
-    <value>هنوز خبری منتشر نشده است.</value>
-  </data>
-  <data name="AllNews" xml:space="preserve">
-    <value>مشاهده همه اخبار</value>
-  </data>
-  <data name="NewsNotFound" xml:space="preserve">
-    <value>خبر منتشرشده‌ای با این نشانی یافت نشد.</value>
-  </data>
-  <data name="Read" xml:space="preserve">
-    <value>مشاهده خبر</value>
-  </data>
-  <data name="Documents" xml:space="preserve">
-    <value>اسناد رسمی صندوق</value>
-  </data>
-  <data name="Charter" xml:space="preserve">
-    <value>اساسنامه صندوق</value>
-  </data>
-  <data name="Regulations" xml:space="preserve">
-    <value>آیین‌نامه صندوق</value>
-  </data>
-  <data name="Unavailable" xml:space="preserve">
-    <value>نسخه‌ای در دسترس نیست.</value>
-  </data>
-  <data name="DownloadCurrent" xml:space="preserve">
-    <value>دریافت نسخه جاری</value>
-  </data>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader><resheader name="version"><value>2.0</value></resheader><resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader><resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="News" xml:space="preserve"><value>اخبار صندوق</value></data><data name="LatestNews" xml:space="preserve"><value>تازه‌ترین اخبار صندوق</value></data><data name="NoNews" xml:space="preserve"><value>هنوز خبری منتشر نشده است.</value></data><data name="AllNews" xml:space="preserve"><value>مشاهده همه اخبار</value></data><data name="NewsNotFound" xml:space="preserve"><value>خبر منتشرشده‌ای با این نشانی یافت نشد.</value></data><data name="Read" xml:space="preserve"><value>مشاهده خبر</value></data>
+  <data name="Documents" xml:space="preserve"><value>اسناد رسمی صندوق</value></data><data name="Charter" xml:space="preserve"><value>اساسنامه صندوق</value></data><data name="Regulations" xml:space="preserve"><value>آیین‌نامه صندوق</value></data><data name="Unavailable" xml:space="preserve"><value>نسخه‌ای در دسترس نیست.</value></data><data name="DownloadCurrent" xml:space="preserve"><value>دریافت نسخه جاری</value></data>
+  <data name="ManageNews" xml:space="preserve"><value>مدیریت اخبار صندوق</value></data><data name="CreateNews" xml:space="preserve"><value>ایجاد خبر</value></data><data name="EditNews" xml:space="preserve"><value>ویرایش خبر</value></data><data name="Title" xml:space="preserve"><value>عنوان</value></data><data name="Body" xml:space="preserve"><value>متن خبر</value></data><data name="Save" xml:space="preserve"><value>ذخیره</value></data><data name="SaveDraft" xml:space="preserve"><value>ذخیره پیش‌نویس</value></data><data name="Draft" xml:space="preserve"><value>پیش‌نویس</value></data><data name="Published" xml:space="preserve"><value>منتشرشده</value></data><data name="Publish" xml:space="preserve"><value>انتشار</value></data><data name="Unpublish" xml:space="preserve"><value>لغو انتشار</value></data><data name="ConfirmPublish" xml:space="preserve"><value>انتشار این خبر را تأیید می‌کنید؟</value></data><data name="ConfirmUnpublish" xml:space="preserve"><value>لغو انتشار این خبر را تأیید می‌کنید؟</value></data><data name="Confirm" xml:space="preserve"><value>تأیید</value></data><data name="Cancel" xml:space="preserve"><value>انصراف</value></data><data name="SearchTitle" xml:space="preserve"><value>جست‌وجو در عنوان</value></data><data name="AllStatuses" xml:space="preserve"><value>همه وضعیت‌ها</value></data><data name="Search" xml:space="preserve"><value>جست‌وجو</value></data><data name="NoManagedNews" xml:space="preserve"><value>خبری با معیارهای انتخاب‌شده وجود ندارد.</value></data><data name="RequiredTitle" xml:space="preserve"><value>عنوان الزامی و حداکثر ۲۰۰ حرف است.</value></data><data name="RequiredBody" xml:space="preserve"><value>متن خبر الزامی و حداکثر ۱۰٬۰۰۰ حرف است.</value></data><data name="Conflict" xml:space="preserve"><value>اطلاعات هم‌زمان تغییر کرده است؛ صفحه را تازه‌سازی و دوباره تلاش کنید.</value></data><data name="Previous" xml:space="preserve"><value>قبلی</value></data><data name="Next" xml:space="preserve"><value>بعدی</value></data>
+  <data name="ManageDocuments" xml:space="preserve"><value>مدیریت اسناد رسمی صندوق</value></data><data name="SelectPdf" xml:space="preserve"><value>انتخاب فایل PDF</value></data><data name="NoFileSelected" xml:space="preserve"><value>فایلی انتخاب نشده است.</value></data><data name="UploadReplace" xml:space="preserve"><value>ثبت به‌عنوان نسخه جاری</value></data><data name="ConfirmReplace" xml:space="preserve"><value>نسخه انتخاب‌شده به‌عنوان نسخه جاری ثبت شود؟ نسخه‌های قبلی حفظ می‌شوند.</value></data><data name="ConfirmPromote" xml:space="preserve"><value>این نسخه قدیمی به‌عنوان نسخه جاری انتخاب شود؟</value></data><data name="UploadSucceeded" xml:space="preserve"><value>نسخه جدید با موفقیت ثبت شد.</value></data><data name="InvalidPdf" xml:space="preserve"><value>فایل معتبر PDF با حداکثر حجم ۱۰ مگابایت انتخاب کنید.</value></data><data name="VersionHistory" xml:space="preserve"><value>تاریخچه نسخه‌ها</value></data><data name="NoVersions" xml:space="preserve"><value>هنوز نسخه‌ای برای این سند ثبت نشده است.</value></data><data name="CurrentVersion" xml:space="preserve"><value>نسخه جاری</value></data><data name="Promote" xml:space="preserve"><value>انتخاب به‌عنوان نسخه جاری</value></data><data name="Uploader" xml:space="preserve"><value>بارگذاری‌کننده</value></data><data name="UploadDate" xml:space="preserve"><value>تاریخ بارگذاری</value></data><data name="Size" xml:space="preserve"><value>حجم</value></data><data name="Hash" xml:space="preserve"><value>خلاصه هش</value></data><data name="Download" xml:space="preserve"><value>دریافت</value></data>
+  <data name="NewsCoverImage" xml:space="preserve"><value>تصویر شاخص خبر</value></data><data name="SelectImage" xml:space="preserve"><value>انتخاب تصویر</value></data><data name="NoImageSelected" xml:space="preserve"><value>تصویری انتخاب نشده است</value></data><data name="ImageRequirements" xml:space="preserve"><value>فرمت‌های JPEG، PNG یا WebP؛ حداکثر ۵ مگابایت</value></data><data name="ImageDimensionsGuidance" xml:space="preserve"><value>ابعاد پیشنهادی: ۱۶۰۰ × ۹۰۰ پیکسل</value></data><data name="ReplaceImage" xml:space="preserve"><value>جایگزینی تصویر</value></data><data name="RemoveImage" xml:space="preserve"><value>حذف تصویر</value></data><data name="ConfirmRemoveImage" xml:space="preserve"><value>حذف تصویر شاخص این خبر را تأیید می‌کنید؟</value></data><data name="InvalidImage" xml:space="preserve"><value>تصویر معتبر JPEG، PNG یا WebP با حداکثر حجم ۵ مگابایت انتخاب کنید.</value></data><data name="CommandFailed" xml:space="preserve"><value>عملیات انجام نشد. صفحه آزاد است؛ دوباره تلاش کنید.</value></data>
 </root>

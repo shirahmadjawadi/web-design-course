@@ -4,6 +4,8 @@ using UniversityLoanFund.Application.Shares;
 using UniversityLoanFund.Domain.Contributions;
 using UniversityLoanFund.Domain.Members;
 using UniversityLoanFund.Domain.Shares;
+using UniversityLoanFund.Domain.Completion;
+using UniversityLoanFund.Application.Completion;
 
 namespace UniversityLoanFund.Application.Contributions;
 
@@ -14,7 +16,7 @@ public sealed record ContributionBatchView(string Period, int TotalCount, int Pa
 public sealed record ContributionPage(IReadOnlyList<ContributionRow> Items, int Page, int TotalCount);
 
 public sealed class CourseContributionService(CourseContributionData data, CourseShareData shares,
-    CourseMemberData members, CourseAccountService accounts, TimeProvider time)
+    CourseMemberData members, CourseAccountService accounts, TimeProvider time, CourseDemoData? demo = null)
 {
     public bool CanProcess => accounts.IsFinancialAdmin;
     public int ProcessingDay => CanProcess ? data.ProcessingDay : 0;
@@ -66,6 +68,7 @@ public sealed class CourseContributionService(CourseContributionData data, Cours
         catch (OverflowException) { return Failed("جمع مبالغ از محدودهٔ مجاز ریالی خارج است."); }
         data.Finalizations.Add(new(Guid.NewGuid(), batchId, accounts.Current!.Id, time.GetUtcNow(),
             items.Select(x => new CourseContributionDecision(x.Id, decisions[x.Id])).ToArray()));
+        foreach(var item in data.Items.Where(x=>x.BatchId==batchId))Notify(item.MemberId,"ثبت سهم ماهانه",decisions[item.Id]?"سهم ماه وصول شد.":"سهم ماه پرداخت نشده است.","employee/contributions");
         return new(true, "دورهٔ نمونه نهایی شد؛ وضعیت‌های پرداخت و عدم پرداخت به سابقه افزوده شدند.");
     }
     public ShareResult ReceiveLate(Guid itemId, long expectedAmountRials)
@@ -76,6 +79,7 @@ public sealed class CourseContributionService(CourseContributionData data, Cours
         try { _ = checked(ReceivedTotal() + item.AmountRials); }
         catch (OverflowException) { return Failed("جمع مبالغ از محدودهٔ مجاز ریالی خارج است."); }
         data.LatePayments.Add(new(Guid.NewGuid(), itemId, accounts.Current!.Id, time.GetUtcNow()));
+        Notify(item.MemberId,"وصول سهم معوق","وصول دیرهنگام سهم ثبت شد.","employee/contributions");
         return new(true, "وصول دیرهنگام ثبت شد؛ تصمیم پرداخت‌نشدهٔ اصلی حفظ شد.");
     }
     public IReadOnlyList<ContributionBatchView> History() => !CanProcess ? [] : data.Finalizations.OrderByDescending(x => x.OccurredAtUtc).Select(f =>
@@ -86,14 +90,14 @@ public sealed class CourseContributionService(CourseContributionData data, Cours
     }).ToArray();
     public ContributionPage Unpaid(string? search, int page) => !CanProcess ? new([], 1, 0) : Page(data.Items.Where(x => State(x) is "Unpaid" or "LatePaid").Select(Row), search, page);
     public ContributionPage OwnHistory(int page) => !accounts.HasLinkedEmployee ? new([], 1, 0) : Page(data.Items.Where(x => x.MemberId == accounts.Current!.EmployeeId && State(x) != "Draft").Select(Row), null, page);
-    public long OwnReceivedRials => !accounts.HasLinkedEmployee ? 0 : data.Items.Where(x => x.MemberId == accounts.Current!.EmployeeId && State(x) is "Paid" or "LatePaid").Sum(x => x.AmountRials);
+    public long OwnReceivedRials => !accounts.HasLinkedEmployee ? 0 : CourseFinance.Contributions(data,accounts.Current!.EmployeeId!.Value,demo);
     private long ReceivedTotal() => data.Items.Where(x => State(x) is "Paid" or "LatePaid").Sum(x => x.AmountRials);
     private string State(CourseContributionItem item)
     {
         var finalization = data.Finalizations.SingleOrDefault(x => x.BatchId == item.BatchId);
         if (finalization is null) return "Draft";
-        if (finalization.Decisions.Single(x => x.ItemId == item.Id).Paid) return "Paid";
-        return data.LatePayments.Any(x => x.ItemId == item.Id) ? "LatePaid" : "Unpaid";
+        if (finalization.Decisions.Single(x => x.ItemId == item.Id).Paid&&!CourseFinance.Reversed(demo,"Contribution",item.Id)) return "Paid";
+        return data.LatePayments.Any(x => x.ItemId == item.Id&&!CourseFinance.Reversed(demo,"LateContribution",x.Id)) ? "LatePaid" : "Unpaid";
     }
     private void RefreshDraft(CourseContributionBatch batch)
     {
@@ -110,7 +114,7 @@ public sealed class CourseContributionService(CourseContributionData data, Cours
     private ContributionRow Row(CourseContributionItem item)
     {
         var member = members.Members.Single(x => x.Id == item.MemberId); var batch = data.Batches.Single(x => x.Id == item.BatchId);
-        var late = data.LatePayments.SingleOrDefault(x => x.ItemId == item.Id);
+        var late = data.LatePayments.LastOrDefault(x => x.ItemId == item.Id&&!CourseFinance.Reversed(demo,"LateContribution",x.Id));
         var status = State(item);
         return new(item.Id, item.BatchId, item.MemberId, $"{member.FirstName} {member.LastName}", member.PersonnelCode, item.AmountRials, Period(batch), status,
             late?.OccurredAtUtc ?? (status == "Paid" ? data.Finalizations.Single(x => x.BatchId == item.BatchId).OccurredAtUtc : null));
@@ -128,4 +132,10 @@ public sealed class CourseContributionService(CourseContributionData data, Cours
     private static string Period(CourseContributionBatch batch) => $"{batch.PersianYear}/{batch.PersianMonth:00}";
     public static string StatusText(string status) => status switch { "Paid" => "پرداخت‌شده", "Unpaid" => "پرداخت‌نشده", "LatePaid" => "وصول دیرهنگام", _ => "پیش‌نویس" };
     private static ShareResult Failed(string message) => new(false, message);
+
+    private void Notify(Guid member,string title,string body,string path)
+    {
+        demo?.Notices.Add(new(Guid.NewGuid(),member,title,body,path,time.GetUtcNow()));
+        accounts.RefreshDisplay();
+    }
 }

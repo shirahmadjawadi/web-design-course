@@ -9,6 +9,17 @@ namespace UniversityLoanFund.Infrastructure.Members;
 
 public sealed class CourseMemberWorkbook : ICourseMemberWorkbook
 {
+    public static byte[] Export(string[] headers,IEnumerable<string[]> rows)
+    {
+        using var buffer=new MemoryStream();var template=new CourseMemberWorkbook().Template();buffer.Write(template);
+        using(var zip=new ZipArchive(buffer,ZipArchiveMode.Update,true))
+        {
+            zip.GetEntry("xl/worksheets/sheet1.xml")!.Delete();
+            var body=new XElement(Sheet+"worksheet",new XElement(Sheet+"sheetData",new[]{Row(1,headers)}.Concat(rows.Select((row,index)=>Row(index+2,row)))));
+            Write(zip,"xl/worksheets/sheet1.xml",body.ToString(SaveOptions.DisableFormatting));
+        }
+        return buffer.ToArray();
+    }
     public const int MaximumUploadBytes = 2 * 1024 * 1024;
     private static readonly XNamespace Sheet = "http://schemas.openxmlformats.org/spreadsheetml/2006/main";
     private static readonly string[] Headers = ["PersonnelCode", "FirstName", "LastName", "UserName", "Email", "MembershipYear", "MembershipMonth", "MembershipDay", "InitialShareRials", "OpeningBalanceRials"];

@@ -1,0 +1,37 @@
+@page "/admin/fund-cash"
+@using System.Globalization
+@using UniversityLoanFund.Web.Localization
+@inject CourseCompletionService Service
+@inject IStringLocalizer<FundCashResources> L
+
+<PageTitle>@L["Title"]</PageTitle>
+<main dir="rtl" class="content px-3 px-md-4">
+    <h1>@L["Title"]</h1>
+    <section class="card p-3"><h2 class="h5">موجودی نقدی نمونه</h2><p>@(position?.CashRials is {} balance?$"{balance:N0} ریال":"مبنای نقدی ثبت نشده است")</p></section>
+    <HelpPanel><p>@L["OpeningHelp"]</p></HelpPanel>
+    <EditForm Model="this" OnSubmit="SaveAsync" FormName="fund-cash-opening">
+        <fieldset disabled="@(busy || !loaded)">
+            <div class="mb-3"><label for="cash-opening">@L["Opening"] (@L["Rials"])</label><InputRialAmount id="cash-opening" class="form-control" @bind-Value="amount" ParsingErrorMessage="@L["Invalid"]" /><ValidationMessage For="@(() => amount)" /></div>
+            <div class="mb-3"><label for="cash-reason">@L["Reason"]</label><InputTextArea id="cash-reason" class="form-control" @bind-Value="reason" maxlength="1000" /></div>
+            <button type="submit" class="btn btn-primary">@L["Save"]</button>
+        </fieldset>
+    </EditForm>
+    @if (message is not null) { <p class="mt-3" role="status">@L[message]</p> }
+    <button type="button" class="btn btn-outline-primary mt-3" disabled="@busy" @onclick="ReloadAsync">@L["Refresh"]</button>
+    @if (position is not null)
+    {
+        <h2 class="h4 mt-4">@L["History"]</h2>
+        <div class="table-responsive"><table class="table"><thead><tr><th>@L["Opening"] (@L["Rials"])</th><th>@L["Reason"]</th><th>@L["Recorded"]</th></tr></thead><tbody>
+        @foreach (var entry in position.OpeningHistory)
+        {
+            <tr><td><bdi>@entry.AmountRials.ToString("N0", CultureInfo.InvariantCulture)</bdi></td><td>@entry.Reason</td><td>@PersianDateFormatter.FormatTehran(entry.RecordedAtUtc)</td></tr>
+        }
+        </tbody></table></div>
+    }
+</main>
+
+@code{
+ private FundCashPosition?position;private long amount;private string reason="";private string?message;private bool busy,loaded;
+ protected override void OnInitialized()=>Load();private void Load(){position=Service.Cash();loaded=position is not null;amount=position?.Opening?.AmountRials??0;}
+ private void ReloadAsync()=>Load();private void SaveAsync(EditContext context){if(!context.Validate())return;busy=true;try{var result=Service.SetCashOpening(position?.Opening?.Id,amount,reason);message=result.Message;if(result.Saved){reason="";Load();}}finally{busy=false;}}
+}

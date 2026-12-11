@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <data name="PurchaseSchemaUnavailable" xml:space="preserve"><value>بخش خرید کالا هنوز آماده نیست. از پشتیبانی بخواهید به‌روزرسانی این بخش را کامل کند. هیچ سفارش یا تغییری ثبت نشده است.</value></data>
+  <data name="ProductImage" xml:space="preserve"><value>تصویر کالا</value></data>
+  <data name="ProductImageHelp" xml:space="preserve"><value>تصویر اختیاری JPEG یا PNG تا ۵ مگابایت؛ هر ضلع حداکثر ۴۰۹۶ پیکسل و مجموع حداکثر ۱۶ میلیون پیکسل. تغییر تصویر همراه با ثبت کالا ذخیره می‌شود.</value></data>
+  <data name="ProductImageAlt" xml:space="preserve"><value>تصویر کالای {0}</value></data>
+  <data name="NoProductImage" xml:space="preserve"><value>تصویری برای این کالا ثبت نشده است</value></data>
+  <data name="UploadProductImage" xml:space="preserve"><value>بارگذاری یا جایگزینی تصویر</value></data>
+  <data name="RemoveProductImage" xml:space="preserve"><value>حذف تصویر کالا</value></data>
+  <data name="InvalidImage" xml:space="preserve"><value>تصویر نامعتبر است. فایل سالم JPEG یا PNG تا ۵ مگابایت و در محدوده ابعاد اعلام‌شده انتخاب کنید.</value></data>
+  <data name="Previous" xml:space="preserve"><value>صفحه قبل</value></data>
+  <data name="Next" xml:space="preserve"><value>صفحه بعد</value></data>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <data name="Products" xml:space="preserve"><value>کالاهای اقساطی</value></data>
+  <data name="Orders" xml:space="preserve"><value>سفارش‌های خرید کالا</value></data>
+  <data name="MyOrders" xml:space="preserve"><value>سفارش‌های من</value></data>
+  <data name="ReviewOrders" xml:space="preserve"><value>بررسی سفارش‌ها</value></data>
+  <data name="PrecisionNotice" xml:space="preserve"><value>مقدار حداکثر سه رقم اعشار دارد. قیمت کل فقط یک بار به نزدیک‌ترین ریال گرد می‌شود؛ نیم ریال رو به بالا. باقیمانده تقسیم در قسط آخر است.</value></data>
+  <data name="UnitNotice" xml:space="preserve"><value>پس از ثبت موجودی یا سابقه سفارش، تغییر واحد و قواعد مقدار نیازمند کالای جدید است. ابتدا کالا را ذخیره و سپس موجودی را ثبت کنید. فهرست حداکثر ۲۰۰ کالا را نشان می‌دهد.</value></data>
+  <data name="ReservationNotice" xml:space="preserve"><value>ثبت سفارش موجودی را رزرو می‌کند. فقط تأیید مدیر صندوق اقساط ایجاد می‌کند. نخستین کسر از ماه بعد تأیید است؛ دوره‌های نهایی‌شده رد می‌شوند.</value></data>
+  <data name="ApprovalNotice" xml:space="preserve"><value>با تأیید سفارش، تحویل کالا را تأیید می‌کنید یا مسئولیت تحویل آن را می‌پذیرید و اقساط ساخته می‌شوند. سفارش پس از تأیید قابل لغو نیست. حداکثر ۲۰۰ سفارش اخیر نمایش داده می‌شود.</value></data>
+  <data name="PaymentNotice" xml:space="preserve"><value>ابتدا نتیجه سهم‌های همان ماه را ثبت کنید. سپس اولین قسط پرداخت‌نشده هر خرید بررسی می‌شود. وضعیت هر پرداخت را مشخص کنید. اصلاح پرداخت، فقط همان مبلغ پرداخت‌شده را برمی‌گرداند.</value></data>
+  <data name="PayrollNotice" xml:space="preserve"><value>این گزارش مبالغی را نشان می‌دهد که باید از حقوق ماه انتخاب‌شده کسر شوند و پرداخت‌هایی که در همان ماه انجام شده‌اند. اگر فهرست مبالغ کسر از حقوق ماه هنوز آماده نشده باشد، مبلغی برای کسر نمایش داده نمی‌شود. پرداخت‌ها بر اساس تاریخ واقعی پرداخت به وقت تهران محاسبه می‌شوند؛ پرداخت‌های اصلاح‌شده در جمع نمی‌آیند. دریافت اکسل پرداختی ثبت نمی‌کند و حداکثر ۱۰٬۰۰۰ ردیف دارد.</value></data>
+  <data name="New" xml:space="preserve"><value>کالای جدید</value></data>
+  <data name="Name" xml:space="preserve"><value>نام</value></data>
+  <data name="Description" xml:space="preserve"><value>توضیحات</value></data>
+  <data name="Unit" xml:space="preserve"><value>واحد اندازه‌گیری</value></data>
+  <data name="Mode" xml:space="preserve"><value>نوع اندازه‌گیری</value></data>
+  <data name="Counted" xml:space="preserve"><value>شمارشی</value></data>
+  <data name="Bulk" xml:space="preserve"><value>مقداری</value></data>
+  <data name="Step" xml:space="preserve"><value>مقدار افزایش در هر بار سفارش</value></data>
+  <data name="Minimum" xml:space="preserve"><value>حداقل سفارش</value></data>
+  <data name="UnitPrice" xml:space="preserve"><value>قیمت هر واحد (ریال)</value></data>
+  <data name="Count" xml:space="preserve"><value>تعداد اقساط</value></data>
+  <data name="Active" xml:space="preserve"><value>فعال</value></data>
+  <data name="Save" xml:space="preserve"><value>ذخیره</value></data>
+  <data name="StockDelta" xml:space="preserve"><value>مقدار تغییر موجودی</value></data>
+  <data name="IncreaseStock" xml:space="preserve"><value>افزایش موجودی</value></data>
+  <data name="DecreaseStock" xml:space="preserve"><value>کاهش موجودی</value></data>
+  <data name="WholeQuantityRequired" xml:space="preserve"><value>مقدار را به‌صورت عدد صحیح و مثبت، بدون علامت وارد کنید.</value></data>
+  <data name="PurchaseReviewPeriod" xml:space="preserve"><value>بررسی اقساط کالا برای دورهٔ {0} {1}</value></data>
+  <data name="PurchaseFinalizePeriod" xml:space="preserve"><value>نهایی‌سازی اقساط کالا برای دورهٔ {0} {1}</value></data>
+  <data name="Reason" xml:space="preserve"><value>دلیل</value></data>
+  <data name="AdjustStock" xml:space="preserve"><value>ثبت تغییر موجودی</value></data>
+  <data name="Stock" xml:space="preserve"><value>موجودی</value></data>
+  <data name="Reserved" xml:space="preserve"><value>رزروشده</value></data>
+  <data name="Available" xml:space="preserve"><value>قابل سفارش</value></data>
+  <data name="Yes" xml:space="preserve"><value>بله</value></data>
+  <data name="No" xml:space="preserve"><value>خیر</value></data>
+  <data name="Edit" xml:space="preserve"><value>ویرایش</value></data>
+  <data name="Select" xml:space="preserve"><value>انتخاب کالا</value></data>
+  <data name="Quantity" xml:space="preserve"><value>مقدار سفارش</value></data>
+  <data name="Total" xml:space="preserve"><value>قیمت کل</value></data>
+  <data name="Rials" xml:space="preserve"><value>ریال</value></data>
+  <data name="Tomans" xml:space="preserve"><value>تومان</value></data>
+  <data name="Regular" xml:space="preserve"><value>مبلغ قسط عادی</value></data>
+  <data name="Final" xml:space="preserve"><value>مبلغ قسط آخر</value></data>
+  <data name="Submit" xml:space="preserve"><value>ثبت سفارش و رزرو</value></data>
+  <data name="Pending" xml:space="preserve"><value>در انتظار بررسی</value></data>
+  <data name="Approved" xml:space="preserve"><value>تأییدشده</value></data>
+  <data name="Rejected" xml:space="preserve"><value>ردشده</value></data>
+  <data name="Cancelled" xml:space="preserve"><value>لغوشده</value></data>
+  <data name="Remaining" xml:space="preserve"><value>اقساط و مبلغ باقیمانده</value></data>
+  <data name="Approve" xml:space="preserve"><value>تأیید و ایجاد اقساط</value></data>
+  <data name="Reject" xml:space="preserve"><value>رد سفارش</value></data>
+  <data name="Cancel" xml:space="preserve"><value>لغو سفارش</value></data>
+  <data name="Schedule" xml:space="preserve"><value>نمایش اقساط</value></data>
+  <data name="Paid" xml:space="preserve"><value>پرداخت‌شده</value></data>
+  <data name="Unpaid" xml:space="preserve"><value>پرداخت‌نشده</value></data>
+  <data name="Draft" xml:space="preserve"><value>پیش‌نویس</value></data>
+  <data name="Processing" xml:space="preserve"><value>بررسی و ثبت اقساط خرید کالا</value></data>
+  <data name="Refresh" xml:space="preserve"><value>تازه‌سازی</value></data>
+  <data name="ConfirmPayment" xml:space="preserve"><value>ثبت تصمیم مالی را تأیید می‌کنم</value></data>
+  <data name="Finalize" xml:space="preserve"><value>نهایی‌کردن تصمیم‌ها</value></data>
+  <data name="History" xml:space="preserve"><value>تاریخچه ۲۴ دوره اخیر</value></data>
+  <data name="Correct" xml:space="preserve"><value>اصلاح کامل پرداخت با دلیل</value></data>
+  <data name="LatePayment" xml:space="preserve"><value>ثبت پرداخت عقب‌افتاده</value></data>
+  <data name="Payroll" xml:space="preserve"><value>گزارش مبالغ کسر از حقوق ماهانه</value></data>
+  <data name="Year" xml:space="preserve"><value>سال شمسی</value></data>
+  <data name="Month" xml:space="preserve"><value>ماه</value></data>
+  <data name="Show" xml:space="preserve"><value>نمایش</value></data>
+  <data name="Contribution" xml:space="preserve"><value>سهم ماهانه</value></data>
+  <data name="Loan" xml:space="preserve"><value>قسط وام</value></data>
+  <data name="Purchase" xml:space="preserve"><value>قسط خرید کالا</value></data>
+  <data name="Planned" xml:space="preserve"><value>مبلغ کسر از حقوق (ریال)</value></data>
+  <data name="Collected" xml:space="preserve"><value>مبلغ پرداخت‌شده (ریال)</value></data>
+  <data name="Export" xml:space="preserve"><value>دریافت جزئیات اکسل</value></data>
+  <data name="Category" xml:space="preserve"><value>نوع کسر</value></data>
+  <data name="Employee" xml:space="preserve"><value>کارمند</value></data>
+  <data name="Status" xml:space="preserve"><value>وضعیت</value></data>
+  <data name="Saved" xml:space="preserve"><value>با موفقیت ثبت شد.</value></data>
+  <data name="Forbidden" xml:space="preserve"><value>اجازه انجام این عملیات را ندارید یا شرایط عضویت کامل نیست.</value></data>
+  <data name="Invalid" xml:space="preserve"><value>مقدار یا شرایط نامعتبر است. قواعد مقدار، دلیل و موجودی رزروشده را بررسی کنید. تغییر واحدِ دارای سابقه نیازمند کالای جدید است.</value></data>
+  <data name="Conflict" xml:space="preserve"><value>اطلاعات تغییر کرده است؛ تازه‌سازی کنید و دوباره بررسی کنید.</value></data>
+  <data name="StaleTerms" xml:space="preserve"><value>شرایط یا موجودی کالا تغییر کرده است؛ کالا را دوباره انتخاب و شرایط را تأیید کنید.</value></data>
+  <data name="IdempotencyConflict" xml:space="preserve"><value>این درخواست قبلاً با اطلاعات دیگری ثبت شده است. صفحه را تازه کنید و دوباره بررسی کنید.</value></data>
+  <data name="NotFound" xml:space="preserve"><value>موردی پیدا نشد.</value></data>
+  <data name="Loading" xml:space="preserve"><value>در حال بارگذاری…</value></data>
+  <data name="Saving" xml:space="preserve"><value>در حال ثبت…</value></data>
+  <data name="NoProducts" xml:space="preserve"><value>هنوز کالایی ثبت نشده است.</value></data>
+  <data name="NoActiveProducts" xml:space="preserve"><value>در حال حاضر کالای فعالی وجود ندارد.</value></data>
+  <data name="ViewDetails" xml:space="preserve"><value>مشاهده مشخصات</value></data>
+  <data name="EditProduct" xml:space="preserve"><value>ویرایش کالا</value></data>
+  <data name="BackToProducts" xml:space="preserve"><value>بازگشت به فهرست کالاها</value></data>
+  <data name="InitialStock" xml:space="preserve"><value>موجودی اولیه</value></data>
+  <data name="ZeroStockHelp" xml:space="preserve"><value>موجودی صفر مجاز است؛ خرید پس از ثبت موجودی کافی امکان‌پذیر می‌شود.</value></data>
+  <data name="EditStockHelp" xml:space="preserve"><value>برای تغییر موجودی، از بخش ثبت تغییر موجودی در صفحه مشخصات استفاده کنید.</value></data>
+  <data name="UnitEditHelp" xml:space="preserve"><value>واحد و قواعد مقدار پس از ثبت موجودی یا سفارش قابل تغییر نیستند.</value></data>
+  <data name="SelectedImagePreview" xml:space="preserve"><value>پیش‌نمایش تصویر انتخاب‌شده</value></data>
+  <data name="CreateProduct" xml:space="preserve"><value>ثبت کالا</value></data>
+  <data name="Unavailable" xml:space="preserve"><value>ناموجود</value></data>
+  <data name="InStock" xml:space="preserve"><value>موجود</value></data>
+  <data name="OrderApprovalHelp" xml:space="preserve"><value>درخواست خرید پس از تأیید مدیر صندوق وارد برنامه اقساط می‌شود.</value></data>
+  <data name="SubmitPurchase" xml:space="preserve"><value>ثبت درخواست خرید</value></data>
+  <data name="OrderSubmitted" xml:space="preserve"><value>درخواست خرید ثبت شد. شناسه سفارش: {0}</value></data>
+  <data name="InvalidQuantity" xml:space="preserve"><value>مقدار واردشده باید با حداقل سفارش و مقدار قابل افزایش کالا سازگار باشد.</value></data>
+  <data name="InvalidNumber" xml:space="preserve"><value>عدد معتبر وارد کنید.</value></data>
+  <data name="ProductValidationFailed" xml:space="preserve"><value>نام، قیمت، تعداد اقساط و قواعد مقدار یا موجودی را بررسی کنید.</value></data>
+  <data name="OrderValidationFailed" xml:space="preserve"><value>مقدار سفارش یا موجودی کافی نیست. حداقل سفارش و مقدار قابل افزایش کالا را بررسی کنید.</value></data>
+  <data name="PendingBadgeLabel" xml:space="preserve"><value>{0} سفارش خرید در انتظار تصمیم مدیر صندوق</value></data>
+  <data name="FinancialBadgeLabel" xml:space="preserve"><value>{0} خرید تأییدشده که هنوز مشاهده آن را تأیید نکرده‌اید</value></data>
+  <data name="EmployeeBadgeLabel" xml:space="preserve"><value>{0} پاسخ خوانده‌نشده به سفارش‌های شما</value></data>
+  <data name="RefreshPurchaseHelp" xml:space="preserve"><value>برای دریافت آخرین وضعیت و پاسخ‌ها، تازه‌سازی را بزنید؛ نیازی به خروج از حساب نیست.</value></data>
+  <data name="PurchaseNoticeSchemaUnavailable" xml:space="preserve"><value>نمایش وضعیت خوانده‌شدن پیام‌های خرید هنوز آماده نیست. از پشتیبانی بخواهید این بخش را به‌روزرسانی کند.</value></data>
+  <data name="AllOrders" xml:space="preserve"><value>همه سفارش‌ها</value></data>
+  <data name="NoOrders" xml:space="preserve"><value>سفارشی برای نمایش وجود ندارد.</value></data>
+  <data name="ViewOrder" xml:space="preserve"><value>مشاهده سفارش</value></data>
+  <data name="RejectionReason" xml:space="preserve"><value>دلیل رد سفارش</value></data>
+  <data name="CancellationReason" xml:space="preserve"><value>دلیل لغو سفارش (اختیاری)</value></data>
+  <data name="CancelOrder" xml:space="preserve"><value>لغو سفارش</value></data>
+  <data name="NewPurchaseApprovals" xml:space="preserve"><value>خریدهای تازه تأییدشده</value></data>
+  <data name="PurchaseAcknowledgementHelp" xml:space="preserve"><value>تأیید مشاهده فقط اعلان شما را می‌بندد و به معنی دریافت قسط یا پرداخت نیست.</value></data>
+  <data name="PurchaseObligation" xml:space="preserve"><value>شماره خرید اقساطی</value></data>
+  <data name="AcknowledgePurchase" xml:space="preserve"><value>مشاهده شد</value></data>
+  <data name="NoNewPurchaseApprovals" xml:space="preserve"><value>خرید تأییدشده جدیدی برای مشاهده ندارید.</value></data>
+  <data name="PurchaseLoadFailed" xml:space="preserve"><value>بارگذاری اطلاعات سفارش‌ها ناموفق بود. دوباره تلاش کنید.</value></data>
+  <data name="NoPurchaseDeductions" xml:space="preserve"><value>در حال حاضر دوره‌ای برای بررسی و ثبت کسور خرید آماده نیست. خریدهای تأییدشده، مستقل از سررسید اقساط، در اعلان‌های بالا نمایش داده می‌شوند.</value></data>
+  <data name="ProductNameInvalid" xml:space="preserve"><value>نام کالا را وارد کنید (حداکثر ۲۰۰ حرف).</value></data>
+  <data name="ProductDescriptionInvalid" xml:space="preserve"><value>توضیحات کالا نباید بیشتر از ۲۰۰۰ حرف باشد.</value></data>
+  <data name="ProductUnitInvalid" xml:space="preserve"><value>واحد اندازه‌گیری را وارد کنید (مانند عدد یا کیلو؛ حداکثر ۵۰ حرف).</value></data>
+  <data name="ProductPriceInvalid" xml:space="preserve"><value>قیمت هر واحد باید عددی صحیح و بیشتر از صفر، به ریال باشد.</value></data>
+  <data name="ProductCountInvalid" xml:space="preserve"><value>تعداد اقساط باید عددی صحیح بین ۱ تا ۱۲۰ باشد.</value></data>
+  <data name="ProductMinimumInvalid" xml:space="preserve"><value>حداقل سفارش باید عدد بدون اعشار و بیشتر از صفر باشد و با مقدار قابل افزایش کالا سازگار باشد.</value></data>
+  <data name="ProductInstallmentTooSmall" xml:space="preserve"><value>قیمت حداقل سفارش برای تعداد اقساط انتخاب‌شده کافی نیست؛ مبلغ هر قسط باید حداقل یک ریال باشد.</value></data>
+  <data name="ProductTotalTooLarge" xml:space="preserve"><value>مبلغ سفارش بیش از محدوده مجاز است؛ قیمت یا حداقل سفارش را کاهش دهید.</value></data>
+  <data name="ProductInitialStockInvalid" xml:space="preserve"><value>موجودی اولیه باید صفر یا مثبت و با مقدار قابل سفارش کالا سازگار باشد (حداکثر ۹۹۹۹۹۹۹۹۹٫۹۹۹).</value></data>
+  <data name="ProductUnitLocked" xml:space="preserve"><value>این کالا سابقه موجودی یا سفارش دارد؛ واحد، نوع اندازه‌گیری و حداقل سفارش قابل تغییر نیست. برای واحد یا مقدار جدید، کالای جدید ثبت کنید.</value></data>
+  <data name="PayrollHelp" xml:space="preserve"><value>ماه موردنظر را انتخاب کنید تا مبالغ کسر از حقوق و پرداخت‌های ثبت‌شده را ببینید. همه مبالغ به ریال هستند.</value></data>
+  <data name="PayrollRowsHelp" xml:space="preserve"><value>مبالغ کسر از حقوق مربوط به فهرست مبالغ کسر از حقوق همین ماه هستند. پرداخت‌های انجام‌شده در این ماه جدا نمایش داده می‌شوند و ممکن است مربوط به بدهی ماه‌های قبل باشند. پرداخت‌های اصلاح‌شده در جمع نمی‌آیند.</value></data>
+  <data name="PayrollReadOnlyHelp" xml:space="preserve"><value>مشاهده گزارش و دریافت اکسل، پرداختی ثبت نمی‌کند.</value></data>
+  <data name="PayrollPeriod" xml:space="preserve"><value>ماه گزارش</value></data>
+  <data name="PayrollYear" xml:space="preserve"><value>سال شمسی</value></data>
+  <data name="PayrollMonth" xml:space="preserve"><value>ماه</value></data>
+  <data name="PayrollShow" xml:space="preserve"><value>نمایش گزارش</value></data>
+  <data name="PayrollLoading" xml:space="preserve"><value>در حال دریافت گزارش…</value></data>
+  <data name="PayrollScheduledTotal" xml:space="preserve"><value>جمع مبالغ کسر این ماه</value></data>
+  <data name="PayrollReceivedTotal" xml:space="preserve"><value>جمع پرداخت‌های ثبت‌شده این ماه</value></data>
+  <data name="PayrollScheduled" xml:space="preserve"><value>مبلغ کسر این ماه (ریال)</value></data>
+  <data name="PayrollReceived" xml:space="preserve"><value>پرداخت ثبت‌شده (ریال)</value></data>
+  <data name="PayrollDescription" xml:space="preserve"><value>شرح</value></data>
+  <data name="PayrollRowType" xml:space="preserve"><value>نوع ردیف</value></data>
+  <data name="PayrollScheduledRow" xml:space="preserve"><value>فهرست مبالغ کسر از حقوق این ماه</value></data>
+  <data name="PayrollReceivedRow" xml:space="preserve"><value>پرداخت ثبت‌شده در این ماه</value></data>
+  <data name="PayrollCategoryTotals" xml:space="preserve"><value>مبالغ کسر این ماه به تفکیک نوع</value></data>
+  <data name="PayrollEmpty" xml:space="preserve"><value>برای این ماه مبالغ کسر از حقوق یا پرداختی ثبت نشده است.</value></data>
+  <data name="PayrollInvalidPeriod" xml:space="preserve"><value>سال و ماه معتبر انتخاب کنید.</value></data>
+  <data name="PayrollUnavailable" xml:space="preserve"><value>گزارش دریافت نشد. دوباره تلاش کنید.</value></data>
+  <data name="PayrollLimit" xml:space="preserve"><value>تعداد ردیف‌های این ماه بیشتر از ظرفیت گزارش است.</value></data>
+  <data name="PayrollExport" xml:space="preserve"><value>دریافت گزارش اکسل</value></data>
+  <data name="PayrollMonth1" xml:space="preserve"><value>فروردین</value></data>
+  <data name="PayrollMonth2" xml:space="preserve"><value>اردیبهشت</value></data>
+  <data name="PayrollMonth3" xml:space="preserve"><value>خرداد</value></data>
+  <data name="PayrollMonth4" xml:space="preserve"><value>تیر</value></data>
+  <data name="PayrollMonth5" xml:space="preserve"><value>مرداد</value></data>
+  <data name="PayrollMonth6" xml:space="preserve"><value>شهریور</value></data>
+  <data name="PayrollMonth7" xml:space="preserve"><value>مهر</value></data>
+  <data name="PayrollMonth8" xml:space="preserve"><value>آبان</value></data>
+  <data name="PayrollMonth9" xml:space="preserve"><value>آذر</value></data>
+  <data name="PayrollMonth10" xml:space="preserve"><value>دی</value></data>
+  <data name="PayrollMonth11" xml:space="preserve"><value>بهمن</value></data>
+  <data name="PayrollMonth12" xml:space="preserve"><value>اسفند</value></data>
+  <data name="InstallmentPosition" xml:space="preserve"><value>شماره قسط</value></data>
+  <data name="InstallmentOf" xml:space="preserve"><value>قسط {0} از {1}</value></data>
+  <data name="InstallmentDueDate" xml:space="preserve"><value>سررسید اصلی</value></data>
+  <data name="InstallmentAmount" xml:space="preserve"><value>مبلغ قسط</value></data>
+  <data name="InstallmentReceived" xml:space="preserve"><value>این قسط پرداخت شده است</value></data>
+  <data name="PurchaseDecisionHelp" xml:space="preserve"><value>همهٔ اقساط به‌صورت پیش‌فرض علامت دارند. فقط موارد پرداخت‌نشده را از حالت انتخاب خارج کنید. تا تأیید و نهایی‌سازی دوره، هیچ پرداختی ثبت نمی‌شود.</value></data>
+  <data name="PurchaseFinalizeConfirm" xml:space="preserve"><value>وضعیت پرداخت همهٔ اقساط این دوره را بررسی کرده‌ام و ثبت آن را تأیید می‌کنم.</value></data>
+  <data name="PurchaseHistoryTitle" xml:space="preserve"><value>تاریخچهٔ دوره‌های نهایی‌شده</value></data>
+  <data name="PurchaseHistoryHelp" xml:space="preserve"><value>در هر صفحه حداکثر ۲۴ دوره نمایش داده می‌شود. برای دوره‌های قدیمی‌تر، «صفحه بعد» را بزنید.</value></data>
+  <data name="HistoryActionsTitle" xml:space="preserve"><value>ثبت پرداخت عقب‌افتاده یا اصلاح پرداخت قبلی</value></data>
+  <data name="HistoryActionsHelp" xml:space="preserve"><value>برای قسط پرداخت‌نشده، «ثبت پرداخت عقب‌افتاده» را بزنید. برای برگرداندن یک پرداخت ثبت‌شده، ابتدا دلیل اصلاح را بنویسید و سپس «اصلاح کامل پرداخت با دلیل» را بزنید. سوابق قبلی حفظ می‌شوند.</value></data>
+  <data name="PurchaseCorrectionReason" xml:space="preserve"><value>دلیل اصلاح پرداخت (فقط برای برگرداندن پرداخت الزامی است)</value></data>
+  <data name="PurchaseHistoryConfirm" xml:space="preserve"><value>جزئیات قسط موردنظر را بررسی کرده‌ام و انجام عملیات انتخابی در فهرست زیر را تأیید می‌کنم.</value></data>
+  <data name="NoPurchaseHistory" xml:space="preserve"><value>هنوز دورهٔ نهایی‌شده‌ای برای نمایش وجود ندارد.</value></data>
+  <data name="PurchaseHistoryPeriod" xml:space="preserve"><value>دورهٔ {0} {1}</value></data>
+  <data name="PurchaseHistoryPage" xml:space="preserve"><value>صفحهٔ {0}</value></data>
+  <data name="ReversePurchasePayment" xml:space="preserve"><value>برگرداندن پرداخت</value></data>
+  <data name="ReversePurchaseEffect" xml:space="preserve"><value>با تأیید نهایی، پرداخت این قسط برگردانده می‌شود و قسط دوباره پرداخت‌نشده خواهد شد. سابقهٔ پرداخت و دلیل برگشت حفظ می‌شود.</value></data>
+  <data name="LatePurchaseEffect" xml:space="preserve"><value>با تأیید نهایی، پرداخت مبلغ همین قسط ثبت می‌شود و وضعیت آن به پرداخت‌شده تغییر می‌کند.</value></data>
+  <data name="HistoryReasonRequired" xml:space="preserve"><value>دلیل برگرداندن پرداخت (الزامی)</value></data>
+  <data name="ConfirmPurchaseReversal" xml:space="preserve"><value>تأیید نهایی و برگرداندن پرداخت</value></data>
+  <data name="ConfirmLatePurchase" xml:space="preserve"><value>تأیید نهایی و ثبت پرداخت</value></data>
+  <data name="CancelHistoryAction" xml:space="preserve"><value>انصراف</value></data>
+  <data name="EmergencyLoan" xml:space="preserve"><value>وام ضروری</value></data>
+</root>

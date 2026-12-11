@@ -6,28 +6,27 @@ using UniversityLoanFund.Domain.Content;
 
 namespace UniversityLoanFund.Infrastructure.Content;
 
-public sealed record PublicContentSeed(int SchemaVersion, IReadOnlyList<NewsView> News, IReadOnlyList<DocumentSeed> Documents);
-public sealed record DocumentSeed(Guid Id, string Kind, string FileName, byte[] Content, DateTimeOffset UploadedAtUtc, bool IsCurrent);
+public sealed record PublicContentSeed(int SchemaVersion, IReadOnlyList<NewsView> News, IReadOnlyList<DocumentSeed> Documents, IReadOnlyList<CourseNewsImage>? Images = null);
+public sealed record CourseNewsImage(Guid NewsId,byte[] Content,string Mime);
 
-public sealed class JsonPublicContentStore : IPublicContentStore
+public sealed class JsonPublicContentStore : ICourseManagedContent
 {
     private static readonly JsonSerializerOptions LoadOptions = new(JsonSerializerDefaults.Web)
     {
         UnmappedMemberHandling = JsonUnmappedMemberHandling.Disallow,
         RespectRequiredConstructorParameters = true
     };
-    private readonly PublicContentSeed seed;
-    public IReadOnlyList<NewsView> News { get; }
-    public IReadOnlyList<DocumentVersionView> Documents { get; }
+    private PublicContentSeed seed;
+    private readonly Dictionary<Guid,(byte[] Content,string Mime)> images=[];
+    public IReadOnlyList<NewsView> News => seed.News.ToArray();
+    public IReadOnlyList<DocumentVersionView> Documents => seed.Documents.Select(x => new DocumentVersionView(x.Id, x.Kind, x.FileName,
+        x.Content.LongLength, Convert.ToHexString(SHA256.HashData(x.Content)), "نمونه", x.UploadedAtUtc, x.IsCurrent)).ToArray();
 
     public JsonPublicContentStore(PublicContentSeed data)
     {
         Validate(data);
         // Isolate the loaded data from callers retaining the seed's mutable arrays.
         seed = JsonSerializer.Deserialize<PublicContentSeed>(JsonSerializer.Serialize(data))!;
-        News = seed.News.ToArray();
-        Documents = seed.Documents.Select(x => new DocumentVersionView(x.Id, x.Kind, x.FileName,
-            x.Content.LongLength, Convert.ToHexString(SHA256.HashData(x.Content)), "نمونه", x.UploadedAtUtc, x.IsCurrent)).ToArray();
     }
 
     public static JsonPublicContentStore Load(string fileName)
@@ -42,10 +41,24 @@ public sealed class JsonPublicContentStore : IPublicContentStore
         var doc = seed.Documents.SingleOrDefault(x => x.Id == versionId && x.IsCurrent);
         return doc is null ? null : new(doc.Content.ToArray(), "application/pdf", doc.FileName);
     }
+    public void ReplaceNews(NewsView item)
+    {
+        var news=seed.News.ToList();var index=news.FindIndex(x=>x.Id==item.Id);if(index<0)news.Add(item);else news[index]=item;
+        seed=new PublicContentSeed(seed.SchemaVersion,news,seed.Documents);
+    }
+    public void PublishDocument(DocumentSeed item)
+    {
+        var documents=seed.Documents.Select(x=>x.Kind==item.Kind?x with{IsCurrent=false}:x).Append(item).ToArray();
+        seed=new PublicContentSeed(seed.SchemaVersion,seed.News,documents);
+    }
+    public DocumentSeed? DocumentSeed(Guid id)=>seed.Documents.SingleOrDefault(x=>x.Id==id);
+    public void PromoteDocument(Guid id){var old=DocumentSeed(id);if(old is not null)seed=new(seed.SchemaVersion,seed.News,seed.Documents.Select(x=>x with{IsCurrent=x.Kind==old.Kind?x.Id==id:x.IsCurrent}).ToArray());}
+    public void SetImage(Guid id,byte[]? content,string mime){if(content is null)images.Remove(id);else images[id]=(content.ToArray(),mime);}
+    public (byte[] Content,string Mime)? PublishedImage(Guid id)=>News.Any(x=>x.Id==id&&x.Status==FundNewsStatus.Published)&&images.TryGetValue(id,out var value)?(value.Content.ToArray(),value.Mime):null;
 
     private static void Validate(PublicContentSeed data)
     {
-        if (data.SchemaVersion != 1 || data.News is null || data.Documents is null ||
+        if (data.SchemaVersion != 1 || data.Images is { Count: > 0 } || data.News is null || data.Documents is null ||
             data.News.Count > 1000 || data.Documents.Count > 1000)
             throw new InvalidDataException("Unsupported public content seed.");
         var ids = data.News.Select(x => x.Id).Concat(data.Documents.Select(x => x.Id)).ToArray();

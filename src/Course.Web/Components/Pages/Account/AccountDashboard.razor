@@ -4,11 +4,20 @@
 @page "/employee"
 @page "/Account/Manage"
 @inject CourseAccountService Accounts
+@inject CourseCompletionService Finance
+@inject CourseLoanService Loans
+@inject CourseShareService Shares
 <PageTitle>پنل حساب نمونه</PageTitle>
 @if (Accounts.Current is { } user)
 {
     <section class="dashboard-welcome p-4 mb-4 rounded"><h1>پنل @CourseAccountText.Role(user.Role)</h1><p>@user.DisplayName</p></section>
     <div class="row g-3">
+        @if (Accounts.HasLinkedEmployee) {
+            <section class="col-md-6"><div class="card p-3"><h2 class="h5">خلاصهٔ مالی من</h2><dl><dt>مانده (ریال)</dt><dd>@Finance.OwnBalance.ToString("N0")</dd><dt>موجودی در دسترس</dt><dd>@((Finance.ActiveLoan(user.EmployeeId!.Value)?0:Finance.OwnBalance).ToString("N0"))</dd><dt>اعلان خوانده‌نشده</dt><dd>@Accounts.UnreadNotices</dd></dl><a href="employee/financial-history">گردش و سوابق مالی</a><a href="employee/notifications">اعلان‌ها</a></div></section>
+        }
+        @if (Finance.CanReadFinance && Finance.Cash() is {} cash) {
+            <section class="col-md-6"><div class="card p-3"><h2 class="h5">خلاصهٔ صندوق</h2><p>نقدینگی (ریال): @(cash.CashRials?.ToString("N0") ?? "مبنای نقدی ثبت نشده")</p><p>درخواست‌های وام در انتظار: @Accounts.PendingLoans</p><p>درخواست تغییر سهم: @Shares.PendingCount</p><a href="admin/financial-activity">فعالیت مالی</a><a href="financial-admin/payroll-summary">گزارش ماهانه</a></div></section>
+        }
         <section class="col-md-6"><div class="card p-3"><h2 class="h5">اطلاعات حساب</h2><dl><dt>نام کاربری نمونه</dt><dd class="ltr">@user.UserName</dd><dt>وضعیت</dt><dd>فعال</dd><dt>پذیرش مقررات</dt><dd>@(user.DocumentsAcceptedAtUtc is { } date ? PersianDateFormatter.FormatTehran(date) : "ثبت نشده")</dd></dl><a href="Account/Manage/ChangePassword">تغییر رمز نمونه</a></div></section>
         @if (Accounts.CanManageAccounts)
         {
@@ -16,6 +25,9 @@
         }
     </div>
     <div class="employee-actions mt-4">
+        @if (Accounts.IsFinancialAdmin) { <a class="btn btn-primary" href="financial-admin/installments">وصول و تاریخچهٔ اقساط</a><a class="btn btn-outline-primary" href="financial-admin/balance-adjustments">تعدیل مانده</a><a class="btn btn-outline-primary" href="financial-admin/corrections">اصلاح پرداخت</a> }
+        @if (Accounts.IsFundAdmin) { <a class="btn btn-primary" href="admin/loan-requests">بررسی وام (@Accounts.PendingLoans)</a><a class="btn btn-outline-primary" href="admin/documents">نسخه‌های اسناد</a><a class="btn btn-outline-primary" href="admin/news">خبرها</a><a class="btn btn-outline-primary" href="admin/fund-cash">مبنای نقدی</a> }
+        @if (Accounts.HasLinkedEmployee) { <a class="btn btn-outline-primary" href="employee/corrections">اصلاحیه‌های من</a><a class="btn btn-outline-primary" href="employee/balance-adjustments">تعدیل‌های من</a> }
         @if (Accounts.IsFinancialAdmin) { <a class="btn btn-primary" href="financial-admin/loan-disbursements">ثبت پرداخت وام</a> }
         @if (Accounts.HasLinkedEmployee) { <a class="btn btn-outline-primary" href="employee/operational-loans">وام‌ها و برنامهٔ اقساط من</a> }
         @if (Accounts.HasLinkedEmployee) { <a class="btn btn-primary" href="employee/loans">شرایط و درخواست وام</a> }

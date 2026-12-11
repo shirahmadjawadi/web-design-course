@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "customFields": [],
+  "fieldValues": [],
+  "products": [],
+  "inventoryEvents": [],
+  "orders": [],
+  "orderEvents": [],
+  "purchaseInstallments": [],
+  "purchaseReceipts": [],
+  "securityPreferences": [],
+  "exportRequests": [],
+  "simulationClocks": []
+}

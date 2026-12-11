@@ -1,0 +1,34 @@
+﻿@page "/financial-admin/installments"
+@using Microsoft.Extensions.Localization
+@using UniversityLoanFund.Application.Loans
+@using UniversityLoanFund.Domain.Loans
+@using UniversityLoanFund.Web.Localization
+@inject CourseLoanService Service
+@inject NavigationManager Navigation
+@inject IStringLocalizer<InstallmentResources> L
+@inject IStringLocalizer<PurchaseResources> MonthText
+<PageTitle>@L["Title"]</PageTitle>
+<main dir="rtl" class="content px-3 px-md-4">
+ <h1>@L["Title"]</h1><p class="alert alert-info">@L["ObligationsNotice"]</p><a class="btn btn-outline-secondary mb-3" href="#installment-history">@L["History"]</a>
+ <section aria-labelledby="draft-title"><h2 id="draft-title">@L["DraftSectionTitle"]</h2><SearchBox Id="draft-search" Label="@L["DraftSearch"]" Placeholder="@L["DraftSearch"]" ButtonText="@L["SearchButton"]" Value="@draftSearch" ValueChanged="v=>draftSearch=v" OnSearch="SearchDraftAsync" />
+ @if(review?.Batch is null){<p>@L["NoDuePeriod"]</p>}else{<h3 class="alert alert-warning">@L["ReviewPeriod", MonthText[$"PayrollMonth{review.Batch.PersianMonth}"], review.Batch.PersianYear]</h3><PagedList Page="draftPage" HasNext="review.TotalCount>draftPage*PageSize" OnPrevious="PreviousDraftAsync" OnNext="NextDraftAsync" OnPageSelected="JumpDraftAsync" TotalPages="@Math.Max(1, (review.TotalCount + PageSize - 1) / PageSize)"><div class="table-responsive"><table class="table align-middle"><thead><tr><th>@L["Employee"]</th><th>@L["Installment"]</th><th>@L["AmountRials"]</th><th>@L["OriginalDue"]</th><th>@L["Paid"]</th></tr></thead><tbody>@foreach(var item in review.Items){var row=decisionRows.Single(x=>x.ItemId==item.Id);<tr><td class="text-break">@item.Employee</td><td>@item.SequenceNumber</td><td>@item.AmountRials.ToString("N0")</td><td>@PersianDateFormatter.Format(item.DueDate)</td><td><InputCheckbox id="@($"installment-paid-{row.ItemId:N}")" aria-label="@($"{L["Paid"]}: {item.Employee}")" @bind-Value="row.IsPaid" /></td></tr>}</tbody></table></div></PagedList><div class="form-check"><InputCheckbox id="finalize-confirm" class="form-check-input" @bind-Value="confirmed"/><label class="form-check-label" for="finalize-confirm">@L["FinalizeConfirm"]</label></div><button class="btn btn-danger mt-2" disabled="@(!confirmed)" @onclick="FinalizeAsync">@L["FinalizePeriod", MonthText[$"PayrollMonth{review.Batch.PersianMonth}"], review.Batch.PersianYear]</button>}
+ </section>
+ <section class="card p-3 mt-4" aria-labelledby="late-payments-title"><h2 id="late-payments-title">@L["LatePaymentsTitle"]</h2>
+ <div class="form-check"><InputCheckbox id="late-confirm" class="form-check-input" @bind-Value="lateConfirmed"/><label class="form-check-label" for="late-confirm">@L["LateConfirm"]</label></div>
+ <section class="mt-3" aria-labelledby="installment-title"><h3 id="installment-title">@L["OutstandingInstallments"]</h3><SearchBox Id="installment-search" Label="@L["InstallmentSearch"]" Placeholder="@L["InstallmentSearch"]" ButtonText="@L["SearchButton"]" Value="@installmentSearch" ValueChanged="v=>installmentSearch=v" OnSearch="SearchInstallmentsAsync"/><PagedList Page="installmentPage" HasNext="unpaidInstallments.Count==PageSize" OnPrevious="PreviousInstallmentsAsync" OnNext="NextInstallmentsAsync" OnPageSelected="JumpInstallmentsAsync">@if(unpaidInstallments.Count==0){<p>@L["Empty"]</p>}@foreach(var item in unpaidInstallments){<div class="card p-2 mb-2"><span class="text-break">@item.Employee — @L["Installment"] @item.SequenceNumber — @item.AmountRials.ToString("N0") @L["AmountRials"]</span><button class="btn btn-outline-primary mt-2" disabled="@(!lateConfirmed)" @onclick="()=>PayInstallmentAsync(item)">@L["RecordLate"]</button></div>}</PagedList></section>
+ <p><a href="financial-admin/late-contributions">وصول دیرهنگام سهم‌ها</a></p>
+ </section>
+ <p role="status" aria-live="polite">@message</p>
+</main>
+<section id="installment-history"><h2>دوره‌های نهایی اقساط</h2>@foreach(var entry in Service.InstallmentHistory){<p>@entry.Year/@entry.Month.ToString("00") — @entry.Decisions.Count ردیف — @entry.Decisions.Count(x=>x.Paid) پرداخت‌شده — @PersianDateFormatter.FormatTehran(entry.OccurredAtUtc)</p>}</section>
+@code{
+ private const int PageSize=5;private ReviewModel?review;private InstallmentDraft?draft;private List<DecisionRow>decisionRows=[];private IReadOnlyList<InstallmentRow>unpaidInstallments=[];private string draftSearch="",installmentSearch="";private string?message;private int draftPage=1,installmentPage=1;private bool confirmed,lateConfirmed;
+ protected override void OnInitialized()=>Load();
+ private void Load(){draft=Service.PrepareInstallments();foreach(var row in draft?.Items??[])if(decisionRows.All(x=>x.ItemId!=row.Id))decisionRows.Add(new(row.Id));Filter();}
+ private void Filter(){var items=(draft?.Items??[]).Where(x=>string.IsNullOrWhiteSpace(draftSearch)||x.Employee.Contains(draftSearch,StringComparison.OrdinalIgnoreCase)).ToArray();review=new(draft is null?null:new(draft.Year,draft.Month),items.Skip((draftPage-1)*PageSize).Take(PageSize).ToArray(),items.Length);unpaidInstallments=Service.UnpaidInstallments.Where(x=>string.IsNullOrWhiteSpace(installmentSearch)||x.Employee.Contains(installmentSearch,StringComparison.OrdinalIgnoreCase)).Skip((installmentPage-1)*PageSize).Take(PageSize).ToArray();}
+ private void SearchDraftAsync(){draftPage=1;Filter();}private void PreviousDraftAsync(){draftPage=Math.Max(1,draftPage-1);Filter();}private void NextDraftAsync(){draftPage++;Filter();}private void JumpDraftAsync(int value){draftPage=value;Filter();}
+ private void SearchInstallmentsAsync(){installmentPage=1;Filter();}private void PreviousInstallmentsAsync(){installmentPage=Math.Max(1,installmentPage-1);Filter();}private void NextInstallmentsAsync(){installmentPage++;Filter();}private void JumpInstallmentsAsync(int value){installmentPage=value;Filter();}
+ private void FinalizeAsync(){if(draft is null)return;var result=Service.FinalizeInstallments(draft.Year,draft.Month,decisionRows.Where(x=>draft.Items.Any(i=>i.Id==x.ItemId)).ToDictionary(x=>x.ItemId,x=>x.IsPaid),confirmed);message=result.Message;confirmed=false;if(result.Saved)decisionRows=[];Load();}
+ private void PayInstallmentAsync(InstallmentRow row){message=Service.ReceiveInstallment(row.Id,row.AmountRials,lateConfirmed).Message;lateConfirmed=false;Load();}
+ private sealed record PeriodModel(int PersianYear,int PersianMonth);private sealed record ReviewModel(PeriodModel?Batch,IReadOnlyList<InstallmentRow>Items,int TotalCount);private sealed class DecisionRow(Guid id){public Guid ItemId{get;}=id;public bool IsPaid{get;set;}}
+}

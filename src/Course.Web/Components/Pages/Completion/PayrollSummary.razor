@@ -1,0 +1,47 @@
+@page "/financial-admin/payroll-summary"
+@using UniversityLoanFund.Web.Localization
+@inject CourseCompletionService Service
+@inject IStringLocalizer<PurchaseResources> L
+<PageTitle>@L["Payroll"]</PageTitle>
+<main dir="rtl" class="content px-4 payroll-page">
+    <h1>@L["Payroll"]</h1>
+    <HelpPanel><p>@L["PayrollHelp"]</p><p>@L["PayrollRowsHelp"]</p><p>@L["PayrollReadOnlyHelp"]</p></HelpPanel>
+    <EditForm Model="this" OnSubmit="Load" FormName="payroll-period" class="payroll-filter">
+        <div><label for="payroll-month" class="form-label">@L["PayrollMonth"]</label>
+            <InputSelect id="payroll-month" @bind-Value="month" class="form-select" disabled="@busy">
+                @for(var m=1;m<=12;m++){<option value="@m">@L[$"PayrollMonth{m}"]</option>}
+            </InputSelect>
+        </div>
+        <div><label for="payroll-year" class="form-label">@L["PayrollYear"]</label><InputNumber id="payroll-year" @bind-Value="year" min="1300" max="9997" class="form-control" dir="ltr" disabled="@busy" /></div>
+        <button type="submit" class="btn btn-primary" disabled="@busy">@L[busy?"PayrollLoading":"PayrollShow"]</button>
+    </EditForm>
+    @if(message is not null){<p role="alert" class="alert alert-warning mt-3">@message</p>}
+    @if(summary is not null)
+    {
+        <div class="payroll-heading"><h2 class="h5">@L["PayrollPeriod"]: @L[$"PayrollMonth{summary.Month}"] @summary.Year</h2>
+            <a class="btn btn-outline-primary" href="@($"financial-admin/payroll-export?year={summary.Year}&month={summary.Month}")">@L["PayrollExport"]</a>
+        </div>
+        <div class="payroll-totals">
+            <div class="card p-3"><span>@L["PayrollScheduledTotal"]</span><strong><bdi>@summary.PlannedTotal.ToString("N0")</bdi> @L["Rials"]</strong></div>
+            <div class="card p-3"><span>@L["PayrollReceivedTotal"]</span><strong><bdi>@summary.CollectedTotal.ToString("N0")</bdi> @L["Rials"]</strong></div>
+        </div>
+        <h3 class="h6 mt-4">@L["PayrollCategoryTotals"]</h3>
+        <section class="payroll-categories" aria-label="@L["PayrollCategoryTotals"]">
+            <span>@L["Contribution"]: <bdi>@summary.Contributions.ToString("N0")</bdi> @L["Rials"]</span>
+            <span>@L["Loan"]: <bdi>@summary.Loans.ToString("N0")</bdi> @L["Rials"]</span>
+
+            <span>@L["Purchase"]: <bdi>@summary.Purchases.ToString("N0")</bdi> @L["Rials"]</span>
+        </section>
+
+        @if(summary.Rows.Count==0){<p class="alert alert-info" role="status">@L["PayrollEmpty"]</p>}
+        else
+        {
+            <div class="table-responsive"><table class="table align-middle">
+                <thead><tr><th scope="col">@L["Category"]</th><th scope="col">@L["Employee"]</th><th scope="col">@L["PayrollDescription"]</th><th scope="col">@L["PayrollScheduled"]</th><th scope="col">@L["PayrollReceived"]</th><th scope="col">@L["PayrollRowType"]</th></tr></thead>
+                <tbody>@foreach(var r in summary.Rows){<tr><td>@L[r.Category]</td><td>@r.Employee</td><td>@r.Reason</td><td><bdi>@r.PlannedRials.ToString("N0")</bdi></td><td><bdi>@r.CollectedRials.ToString("N0")</bdi></td><td><span class="badge @(r.State=="Collected"?"bg-success":"bg-secondary")">@L[r.State=="Collected"?"PayrollReceivedRow":"PayrollScheduledRow"]</span></td></tr>}</tbody>
+            </table></div>
+        }
+
+    }
+</main>
+@code{private int year,month;private MonthlyReport?summary;private string?message;private bool busy;protected override void OnInitialized(){var period=Service.CurrentPeriod;year=period.Year;month=period.Month;Load();}private void Load(){busy=true;try{summary=Service.Report(year,month);message=summary is null?"سال و ماه معتبر وارد کنید.":null;}finally{busy=false;}}}

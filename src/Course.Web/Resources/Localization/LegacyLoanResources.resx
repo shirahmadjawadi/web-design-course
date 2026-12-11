@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+ <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+ <resheader name="version"><value>2.0</value></resheader>
+ <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+ <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+ <data name="Title" xml:space="preserve"><value>وام‌های پیش از راه‌اندازی سامانه</value></data>
+ <data name="Back" xml:space="preserve"><value>بازگشت به ویرایش عضو</value></data>
+ <data name="Help" xml:space="preserve"><value>وام قبلاً پرداخت شده است. فقط مانده و اقساط پرداخت‌نشده وارد چرخه وصول می‌شوند؛ مبلغ و پرداخت‌های قدیمی دوباره در گردش نقدی صندوق ثبت نمی‌شوند. ثبت وام فعال، مانده سهم عضو را تا تسویه مسدود می‌کند.</value></data>
+ <data name="OriginalPrincipal" xml:space="preserve"><value>اصل وام اولیه (ریال)</value></data>
+ <data name="OriginalCount" xml:space="preserve"><value>تعداد کل اقساط اولیه</value></data>
+ <data name="OpeningRemaining" xml:space="preserve"><value>مانده وام هنگام ورود به سامانه (ریال)</value></data>
+ <data name="CurrentRemaining" xml:space="preserve"><value>مانده فعلی</value></data>
+ <data name="RemainingCount" xml:space="preserve"><value>تعداد اقساط باقی‌مانده</value></data>
+ <data name="DisbursedOn" xml:space="preserve"><value>تاریخ پرداخت وام اولیه</value></data>
+ <data name="FirstDue" xml:space="preserve"><value>سررسید نخستین قسط باقی‌مانده</value></data>
+ <data name="DueHelp" xml:space="preserve"><value>سررسیدها ماهانه و با روز ثابت شمسی، از ۱ تا ۲۹ هستند. ابتدا اقساط را بسازید و سپس مبلغ هر ردیف را تنظیم کنید. همه مبالغ باید مثبت و مجموع آن‌ها دقیقاً برابر مانده باشد.</value></data>
+ <data name="Generate" xml:space="preserve"><value>ساخت اقساط مساوی / بازنشانی مبالغ</value></data>
+ <data name="Reason" xml:space="preserve"><value>توضیح و دلیل ثبت یا اصلاح (الزامی)</value></data>
+ <data name="Reference" xml:space="preserve"><value>شماره پرونده یا مرجع قدیمی (اختیاری)</value></data>
+ <data name="Confirm" xml:space="preserve"><value>مانده و اقساط را با پرونده قبلی بررسی کرده‌ام و ثبت را تأیید می‌کنم.</value></data>
+ <data name="Save" xml:space="preserve"><value>ثبت وام قبلی</value></data>
+ <data name="New" xml:space="preserve"><value>ثبت وام در حال بازپرداخت</value></data>
+ <data name="EditAmounts" xml:space="preserve"><value>اصلاح مبلغ اقساط پرداخت‌نشده</value></data>
+ <data name="RevisionHelp" xml:space="preserve"><value>فقط مبلغ اقساط پرداخت‌نشده تغییر می‌کند؛ مجموع مبالغ جدید باید دقیقاً برابر مانده فعلی باشد. تعداد و سررسیدها و اقساط پرداخت‌شده حفظ می‌شوند.</value></data>
+ <data name="SaveRevision" xml:space="preserve"><value>ثبت اصلاح اقساط</value></data>
+ <data name="Cancel" xml:space="preserve"><value>انصراف</value></data>
+ <data name="History" xml:space="preserve"><value>سابقه ثبت و اصلاح مبالغ</value></data>
+ <data name="Version" xml:space="preserve"><value>نسخه</value></data>
+ <data name="Details" xml:space="preserve"><value>جزئیات وام و وضعیت بازپرداخت</value></data>
+ <data name="Sequence" xml:space="preserve"><value>قسط</value></data>
+ <data name="DueDate" xml:space="preserve"><value>سررسید شمسی</value></data>
+ <data name="Amount" xml:space="preserve"><value>مبلغ (ریال)</value></data>
+ <data name="Total" xml:space="preserve"><value>مجموع اقساط</value></data>
+ <data name="Status" xml:space="preserve"><value>وضعیت</value></data>
+ <data name="Active" xml:space="preserve"><value>وام فعال</value></data>
+ <data name="Settled" xml:space="preserve"><value>وام تسویه‌شده</value></data>
+ <data name="Paid" xml:space="preserve"><value>پرداخت‌شده</value></data>
+ <data name="Unpaid" xml:space="preserve"><value>پرداخت‌نشده</value></data>
+ <data name="Installments" xml:space="preserve"><value>قسط</value></data>
+ <data name="Rials" xml:space="preserve"><value>ریال</value></data>
+ <data name="Tomans" xml:space="preserve"><value>تومان</value></data>
+ <data name="Year" xml:space="preserve"><value>سال</value></data>
+ <data name="Month" xml:space="preserve"><value>ماه</value></data>
+ <data name="Day" xml:space="preserve"><value>روز</value></data>
+ <data name="Saved" xml:space="preserve"><value>وام و برنامه اقساط با موفقیت ثبت شد.</value></data>
+ <data name="Forbidden" xml:space="preserve"><value>اجازه انجام این عملیات را ندارید.</value></data>
+ <data name="NotFound" xml:space="preserve"><value>عضو یا وام یافت نشد یا دسترسی ندارید.</value></data>
+ <data name="Invalid" xml:space="preserve"><value>اطلاعات معتبر نیست. مبالغ باید عدد صحیح مثبت باشند و مجموع اقساط دقیقاً برابر مانده وام باشد. تعداد کل، تعداد باقی‌مانده، اصل وام، تاریخ‌ها و توضیح را بررسی کنید.</value></data>
+ <data name="InvalidAmount" xml:space="preserve"><value>مبلغ را به صورت عدد صحیح ریال وارد کنید.</value></data>
+ <data name="Conflict" xml:space="preserve"><value>اطلاعات تغییر کرده است. صفحه را تازه کنید و برنامه اقساط را دوباره بررسی کنید.</value></data>
+ <data name="ActiveLoan" xml:space="preserve"><value>این عضو وام فعال دارد؛ ثبت وام فعال دیگر مجاز نیست.</value></data>
+ <data name="PendingRequest" xml:space="preserve"><value>درخواست وام باز این عضو باید پیش از ثبت وام قبلی تعیین تکلیف شود.</value></data>
+ <data name="DraftReview" xml:space="preserve"><value>قسط این وام در فهرست بررسی ماهانه است. ابتدا مدیر مالی نتیجه این ماه را ثبت کند. سپس صفحه را تازه کنید و مبلغ اقساط پرداخت‌نشده را اصلاح کنید.</value></data>
+</root>

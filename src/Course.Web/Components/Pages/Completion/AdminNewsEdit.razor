@@ -1,0 +1,36 @@
+@page "/admin/news/create"
+@page "/admin/news/{Id:guid}/edit"
+@using Microsoft.AspNetCore.Components.Forms
+@using Microsoft.Extensions.Localization
+@using UniversityLoanFund.Application.Content
+@using UniversityLoanFund.Web.Localization
+@inject CourseContentAdministration Service
+@inject CourseAccountService Accounts
+@inject NavigationManager Navigation
+@inject IStringLocalizer<ContentResources> L
+
+<PageTitle>@(Id is null?L["CreateNews"]:L["EditNews"])</PageTitle>
+<main class="container py-4" dir="rtl"><h1>@(Id is null?L["CreateNews"]:L["EditNews"])</h1>
+@if(error is not null){<p class="alert alert-danger" role="alert">@error</p>}
+<EditForm Model="model" OnSubmit="Save">
+ <div class="mb-3"><label for="news-title">@L["Title"]</label><InputText id="news-title" class="form-control" @bind-Value="model.Title" maxlength="200" disabled="@busy" aria-describedby="title-error"/>@if(titleError){<p id="title-error" class="text-danger">@L["RequiredTitle"]</p>}</div>
+ <div class="mb-3"><label for="news-body">@L["Body"]</label><InputTextArea id="news-body" class="form-control" @bind-Value="model.Body" maxlength="10000" rows="12" disabled="@busy" aria-describedby="body-error"/>@if(bodyError){<p id="body-error" class="text-danger">@L["RequiredBody"]</p>}</div>
+ <fieldset class="mb-3"><legend class="h5">@L["NewsCoverImage"]</legend><InputFile id="news-cover" class="visually-hidden" OnChange="SelectImage" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" disabled="@busy"/><label class="btn btn-outline-secondary" for="news-cover">@L["SelectImage"]</label><span class="d-block text-break mt-2">@(selectedFileName??L["NoImageSelected"])</span><small class="form-text d-block">@L["ImageRequirements"]</small><small class="form-text d-block">@L["ImageDimensionsGuidance"]</small>
+ @if(previewDataUrl is not null){<div class="news-cover-preview-frame mt-2"><img class="news-cover news-cover-preview" src="@previewDataUrl" alt="@model.Title"/></div>}
+ else if(Id is not null&&hasCoverImage){<div class="news-cover-preview-frame mt-2"><img class="news-cover news-cover-preview" src="admin/news/@Id/cover" alt="@model.Title"/></div>}
+ @if(imageError){<p class="text-danger" role="alert">@L["InvalidImage"]</p>}
+ @if(Id is not null&&hasCoverImage){<button @ref="removeButton" type="button" class="btn btn-outline-danger d-block mt-2" disabled="@busy" @onclick="()=>confirmRemove=true">@L["RemoveImage"]</button>}
+ </fieldset>
+ <button class="btn btn-primary" type="submit" disabled="@busy">@(Id is null?L["SaveDraft"]:L[hasCoverImage||selectedImage is not null?"ReplaceImage":"Save"])</button>
+</EditForm>
+<ConfirmationDialog Open="@confirmRemove" Busy="@busy" Title="@L["ConfirmRemoveImage"]" ConfirmText="@L["Confirm"]" CancelText="@L["Cancel"]" OnConfirm="RemoveImage" OnClose="()=>confirmRemove=false" ReturnFocusTo="removeButton"/>
+</main>
+
+@code{
+ [Parameter]public Guid?Id{get;set;}private readonly Model model=new();private ContentActor actor=new("",false);private byte[]rowVersion=[];private bool busy,titleError,bodyError,imageError,hasCoverImage,confirmRemove;private string?error,selectedFileName,previewDataUrl;private byte[]?selectedImage;private string?selectedContentType,selectedOriginalName;private Guid imageCommandId;private ElementReference removeButton;
+ protected override async Task OnParametersSetAsync(){actor=new(Accounts.Current?.Id.ToString()??"",Accounts.IsFundAdmin);if(Id is not null){var item=await Service.ManageNewsAsync(actor,Id.Value);if(item is null){Navigation.NavigateTo("admin/news");return;}model.Title=item.Title;model.Body=item.Body;rowVersion=item.RowVersion;hasCoverImage=item.HasCoverImage;}}
+ private async Task SelectImage(InputFileChangeEventArgs e){imageError=false;previewDataUrl=null;selectedImage=null;selectedOriginalName=e.File.Name;selectedFileName=Path.GetFileName(e.File.Name);selectedContentType=e.File.ContentType;imageCommandId=Guid.NewGuid();try{await using var stream=e.File.OpenReadStream(FundContentRules.MaximumNewsImageBytes+1);using var memory=new MemoryStream();await stream.CopyToAsync(memory);selectedImage=memory.ToArray();if(selectedImage.Length>FundContentRules.MaximumNewsImageBytes)throw new IOException();if(selectedContentType is "image/jpeg" or "image/png" or "image/webp")previewDataUrl=$"data:{selectedContentType};base64,{Convert.ToBase64String(selectedImage)}";}catch(IOException){imageError=true;selectedImage=null;}}
+ private async Task Save(){titleError=string.IsNullOrWhiteSpace(model.Title)||model.Title.Trim().Length>FundContentRules.TitleMaxLength;bodyError=string.IsNullOrWhiteSpace(model.Body)||model.Body.Trim().Length>FundContentRules.BodyMaxLength;if(titleError||bodyError||imageError)return;busy=true;try{ContentCommandResult result;if(Id is null){result=(await Service.CreateNewsAsync(actor,model.Title,model.Body,selectedImage is null?null:imageCommandId,selectedOriginalName,selectedContentType,selectedImage)).Result;}else{result=await Service.UpdateNewsAsync(actor,Id.Value,model.Title,model.Body,rowVersion,selectedImage is null?null:imageCommandId,selectedOriginalName,selectedContentType,selectedImage);}if(result is ContentCommandResult.Saved or ContentCommandResult.Replay){Navigation.NavigateTo("admin/news");return;}error=result==ContentCommandResult.Conflict?L["Conflict"]:result==ContentCommandResult.Invalid?L["InvalidImage"]:L["CommandFailed"];}catch{error=L["CommandFailed"];}finally{busy=false;}}
+ private async Task RemoveImage(){if(Id is null||busy)return;busy=true;try{var result=await Service.RemoveNewsImageAsync(actor,Id.Value,rowVersion);if(result==ContentCommandResult.Saved){hasCoverImage=false;selectedImage=null;previewDataUrl=null;var item=await Service.ManageNewsAsync(actor,Id.Value);if(item is not null)rowVersion=item.RowVersion;}else error=result==ContentCommandResult.Conflict?L["Conflict"]:L["CommandFailed"];}catch{error=L["CommandFailed"];}finally{confirmRemove=false;busy=false;}}
+ private sealed class Model{public string Title{get;set;}="";public string Body{get;set;}="";}
+}

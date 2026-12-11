@@ -1,0 +1,14 @@
+<Pager Page="Page" HasNext="HasNext" TotalPages="TotalPages" Busy="Busy" OnPrevious="OnPrevious" OnNext="OnNext" OnPageSelected="OnPageSelected" />
+@ChildContent
+<Pager Page="Page" HasNext="HasNext" TotalPages="TotalPages" Busy="Busy" OnPrevious="OnPrevious" OnNext="OnNext" OnPageSelected="OnPageSelected" />
+
+@code {
+    [Parameter] public int Page { get; set; }
+    [Parameter] public bool HasNext { get; set; }
+    [Parameter] public int? TotalPages { get; set; }
+    [Parameter] public bool Busy { get; set; }
+    [Parameter] public EventCallback OnPrevious { get; set; }
+    [Parameter] public EventCallback OnNext { get; set; }
+    [Parameter] public EventCallback<int> OnPageSelected { get; set; }
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+}

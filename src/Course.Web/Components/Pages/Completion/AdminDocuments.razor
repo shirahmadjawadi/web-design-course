@@ -1,0 +1,58 @@
+@page "/admin/documents"
+@using Microsoft.AspNetCore.Components.Forms
+@using Microsoft.Extensions.Localization
+@using UniversityLoanFund.Application.Content
+@using UniversityLoanFund.Domain.Content
+@using UniversityLoanFund.Web.Localization
+@inject CourseContentAdministration Service
+@inject CourseAccountService Accounts
+@inject IStringLocalizer<ContentResources> L
+
+<PageTitle>@L["ManageDocuments"]</PageTitle>
+<main class="container py-4" dir="rtl"><h1>@L["ManageDocuments"]</h1>
+@foreach (var kind in kinds)
+{
+    var state = states[kind.Key];
+    <section class="card p-3 mb-4" aria-labelledby="@($"document-{kind.Key}")"><h2 id="@($"document-{kind.Key}")" class="h4">@L[kind.Value]</h2>
+    <div class="mb-3"><InputFile id="@($"file-{kind.Key}")" class="visually-hidden" OnChange="e=>Select(e,kind.Key)" accept="application/pdf,.pdf" disabled="@busy"/><label class="btn btn-outline-secondary" for="@($"file-{kind.Key}")">@L["SelectPdf"]</label><span class="d-block text-break mt-2">@(state.FileName??L["NoFileSelected"])</span></div>
+    <button @ref="triggerButton" type="button" class="btn btn-primary" disabled="@(busy||state.File is null)" @onclick="()=>AskUpload(kind.Key)">@L["UploadReplace"]</button>
+    @if(state.Message is not null){<p class="alert @(state.Success?"alert-success":"alert-danger") mt-2" role="status">@state.Message</p>}
+    <h3 class="h5 mt-4">@L["VersionHistory"]</h3>
+    <PagedList Page="state.Page" HasNext="state.Page * PageSize < state.TotalCount" TotalPages="@Math.Max(1, (state.TotalCount + PageSize - 1) / PageSize)" Busy="busy" OnPageSelected="@(value => JumpVersionsAsync(kind.Key, value))" OnPrevious="@(() => JumpVersionsAsync(kind.Key, state.Page - 1))" OnNext="@(() => JumpVersionsAsync(kind.Key, state.Page + 1))">
+    @if(state.Versions.Count==0){<p class="empty-state" role="status">@L["NoVersions"]</p>}
+    else{<div class="table-responsive"><table class="table"><thead><tr><th>@L["Download"]</th><th>@L["Size"]</th><th>@L["Hash"]</th><th>@L["Uploader"]</th><th>@L["UploadDate"]</th><th>@L["CurrentVersion"]</th></tr></thead><tbody>
+    @foreach(var version in state.Versions){<tr><td class="text-break"><a download="@version.FileName" href="@Service.DocumentUrl(version.Id)">@version.FileName</a></td><td><bdi>@version.ByteLength.ToString("N0")</bdi></td><td><code>@version.Sha256[..12]…</code></td><td>@version.UploaderLabel</td><td>@PersianDateFormatter.FormatTehran(version.UploadedAtUtc)</td><td>@if(version.IsCurrent){<span class="badge bg-success">@L["CurrentVersion"]</span>}else{<button @ref="triggerButton" class="btn btn-sm btn-outline-primary" disabled="@busy" @onclick="()=>AskPromote(version)">@L["Promote"]</button>}</td></tr>}
+    </tbody></table></div>}</PagedList></section>
+}
+<ConfirmationDialog Open="@(confirmUploadKind is not null||promote is not null)" Busy="@busy" Title="@(promote is null?L["ConfirmReplace"].Value:L["ConfirmPromote"].Value)" ConfirmText="@L["Confirm"]" CancelText="@L["Cancel"]" OnConfirm="Confirm" OnClose="Cancel" ReturnFocusTo="triggerButton"/>
+</main>
+
+@code{
+ private const int PageSize=25;private readonly Dictionary<string,string>kinds=new(){{OfficialDocumentKind.FundCharter,"Charter"},{OfficialDocumentKind.FundRegulations,"Regulations"}};private readonly Dictionary<string,DocumentState>states=new(){{OfficialDocumentKind.FundCharter,new()},{OfficialDocumentKind.FundRegulations,new()}};private ContentActor actor=new("",false);private Guid promotionCommandId;private Guid? retryPromotionVersionId;private bool busy;private string?confirmUploadKind;private DocumentVersionView?promote;private ElementReference triggerButton;
+ protected override async Task OnInitializedAsync(){actor=new(Accounts.Current?.Id.ToString()??"",Accounts.IsFundAdmin);await Load();}
+ private void Select(InputFileChangeEventArgs e,string kind){var s=states[kind];s.File=e.File;s.FileName=Path.GetFileName(e.File.Name);s.CommandId=Guid.NewGuid();s.PendingUploadCommand=false;s.Message=null;}
+ private void AskUpload(string kind)
+ {
+     var state=states[kind];
+     if(!state.PendingUploadCommand)state.CommandId=Guid.NewGuid();
+     state.PendingUploadCommand=true;
+     confirmUploadKind=kind;promote=null;
+ }
+ private void AskPromote(DocumentVersionView version)
+ {
+     if(retryPromotionVersionId!=version.Id)promotionCommandId=Guid.NewGuid();
+     retryPromotionVersionId=version.Id;promote=version;confirmUploadKind=null;
+ }
+ private void Cancel()
+ {
+     if(confirmUploadKind is not null)states[confirmUploadKind].PendingUploadCommand=false;
+     if(promote is not null)retryPromotionVersionId=null;
+     CloseConfirmation();
+ }
+ private void CloseConfirmation(){confirmUploadKind=null;promote=null;}
+ private async Task Confirm(){if(busy)return;busy=true;var operationCompleted=false;try{if(promote is not null){var result=await Service.PromoteDocumentAsync(actor,promote.Id,commandId:promotionCommandId);var completed=result is ContentCommandResult.Saved or ContentCommandResult.Replay;states[promote.Kind].Message=completed?null:L["Conflict"].Value;states[promote.Kind].Success=completed;operationCompleted=completed;}else if(confirmUploadKind is not null){var s=states[confirmUploadKind];try{await using var stream=s.File!.OpenReadStream(FundContentRules.MaximumFileBytes);using var memory=new MemoryStream();await stream.CopyToAsync(memory);var result=await Service.UploadDocumentAsync(actor,s.CommandId,confirmUploadKind,s.File.Name,s.File.ContentType,memory.ToArray());s.Success=result.Result is ContentCommandResult.Saved or ContentCommandResult.Replay;operationCompleted=s.Success;s.Message=s.Success?L["UploadSucceeded"].Value:L["InvalidPdf"].Value;}catch(ArgumentException){s.Success=false;s.Message=L["InvalidPdf"].Value;}catch(IOException){s.Success=false;s.Message=L["InvalidPdf"].Value;}}await Load();if(operationCompleted){if(promote is not null)retryPromotionVersionId=null;else if(confirmUploadKind is not null)states[confirmUploadKind].PendingUploadCommand=false;}}catch{if(promote is not null){states[promote.Kind].Success=false;states[promote.Kind].Message=L["CommandFailed"].Value;}else if(confirmUploadKind is not null){states[confirmUploadKind].Success=false;states[confirmUploadKind].Message=L["CommandFailed"].Value;}}finally{CloseConfirmation();busy=false;}}
+ private async Task Load(){foreach(var kind in kinds.Keys)await LoadVersionsAsync(kind);}
+ private async Task LoadVersionsAsync(string kind){var state=states[kind];var result=await Service.DocumentHistoryAsync(actor,kind,state.Page,PageSize);state.Versions=result.Items;state.TotalCount=result.TotalCount;}
+ private async Task JumpVersionsAsync(string kind,int page){if(busy)return;states[kind].Page=Math.Max(1,page);await LoadVersionsAsync(kind);}
+ private sealed class DocumentState{public int Page{get;set;}=1;public int TotalCount{get;set;}public IBrowserFile?File{get;set;}public string?FileName{get;set;}public Guid CommandId{get;set;}public bool PendingUploadCommand{get;set;}public IReadOnlyList<DocumentVersionView>Versions{get;set;}=[];public string?Message{get;set;}public bool Success{get;set;}}
+}

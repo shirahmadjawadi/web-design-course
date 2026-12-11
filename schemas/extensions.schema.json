@@ -1,0 +1,571 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:loan-fund-course:extensions:1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "customFields",
+    "fieldValues",
+    "products",
+    "inventoryEvents",
+    "orders",
+    "orderEvents",
+    "purchaseInstallments",
+    "purchaseReceipts",
+    "securityPreferences",
+    "exportRequests",
+    "simulationClocks"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "customFields": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/customField"
+      },
+      "maxItems": 0
+    },
+    "fieldValues": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/fieldValue"
+      },
+      "maxItems": 0
+    },
+    "products": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/product"
+      },
+      "maxItems": 0
+    },
+    "inventoryEvents": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/inventoryEvent"
+      },
+      "maxItems": 0
+    },
+    "orders": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/order"
+      },
+      "maxItems": 0
+    },
+    "orderEvents": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/orderEvent"
+      },
+      "maxItems": 0
+    },
+    "purchaseInstallments": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/purchaseInstallment"
+      },
+      "maxItems": 0
+    },
+    "purchaseReceipts": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/purchaseReceipt"
+      },
+      "maxItems": 0
+    },
+    "securityPreferences": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/securityPreference"
+      },
+      "maxItems": 0
+    },
+    "exportRequests": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/exportRequest"
+      },
+      "maxItems": 0
+    },
+    "simulationClocks": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/simulationClock"
+      },
+      "maxItems": 0
+    }
+  },
+  "$defs": {
+    "customField": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "label",
+        "isRequired",
+        "isActive"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "name": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "isRequired": {
+          "type": "boolean"
+        },
+        "isActive": {
+          "type": "boolean"
+        }
+      }
+    },
+    "fieldValue": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "memberId",
+        "fieldId",
+        "value"
+      ],
+      "properties": {
+        "memberId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "fieldId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "value": {
+          "type": "string"
+        }
+      }
+    },
+    "product": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "description",
+        "priceRials",
+        "isActive",
+        "version"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "name": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "priceRials": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9223372036854775807
+        },
+        "isActive": {
+          "type": "boolean"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9223372036854775807
+        }
+      }
+    },
+    "inventoryEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "productId",
+        "quantityDelta",
+        "reason",
+        "actorId",
+        "occurredAtUtc"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "productId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "quantityDelta": {
+          "type": "integer"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "actorId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "occurredAtUtc": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "(Z|\\+00:00)$"
+        }
+      }
+    },
+    "order": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "memberId",
+        "productId",
+        "quantity",
+        "unitPriceRials",
+        "totalRials",
+        "installmentCount",
+        "occurredAtUtc"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "memberId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "productId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "quantity": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2147483647
+        },
+        "unitPriceRials": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9223372036854775807
+        },
+        "totalRials": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9223372036854775807
+        },
+        "installmentCount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2147483647
+        },
+        "occurredAtUtc": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "(Z|\\+00:00)$"
+        }
+      }
+    },
+    "orderEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "orderId",
+        "kind",
+        "reason",
+        "actorId",
+        "occurredAtUtc"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "orderId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "kind": {
+          "enum": [
+            "Reserved",
+            "Approved",
+            "Rejected",
+            "Cancelled",
+            "Completed"
+          ]
+        },
+        "reason": {
+          "type": "string"
+        },
+        "actorId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "occurredAtUtc": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "(Z|\\+00:00)$"
+        }
+      }
+    },
+    "purchaseInstallment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "orderId",
+        "sequence",
+        "amountRials",
+        "dueDate"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "orderId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "sequence": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2147483647
+        },
+        "amountRials": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9223372036854775807
+        },
+        "dueDate": {
+          "type": "string",
+          "format": "date"
+        }
+      }
+    },
+    "purchaseReceipt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "installmentId",
+        "amountRials",
+        "actorId",
+        "occurredAtUtc"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "installmentId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "amountRials": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9223372036854775807
+        },
+        "actorId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "occurredAtUtc": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "(Z|\\+00:00)$"
+        }
+      }
+    },
+    "securityPreference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "accountId",
+        "twoFactorEnabled",
+        "email",
+        "emailConfirmed"
+      ],
+      "properties": {
+        "accountId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "twoFactorEnabled": {
+          "type": "boolean"
+        },
+        "email": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "emailConfirmed": {
+          "type": "boolean"
+        }
+      }
+    },
+    "exportRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "accountId",
+        "format",
+        "occurredAtUtc"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "accountId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "format": {
+          "enum": [
+            "Json"
+          ]
+        },
+        "occurredAtUtc": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "(Z|\\+00:00)$"
+        }
+      }
+    },
+    "simulationClock": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "effectiveDate",
+        "actorId",
+        "occurredAtUtc"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "effectiveDate": {
+          "type": "string",
+          "format": "date"
+        },
+        "actorId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "occurredAtUtc": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "(Z|\\+00:00)$"
+        }
+      }
+    },
+    "state": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "customFields",
+        "fieldValues",
+        "products",
+        "inventoryEvents",
+        "orders",
+        "orderEvents",
+        "purchaseInstallments",
+        "purchaseReceipts",
+        "securityPreferences",
+        "exportRequests",
+        "simulationClocks"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": 1
+        },
+        "customFields": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/customField"
+          }
+        },
+        "fieldValues": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/fieldValue"
+          }
+        },
+        "products": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/product"
+          }
+        },
+        "inventoryEvents": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/inventoryEvent"
+          }
+        },
+        "orders": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/order"
+          }
+        },
+        "orderEvents": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/orderEvent"
+          }
+        },
+        "purchaseInstallments": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/purchaseInstallment"
+          }
+        },
+        "purchaseReceipts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/purchaseReceipt"
+          }
+        },
+        "securityPreferences": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/securityPreference"
+          }
+        },
+        "exportRequests": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/exportRequest"
+          }
+        },
+        "simulationClocks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/simulationClock"
+          }
+        }
+      }
+    }
+  }
+}

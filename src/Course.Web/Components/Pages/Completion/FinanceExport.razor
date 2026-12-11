@@ -1,0 +1,7 @@
+@page "/admin/financial-activity/export"
+@page "/financial-admin/payroll-export"
+@inject CourseCompletionService Service
+@inject NavigationManager Navigation
+<PageTitle>دریافت گزارش اکسل</PageTitle><h1>دریافت گزارش اکسل</h1>
+@if(url.Length>0){<p><a class="btn btn-primary" href="@url" download="course-report.xlsx">دریافت فایل Excel</a></p><p>خروجی شامل داده‌های ساختگی همین نشست است.</p>}else{<p>سال و ماه یا دسترسی گزارش معتبر نیست.</p>}
+@code{[SupplyParameterFromQuery(Name="year")]public int?Year{get;set;}[SupplyParameterFromQuery(Name="month")]public int?Month{get;set;}private string url="";protected override void OnParametersSet(){var period=Service.CurrentPeriod;var bytes=Navigation.Uri.Contains("payroll-export",StringComparison.Ordinal)?Service.ExportReport(Year??period.Year,Month??period.Month):Service.ExportActivity();url=bytes.Length==0?"":"data:application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;base64,"+Convert.ToBase64String(bytes);}}

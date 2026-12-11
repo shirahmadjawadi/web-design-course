@@ -9,7 +9,7 @@
     @if(news.Count==0){<p class="empty-state" role="status">@L["NoNews"]</p>}else{@foreach(var item in news){<article class="card p-3 mb-2 news-card">@if(item.HasCoverImage){<div class="news-cover-thumbnail-frame"><img class="news-cover news-cover--thumbnail" src="news/@item.Id/cover" alt="@item.Title" loading="lazy"/></div>}<div class="news-card__content"><h3 class="h5">@item.Title</h3><p class="text-break" style="white-space:pre-line">@Excerpt(item.Body)</p><a href="news/@item.Id">@L["Read"]</a></div></article>}<a href="news">@L["AllNews"]</a>}
   </section>
   <section class="col-lg-5" aria-labelledby="current-fund-documents"><h2 id="current-fund-documents" class="h4">@L["Documents"]</h2>
-    @foreach(var kind in kinds){var current=documents.SingleOrDefault(x=>x.Kind==kind.Key);<article class="card p-3 mb-2"><h3 class="h6">@L[kind.Value]</h3>@if(current is null){<p class="mb-0" role="status">@L["Unavailable"]</p>}else{<a href="documents/@kind.Key">@L["DownloadCurrent"]</a>}}</article>}
+    @foreach(var kind in kinds){var current=documents.SingleOrDefault(x=>x.Kind==kind.Key);<article class="card p-3 mb-2"><h3 class="h6">@L[kind.Value]</h3>@if(current is null){<p class="mb-0" role="status">@L["Unavailable"]</p>}else{<a href="documents/@kind.Key">@L["DownloadCurrent"]</a>}</article>}
   </section>
 </div>
 @code{

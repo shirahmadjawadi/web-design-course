@@ -12,3 +12,12 @@ public interface IPublicContentStore
     IReadOnlyList<DocumentVersionView> Documents { get; }
     DocumentDownload? Download(Guid versionId);
 }
+public sealed record DocumentSeed(Guid Id,string Kind,string FileName,byte[] Content,DateTimeOffset UploadedAtUtc,bool IsCurrent);
+public interface ICourseManagedContent : IPublicContentStore
+{
+    void ReplaceNews(NewsView item);
+    void PublishDocument(DocumentSeed item);
+    DocumentSeed? DocumentSeed(Guid id);
+    void PromoteDocument(Guid id);
+    void SetImage(Guid id,byte[]? content,string mime);
+}

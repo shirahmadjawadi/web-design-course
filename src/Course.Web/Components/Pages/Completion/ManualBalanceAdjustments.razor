@@ -1,0 +1,19 @@
+@page "/financial-admin/balance-adjustments"
+@using UniversityLoanFund.Web.Localization
+@inject CourseCompletionService Service
+@inject IStringLocalizer<ManualBalanceAdjustmentResources> L
+<PageTitle>@L["Title"]</PageTitle>
+<main dir="rtl" class="content px-3 px-md-4"><h1>@L["Title"]</h1><p class="alert alert-warning">@L["ImmutableWarning"]</p>
+@if(selected is not null){<section class="card p-3 mt-3"><h2 tabindex="-1" @ref="editorHeading">@selected.PersonnelCode — @selected.FirstName @selected.LastName</h2><div class="mb-2"><label><input type="radio" name="direction" checked="@(direction=="Credit")" @onchange='()=>direction="Credit"'/> @L["Credit"]</label> <label><input type="radio" name="direction" checked="@(direction=="Debit")" @onchange='()=>direction="Debit"'/> @L["Debit"]</label></div><label>@L["Amount"]<InputRialText class="form-control" @bind-Value="amount"/></label><label class="mt-2">@L["Reason"]<textarea class="form-control" maxlength="1000" @bind="reason"></textarea></label><label class="mt-2"><input type="checkbox" @bind="confirmed"/> @L["Confirm"]</label><div><button class="btn btn-primary mt-2" disabled="@(!confirmed||busy)" @onclick="SaveAsync">@L["Submit"]</button></div>@if(message is not null){<p role="status" class="alert alert-info mt-2">@message</p>}</section>}
+<SearchBox Id="balance-search" Label="@L["Search"]" Placeholder="@L["Search"]" ButtonText="@L["SearchButton"]" Value="@search" ValueChanged="v=>search=v" OnSearch="SearchAsync" />
+@if(employees is not null){<PagedList Page="page" HasNext="page*PageSize<employees.TotalCount" OnPrevious="PreviousAsync" OnNext="NextAsync" OnPageSelected="JumpAsync" TotalPages="@Math.Max(1, (employees.TotalCount + PageSize - 1) / PageSize)"><div class="table-responsive"><table class="table"><thead><tr><th>@L["Employee"]</th><th>@L["TotalBalance"]</th><th>@L["AvailableBalance"]</th><th></th></tr></thead><tbody>@foreach(var e in employees.Items){<tr><td>@e.PersonnelCode — @e.FirstName @e.LastName</td><td>@Money(e.TotalBalanceRials)</td><td>@Money(e.AvailableBalanceRials) @(e.IsFrozen?L["Frozen"]:"")</td><td><button class="btn btn-outline-primary" @onclick="()=>SelectAsync(e)">@L["Submit"]</button></td></tr>}</tbody></table></div></PagedList>}
+
+</main>
+@code{
+ private const int PageSize=5;private string search="",reason="",amount="",direction="Credit";private string?message;private int page=1;private bool confirmed,busy;private ElementReference editorHeading;private ManualBalanceEmployeePage?employees;private ManualBalanceEmployeeRow?selected;
+ protected override void OnInitialized()=>Load();private void Load()=>employees=Service.Employees(search,page);
+ private void SearchAsync(){page=1;Load();}private void PreviousAsync(){page=Math.Max(1,page-1);Load();}private void NextAsync(){page++;Load();}private void JumpAsync(int value){page=value;Load();}
+ private void SelectAsync(ManualBalanceEmployeeRow row){selected=row;amount=reason="";confirmed=false;message=null;}
+ private void SaveAsync(){if(selected is null)return;busy=true;try{var result=Service.Adjust(selected.EmployeeId,direction,amount,reason,confirmed);message=result.Message;confirmed=false;if(result.Saved){selected=null;Load();}}finally{busy=false;}}
+ private static string Money(long value)=>$"{value:N0} ریال";
+}

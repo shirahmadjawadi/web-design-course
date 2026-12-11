@@ -5,6 +5,8 @@ using UniversityLoanFund.Application.Shares;
 using UniversityLoanFund.Domain.Contributions;
 using UniversityLoanFund.Domain.Loans;
 using UniversityLoanFund.Domain.Members;
+using UniversityLoanFund.Domain.Completion;
+using UniversityLoanFund.Application.Completion;
 
 namespace UniversityLoanFund.Application.Loans;
 
@@ -18,8 +20,8 @@ public sealed record LoanDisbursementPage(IReadOnlyList<LoanDisbursementCandidat
 public sealed record OperationalLoanView(CourseLoanDisbursement Loan, string MemberName, string Status, long BalanceRials,
     long FrozenRials, long AvailableRials, IReadOnlyList<CourseLoanInstallment> Installments);
 
-public sealed class CourseLoanService(CourseLoanData data, CourseMemberData members, CourseContributionData contributions,
-    CourseAccountService accounts, TimeProvider time)
+public sealed partial class CourseLoanService(CourseLoanData data, CourseMemberData members, CourseContributionData contributions,
+    CourseAccountService accounts, TimeProvider time, CourseDemoData? demo = null)
 {
     public bool CanManage => accounts.IsFundAdmin;
     public bool HasMember => accounts.HasLinkedEmployee;
@@ -34,7 +36,7 @@ public sealed class CourseLoanService(CourseLoanData data, CourseMemberData memb
         {
             var received = contributions.Items.Where(x => x.MemberId == memberId && (contributions.Finalizations.Any(f => f.BatchId == x.BatchId && f.Decisions.Any(d => d.ItemId == x.Id && d.Paid)) || contributions.LatePayments.Any(p => p.ItemId == x.Id))).Sum(x => x.AmountRials);
             var opening = members.OpeningProposals.Where(x => x.MemberId == memberId && members.OpeningDecisions.Any(d => d.ProposalId == x.Id && d.Approved)).Sum(x => x.AmountRials);
-            balance = checked(received + opening);
+            balance = demo is null ? checked(received + opening) : CourseFinance.Balance(members,contributions,memberId,demo);
         }
         catch (OverflowException) { return new(false, 0, 0, "جمع مبالغ از محدودهٔ مجاز ریالی خارج است.", null); }
         var multiplied = balance > long.MaxValue / data.Policy.BalanceMultiplier ? long.MaxValue : balance * data.Policy.BalanceMultiplier;
@@ -113,6 +115,7 @@ public sealed class CourseLoanService(CourseLoanData data, CourseMemberData memb
         if (Detail(id) is not { } detail || detail.Status is not ("PendingReview" or "Approved" or "CancellationRequested")) return Failed("گفت‌وگو در این وضعیت یا برای این حساب مجاز نیست.");
         if (string.IsNullOrWhiteSpace(body) || body.Trim().Length > 1000) return Failed("پیام ۱ تا ۱۰۰۰ نویسه وارد کنید.");
         data.Messages.Add(new(Guid.NewGuid(), id, accounts.Current!.Id, HasMember && detail.Request.MemberId == accounts.Current.EmployeeId ? "Member" : "FundAdmin", body.Trim(), time.GetUtcNow()));
+        if(CanManage) Notify(detail.Request.MemberId,"پیام درخواست وام",body.Trim(),$"employee/loans/{id}");
         return new(true, "پیام نمونه به گفت‌وگو افزوده شد.");
     }
     private bool Allowed(CourseLoanRequest request) => CanManage || HasMember && request.MemberId == accounts.Current!.EmployeeId;
@@ -140,6 +143,7 @@ public sealed class CourseLoanService(CourseLoanData data, CourseMemberData memb
         if (kind is null) return Failed("این اقدام در وضعیت فعلی مجاز نیست.");
         if (kind == "Approved" && (request.InstallmentCount is < 1 or > 120 || request.AmountRials < request.InstallmentCount)) return Failed("مبلغ و تعداد اقساط ثبت‌شده قابل زمان‌بندی نیستند.");
         data.Events.Add(new(Guid.NewGuid(), id, kind, note.Trim(), accounts.Current!.Id, time.GetUtcNow()));
+        Notify(request.MemberId,"نتیجهٔ بررسی وام",StatusText(kind),$"employee/loans/{id}");
         return new(true, "تصمیم به سابقه افزوده شد؛ تأیید درخواست به معنی پرداخت وام نیست.");
     }
     public LoanDisbursementPage AwaitingDisbursement(string? search, int page)
@@ -167,6 +171,7 @@ public sealed class CourseLoanService(CourseLoanData data, CourseMemberData memb
         data.Installments.AddRange(schedule);
         data.Lifecycle.Add(new(Guid.NewGuid(), loanId, request.MemberId, "Disbursed", data.Policy.WaitingMonths, now));
         data.Events.Add(new(Guid.NewGuid(), id, "Disbursed", reference.Trim(), accounts.Current.Id, now));
+        Notify(request.MemberId,"پرداخت وام","برنامهٔ اقساط وام ثبت شد.",$"employee/operational-loans/{loanId}");
         return new(true, "پرداخت نمونه ثبت و وام فعال و برنامهٔ اقساط ساخته شد؛ هیچ انتقال وجه واقعی انجام نشد.");
     }
     public IReadOnlyList<OperationalLoanView> PaidLoans(bool ownOnly = false) => !CanDisburse && !HasMember ? [] : data.Disbursements
@@ -182,9 +187,15 @@ public sealed class CourseLoanService(CourseLoanData data, CourseMemberData memb
         var member = members.Members.Single(x => x.Id == loan.MemberId); var balance = EligibilityFor(member.Id).BalanceRials;
         var active = data.Lifecycle.Where(x => x.LoanId == loan.Id).OrderBy(x => x.OccurredAtUtc).LastOrDefault()?.Kind == "Disbursed";
         var frozen = HasActiveLoan(member.Id) ? balance : 0;
-        return new(loan, $"{member.FirstName} {member.LastName}", active ? "Active" : "Settled", balance, frozen, balance - frozen, data.Installments.Where(x => x.LoanId == loan.Id).OrderBy(x => x.Sequence).ToArray());
+        return new(loan, $"{member.FirstName} {member.LastName}", active ? "Active" : "Settled", balance, frozen, balance - frozen, EffectiveInstallments(loan.Id));
     }
     private bool HasActiveLoan(Guid id) => data.Lifecycle.Where(x => x.MemberId == id).GroupBy(x => x.LoanId).Any(g => g.OrderBy(x => x.OccurredAtUtc).Last().Kind == "Disbursed");
     private Guid? LastEventId(Guid id) => data.Events.LastOrDefault(x => x.RequestId == id)?.Id;
     private static ShareResult Failed(string message) => new(false, message);
+
+    private void Notify(Guid member,string title,string body,string path)
+    {
+        demo?.Notices.Add(new(Guid.NewGuid(),member,title,body,path,time.GetUtcNow()));
+        accounts.RefreshDisplay();
+    }
 }
