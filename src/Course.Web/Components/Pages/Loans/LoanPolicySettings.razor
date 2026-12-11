@@ -1,0 +1,12 @@
+@page "/admin/loan-policy"
+@inject CourseLoanService Loans
+<PageTitle>تنظیمات وام نمونه</PageTitle>
+<h1>تنظیمات وام نمونه</h1><HelpPanel><p>سقف هر عضو، حداقلِ سقف صندوق و حاصل‌ضرب موجودی واجد شرایط در ضریب است. تعداد اقساط طبق فرمول تعیین می‌شود: سقف کامل ۱۲ قسط و مبالغ کمتر، اقساط بیشتری دارند.</p><p>ماه کامل از ابتدای ماه شمسی بعد از عضویت یا تسویه شمارش می‌شود. تغییر تنظیمات، درخواست ثبت‌شدهٔ قبلی را بازنویسی نمی‌کند.</p></HelpPanel>
+<EditForm Model="input" FormName="course-loan-policy" OnSubmit="Save"><div class="employee-form-grid">
+<div><label for="loan-cap">سقف صندوق (ریال)</label><InputText id="loan-cap" class="form-control ltr" @bind-Value="input.Maximum" maxlength="19" /></div>
+<div><label for="loan-multiplier">ضریب موجودی (۱ تا ۱۰)</label><InputNumber id="loan-multiplier" class="form-control" @bind-Value="input.Multiplier" min="1" max="10" /></div>
+<div><label for="loan-membership">سابقهٔ اولین وام (۱ تا ۱۲۰ ماه)</label><InputNumber id="loan-membership" class="form-control" @bind-Value="input.Membership" min="1" max="120" /></div>
+<div><label for="loan-wait">انتظار پس از تسویه (۱ تا ۲۴ ماه)</label><InputNumber id="loan-wait" class="form-control" @bind-Value="input.Waiting" min="1" max="24" /></div>
+</div><button class="btn btn-primary" type="submit">ذخیرهٔ تنظیمات</button></EditForm>
+<StatusMessage Message="@result?.Message" IsError="@(result is {Saved:false})" />
+@code{private Input input=new();private long version;private ShareResult?result;protected override void OnInitialized(){if(Loans.Policy is {} policy){input=new(){Maximum=policy.MaximumRials.ToString(System.Globalization.CultureInfo.InvariantCulture),Multiplier=policy.BalanceMultiplier,Membership=policy.MembershipMonths,Waiting=policy.WaitingMonths};version=policy.Version;}}private void Save(){result=Loans.SavePolicy(version,input.Maximum,input.Multiplier,input.Membership,input.Waiting);if(result.Saved)version=Loans.Policy!.Version;}private sealed class Input{public string Maximum{get;set;}="";public int Multiplier{get;set;}public int Membership{get;set;}public int Waiting{get;set;}}}

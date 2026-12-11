@@ -494,7 +494,9 @@
       "مدیر صندوق"
     ],
     "source": "Components/Pages/LoanPolicySettings.razor",
-    "status": "Planned"
+    "status": "LoanRequestDemoImplemented",
+    "implementedFile": "src/Course.Web/Components/Pages/Loans/LoanPolicySettings.razor",
+    "evidence": "docs/13_LOAN_REQUESTS_DEMO.md; docs/08_VALIDATION.md"
   },
   {
     "name": "EmployeeLoanRequests",
@@ -513,7 +515,9 @@
       "عضو صندوق"
     ],
     "source": "Components/Pages/EmployeeLoanRequests.razor",
-    "status": "Planned"
+    "status": "LoanRequestDemoImplemented",
+    "implementedFile": "src/Course.Web/Components/Pages/Loans/EmployeeLoanRequests.razor",
+    "evidence": "docs/13_LOAN_REQUESTS_DEMO.md; docs/08_VALIDATION.md"
   },
   {
     "name": "EmployeeLoanRequestDetail",
@@ -533,7 +537,9 @@
       "مدیر صندوق"
     ],
     "source": "Components/Pages/EmployeeLoanRequestDetail.razor",
-    "status": "Planned"
+    "status": "LoanRequestDemoImplemented",
+    "implementedFile": "src/Course.Web/Components/Pages/Loans/EmployeeLoanRequestDetail.razor",
+    "evidence": "docs/13_LOAN_REQUESTS_DEMO.md; docs/08_VALIDATION.md"
   },
   {
     "name": "LoanRequestQueue",
@@ -550,7 +556,9 @@
       "مدیر صندوق"
     ],
     "source": "Components/Pages/LoanRequestQueue.razor",
-    "status": "Planned"
+    "status": "ReadOnlyLoanQueue",
+    "implementedFile": "src/Course.Web/Components/Pages/Loans/EmployeeLoanRequests.razor",
+    "evidence": "docs/13_LOAN_REQUESTS_DEMO.md; docs/08_VALIDATION.md"
   },
   {
     "name": "LoanRequestReview",
@@ -570,7 +578,9 @@
       "مدیر صندوق"
     ],
     "source": "Components/Pages/LoanRequestReview.razor",
-    "status": "Planned"
+    "status": "LoanConversationOnly",
+    "implementedFile": "src/Course.Web/Components/Pages/Loans/EmployeeLoanRequestDetail.razor",
+    "evidence": "docs/13_LOAN_REQUESTS_DEMO.md; docs/08_VALIDATION.md"
   },
   {
     "name": "LoanDisbursements",

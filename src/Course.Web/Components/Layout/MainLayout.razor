@@ -24,6 +24,8 @@
             @if (Accounts.HasLinkedEmployee) { <NavLink href="employee/profile">پروندهٔ من</NavLink> }
             @if (Accounts.HasLinkedEmployee) { <NavLink href="employee/monthly-share">سهم ماهانهٔ من</NavLink> }
             @if (Accounts.HasLinkedEmployee) { <NavLink href="employee/contributions">پرداخت‌های سهم من</NavLink> }
+            @if (Accounts.HasLinkedEmployee) { <NavLink href="employee/loans">درخواست وام</NavLink> }
+            @if (Accounts.IsFundAdmin) { <NavLink href="admin/loan-policy">تنظیمات وام</NavLink><NavLink href="admin/loan-requests">گفت‌وگوی درخواست‌های وام</NavLink> }
             @if (Accounts.IsFinancialAdmin) { <NavLink href="financial-admin/monthly-processing">روز پردازش</NavLink><NavLink href="financial-admin/monthly-contributions">پردازش سهم‌ها</NavLink><NavLink href="financial-admin/late-contributions">وصول دیرهنگام</NavLink> }
             @if (Accounts.IsFundAdmin) { <NavLink href="admin/monthly-share-options">مبالغ سهم</NavLink> }
             @if (Accounts.IsFinancialAdmin) { <NavLink href="financial-admin/monthly-share-requests">درخواست تغییر سهم (@Shares.PendingCount)</NavLink> }

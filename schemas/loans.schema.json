@@ -1,0 +1,356 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:loan-fund-course:loans:1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "policy",
+    "policyChanges",
+    "requests",
+    "events",
+    "messages",
+    "lifecycle"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "policy": {
+      "$ref": "#/$defs/policy"
+    },
+    "policyChanges": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/policyChange"
+      },
+      "maxItems": 0
+    },
+    "requests": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/request"
+      },
+      "maxItems": 0
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/event"
+      },
+      "maxItems": 0
+    },
+    "messages": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/message"
+      },
+      "maxItems": 0
+    },
+    "lifecycle": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/lifecycle"
+      },
+      "maxItems": 0
+    }
+  },
+  "$defs": {
+    "policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "maximumRials",
+        "balanceMultiplier",
+        "membershipMonths",
+        "waitingMonths",
+        "version"
+      ],
+      "properties": {
+        "maximumRials": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9223372036854775807
+        },
+        "balanceMultiplier": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10
+        },
+        "membershipMonths": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 120
+        },
+        "waitingMonths": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 24
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "policyChange": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "previous",
+        "next",
+        "actorId",
+        "occurredAtUtc"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "previous": {
+          "$ref": "#/$defs/policy"
+        },
+        "next": {
+          "$ref": "#/$defs/policy"
+        },
+        "actorId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "occurredAtUtc": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "(Z|\\+00:00)$"
+        }
+      }
+    },
+    "request": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "memberId",
+        "amountRials",
+        "ceilingRials",
+        "installmentCount",
+        "explanation",
+        "occurredAtUtc"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "memberId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "amountRials": {
+          "type": "integer",
+          "minimum": 10000000,
+          "maximum": 9223372036854775807
+        },
+        "ceilingRials": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9223372036854775807
+        },
+        "installmentCount": {
+          "type": "integer",
+          "minimum": 12,
+          "maximum": 24
+        },
+        "explanation": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "occurredAtUtc": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "(Z|\\+00:00)$"
+        }
+      }
+    },
+    "event": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "requestId",
+        "kind",
+        "reason",
+        "actorId",
+        "occurredAtUtc"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "requestId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "kind": {
+          "enum": [
+            "Approved",
+            "Rejected",
+            "Withdrawn",
+            "CancellationRequested",
+            "Cancelled",
+            "Disbursed"
+          ]
+        },
+        "reason": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "actorId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "occurredAtUtc": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "(Z|\\+00:00)$"
+        }
+      }
+    },
+    "message": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "requestId",
+        "actorId",
+        "authorKind",
+        "body",
+        "occurredAtUtc"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "requestId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "actorId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "authorKind": {
+          "enum": [
+            "Member",
+            "FundAdmin"
+          ]
+        },
+        "body": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "occurredAtUtc": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "(Z|\\+00:00)$"
+        }
+      }
+    },
+    "lifecycle": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "loanId",
+        "memberId",
+        "kind",
+        "waitingMonths",
+        "occurredAtUtc"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "loanId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "memberId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "kind": {
+          "enum": [
+            "Disbursed",
+            "Settled"
+          ]
+        },
+        "waitingMonths": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 24
+        },
+        "occurredAtUtc": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "(Z|\\+00:00)$"
+        }
+      }
+    },
+    "state": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "policy",
+        "policyChanges",
+        "requests",
+        "events",
+        "messages",
+        "lifecycle"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": 1
+        },
+        "policy": {
+          "$ref": "#/$defs/policy"
+        },
+        "policyChanges": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/policyChange"
+          }
+        },
+        "requests": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/request"
+          }
+        },
+        "events": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/event"
+          }
+        },
+        "messages": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/message"
+          }
+        },
+        "lifecycle": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/lifecycle"
+          }
+        }
+      }
+    }
+  }
+}

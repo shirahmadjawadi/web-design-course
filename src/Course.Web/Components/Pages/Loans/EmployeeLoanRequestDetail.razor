@@ -1,0 +1,22 @@
+@page "/employee/loans/{RequestId:guid}"
+@page "/admin/loan-requests/{RequestId:guid}"
+@inject CourseLoanService Loans
+@inject CourseAccountService Accounts
+@inject NavigationManager Navigation
+<PageTitle>جزئیات درخواست وام نمونه</PageTitle>
+@{var adminPage=Navigation.ToBaseRelativePath(Navigation.Uri).StartsWith("admin/",StringComparison.Ordinal);var detail=Loans.Detail(RequestId,!adminPage);}
+<h1>جزئیات درخواست وام نمونه</h1><p><a href="@(adminPage?"admin/loan-requests":"employee/loans")">بازگشت به فهرست درخواست‌ها</a></p>
+@if(detail is null){<p class="empty-state">درخواست پیدا نشد یا اجازهٔ مشاهده ندارید.</p>}else{
+<dl class="profile-grid"><div><dt>عضو</dt><dd>@detail.MemberName</dd></div><div><dt>مبلغ (ریال)</dt><dd>@detail.Request.AmountRials.ToString("N0")</dd></div><div><dt>سقف هنگام ثبت (ریال)</dt><dd>@detail.Request.CeilingRials.ToString("N0")</dd></div><div><dt>تعداد اقساط هنگام ثبت</dt><dd>@detail.Request.InstallmentCount</dd></div><div><dt>وضعیت</dt><dd>@CourseLoanService.StatusText(detail.Status)</dd></div><div><dt>زمان ثبت</dt><dd>@PersianDateFormatter.FormatTehran(detail.Request.OccurredAtUtc)</dd></div></dl><p class="text-break">@detail.Request.Explanation</p>
+<h2 class="h5">گفت‌وگو</h2>
+@foreach(var item in detail.Messages){<article class="card p-3 mb-2"><strong>@(item.AuthorKind=="FundAdmin"?"مدیر صندوق":"عضو")</strong><small>@PersianDateFormatter.FormatTehran(item.OccurredAtUtc)</small><p class="text-break" style="white-space:pre-wrap">@item.Body</p></article>}
+@if(detail.Status is "PendingReview" or "Approved" or "CancellationRequested"){
+<label for="loan-message">پیام (۱ تا ۱۰۰۰ نویسه)</label><textarea id="loan-message" class="form-control mb-2" maxlength="1000" @bind="body"></textarea><button class="btn btn-primary" @onclick="Post">افزودن پیام نمونه</button>
+}else{<p>گفت‌وگو در این وضعیت بسته است.</p>}
+@if(Accounts.HasLinkedEmployee&&Accounts.Current?.EmployeeId==detail.Request.MemberId&&detail.Status is "PendingReview" or "Approved"){
+<section class="card p-3 mt-4"><h2 class="h5">پس‌گرفتن یا تقاضای لغو</h2><label for="loan-cancel-reason">دلیل (برای لغو پس از تأیید الزامی)</label><textarea id="loan-cancel-reason" class="form-control mb-2" maxlength="1000" @bind="reason"></textarea><button class="btn btn-outline-danger" @onclick="()=>confirming=true">@(detail.Status=="PendingReview"?"پس‌گرفتن درخواست":"درخواست بررسی لغو")</button></section>}
+<h2 class="h5 mt-3">سوابق وضعیت</h2>@foreach(var item in detail.Events){<p>@CourseLoanService.StatusText(item.Kind) — @item.Reason — @PersianDateFormatter.FormatTehran(item.OccurredAtUtc)</p>}
+}
+<StatusMessage Message="@result?.Message" IsError="@(result is {Saved:false})" />
+<ConfirmationDialog Open="confirming" Title="تأیید پس‌گرفتن یا تقاضای لغو" ConfirmText="ثبت اقدام" CancelText="بازگشت" OnConfirm="Cancel" OnClose="()=>confirming=false"><p>سابقهٔ درخواست و گفت‌وگو حفظ خواهد شد.</p></ConfirmationDialog>
+@code{[Parameter]public Guid RequestId{get;set;}private string body="",reason="";private ShareResult?result;private bool confirming;protected override void OnParametersSet(){body=reason="";result=null;confirming=false;}private void Post(){result=Loans.PostMessage(RequestId,body);if(result.Saved)body="";}private void Cancel(){result=Loans.Cancel(RequestId,reason);confirming=false;}}

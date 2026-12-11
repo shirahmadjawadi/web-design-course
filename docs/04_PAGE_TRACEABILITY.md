@@ -31,11 +31,11 @@
 | MonthlyProcessingSettings | /financial-admin/monthly-processing | FR-24 | UC-28 | مدیر مالی | نمایش تعاملی وصول سهم؛ جزئیات در 12_CONTRIBUTIONS_DEMO.md |
 | MonthlyContributionProcessing | /financial-admin/monthly-contributions | FR-25، FR-26 | UC-11 | مدیر مالی | نمایش تعاملی وصول سهم؛ جزئیات در 12_CONTRIBUTIONS_DEMO.md |
 | LateContributions | /financial-admin/late-contributions | FR-26 | UC-11 | مدیر مالی | نمایش تعاملی وصول دیرهنگام؛ جزئیات در 12_CONTRIBUTIONS_DEMO.md |
-| LoanPolicySettings | /admin/loan-policy | FR-27 | UC-29 | مدیر صندوق | برنامه‌ریزی‌شده |
-| EmployeeLoanRequests | /employee/loans | FR-28، FR-29، FR-30 | UC-03 | عضو صندوق | برنامه‌ریزی‌شده |
-| EmployeeLoanRequestDetail | /employee/loans/{RequestId:guid} | FR-31، FR-33 | UC-30، UC-31 | عضو صندوق، مدیر صندوق | برنامه‌ریزی‌شده |
-| LoanRequestQueue | /admin/loan-requests | FR-32 | UC-07 | مدیر صندوق | برنامه‌ریزی‌شده |
-| LoanRequestReview | /admin/loan-requests/{RequestId:guid} | FR-32، FR-33 | UC-07، UC-31 | عضو صندوق، مدیر صندوق | برنامه‌ریزی‌شده |
+| LoanPolicySettings | /admin/loan-policy | FR-27 | UC-29 | مدیر صندوق | نمایش درخواست وام؛ جزئیات در 13_LOAN_REQUESTS_DEMO.md |
+| EmployeeLoanRequests | /employee/loans | FR-28، FR-29، FR-30 | UC-03 | عضو صندوق | نمایش درخواست وام؛ جزئیات در 13_LOAN_REQUESTS_DEMO.md |
+| EmployeeLoanRequestDetail | /employee/loans/{RequestId:guid} | FR-31، FR-33 | UC-30، UC-31 | عضو صندوق، مدیر صندوق | نمایش درخواست وام؛ جزئیات در 13_LOAN_REQUESTS_DEMO.md |
+| LoanRequestQueue | /admin/loan-requests | FR-32 | UC-07 | مدیر صندوق | مشاهده و گفت‌وگو اجرا شد؛ تصمیم مدیر باقی است |
+| LoanRequestReview | /admin/loan-requests/{RequestId:guid} | FR-32، FR-33 | UC-07، UC-31 | عضو صندوق، مدیر صندوق | مشاهده و گفت‌وگو اجرا شد؛ تصمیم مدیر باقی است |
 | LoanDisbursements | /financial-admin/loan-disbursements | FR-34 | UC-10 | مدیر مالی | برنامه‌ریزی‌شده |
 | EmployeeOperationalLoan | /employee/operational-loans/{LoanId:guid} | FR-35، FR-37، FR-52 | UC-02، UC-10، UC-11 | عضو صندوق، مدیر مالی | برنامه‌ریزی‌شده |
 | InstallmentProcessing | /financial-admin/installments | FR-36 | UC-11 | مدیر مالی | برنامه‌ریزی‌شده |
@@ -361,3 +361,7 @@ FR-18 تا FR-23 در جریان JSON اجرا شده‌اند: مبالغ فع�
 ## مرحلهٔ پردازش سهم‌ها
 
 FR-24 تا FR-26 در نمونهٔ JSON اجرا شدند: روز پردازش، قدیمی‌ترین دورهٔ سررسیدشده، تصمیم کامل ردیف‌ها، نهایی‌سازی و وصول دیرهنگام. بخش سهم‌های پرداختیِ FR-52 در صفحهٔ شخصی عضو اجرا شد؛ ماندهٔ کامل، وام و اصلاحات آن نیازمندی هنوز باقی است. شرح صفحه، نقش، اطلاعات، عملیات و محل دسترسی در 12_CONTRIBUTIONS_DEMO.md آمده است.
+
+## مرحلهٔ درخواست وام
+
+تنظیمات FR-27، شرایط و پیش‌نمایش و درخواست FR-28 تا FR-30 و گفت‌وگوی FR-33 با JSON اجرا شدند. پس‌گرفتن درخواست و ثبت تقاضای لغو نیز پیاده شد؛ مسیر تعاملی لغو پس از تأیید با تصمیم مدیر در بخش بعد تکمیل می‌شود. صف مدیر اکنون فقط مشاهده و گفت‌وگو دارد؛ FR-32 هنوز کامل نیست. صفحه‌ها، اطلاعات، عملیات و محل دسترسی در 13_LOAN_REQUESTS_DEMO.md آمده‌اند.

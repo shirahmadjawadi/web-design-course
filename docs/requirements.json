@@ -393,7 +393,7 @@
     "pages": [
       "LoanPolicySettings"
     ],
-    "implementationStatus": "Planned"
+    "implementationStatus": "LoanRequestDemoImplemented"
   },
   {
     "number": 28,
@@ -407,7 +407,7 @@
     "pages": [
       "EmployeeLoanRequests"
     ],
-    "implementationStatus": "Planned"
+    "implementationStatus": "LoanRequestDemoImplemented"
   },
   {
     "number": 29,
@@ -421,7 +421,7 @@
     "pages": [
       "EmployeeLoanRequests"
     ],
-    "implementationStatus": "Planned"
+    "implementationStatus": "LoanRequestDemoImplemented"
   },
   {
     "number": 30,
@@ -435,7 +435,7 @@
     "pages": [
       "EmployeeLoanRequests"
     ],
-    "implementationStatus": "Planned"
+    "implementationStatus": "LoanRequestDemoImplemented"
   },
   {
     "number": 31,
@@ -449,7 +449,7 @@
     "pages": [
       "EmployeeLoanRequestDetail"
     ],
-    "implementationStatus": "Planned"
+    "implementationStatus": "PartialWithdrawalAndCancellationRequest"
   },
   {
     "number": 32,
@@ -464,7 +464,7 @@
       "LoanRequestQueue",
       "LoanRequestReview"
     ],
-    "implementationStatus": "Planned"
+    "implementationStatus": "ReadOnlyQueueAndConversation"
   },
   {
     "number": 33,
@@ -479,7 +479,7 @@
       "EmployeeLoanRequestDetail",
       "LoanRequestReview"
     ],
-    "implementationStatus": "Planned"
+    "implementationStatus": "LoanRequestDemoImplemented"
   },
   {
     "number": 34,

@@ -13,6 +13,8 @@ using UniversityLoanFund.Application.Shares;
 using UniversityLoanFund.Infrastructure.Shares;
 using UniversityLoanFund.Application.Contributions;
 using UniversityLoanFund.Infrastructure.Contributions;
+using UniversityLoanFund.Application.Loans;
+using UniversityLoanFund.Infrastructure.Loans;
 
 var builder = WebApplication.CreateBuilder(args);
 // This course composition deliberately ignores machine/deployment configuration.
@@ -41,6 +43,9 @@ builder.Services.AddScoped<CourseShareService>();
 builder.Services.AddSingleton(provider => new ContributionSeed(JsonCourseContributionData.LoadSeed(Path.Combine(AppContext.BaseDirectory, "Data", "contributions.json"))));
 builder.Services.AddScoped(provider => JsonCourseContributionData.Clone(provider.GetRequiredService<ContributionSeed>().Data));
 builder.Services.AddScoped<CourseContributionService>();
+builder.Services.AddSingleton(provider => new LoanSeed(JsonCourseLoanData.LoadSeed(Path.Combine(AppContext.BaseDirectory, "Data", "loans.json"))));
+builder.Services.AddScoped(provider => JsonCourseLoanData.Clone(provider.GetRequiredService<LoanSeed>().Data));
+builder.Services.AddScoped<CourseLoanService>();
 builder.Services.AddSingleton<ICourseMemberWorkbook, CourseMemberWorkbook>();
 builder.Services.AddAntiforgery(options => options.Cookie.Name = ".LoanFund.Course.Antiforgery");
 
@@ -50,6 +55,7 @@ _ = app.Services.GetRequiredService<UniversityLoanFund.Domain.Accounts.CourseAcc
 _ = app.Services.GetRequiredService<MemberSeed>();
 _ = app.Services.GetRequiredService<ShareSeed>();
 _ = app.Services.GetRequiredService<ContributionSeed>();
+_ = app.Services.GetRequiredService<LoanSeed>();
 app.UseExceptionHandler("/Error");
 app.Use(async (context, next) =>
 {
@@ -85,3 +91,4 @@ public partial class Program;
 internal sealed record MemberSeed(UniversityLoanFund.Domain.Members.CourseMemberData Data);
 internal sealed record ShareSeed(UniversityLoanFund.Domain.Shares.CourseShareData Data);
 internal sealed record ContributionSeed(UniversityLoanFund.Domain.Contributions.CourseContributionData Data);
+internal sealed record LoanSeed(UniversityLoanFund.Domain.Loans.CourseLoanData Data);

@@ -7,6 +7,7 @@
     <RootNamespace>UniversityLoanFund.Web</RootNamespace>
   </PropertyGroup>
   <ItemGroup>
+    <Content Include="../../data/loans.json" Link="Data/loans.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <Content Include="../../data/contributions.json" Link="Data/contributions.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <Content Include="../../data/shares.json" Link="Data/shares.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <Content Include="../../data/public-content.json" Link="Data/public-content.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />

@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "policy": { "maximumRials": 700000000, "balanceMultiplier": 3, "membershipMonths": 6, "waitingMonths": 1, "version": 1 },
+  "policyChanges": [],
+  "requests": [],
+  "events": [],
+  "messages": [],
+  "lifecycle": []
+}
