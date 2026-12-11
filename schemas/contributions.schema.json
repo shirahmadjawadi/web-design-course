@@ -1,0 +1,295 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:loan-fund-course:contributions:1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "processingDay",
+    "settingChanges",
+    "batches",
+    "items",
+    "finalizations",
+    "latePayments"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "processingDay": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 29
+    },
+    "settingChanges": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/settingChange"
+      },
+      "maxItems": 0
+    },
+    "batches": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/batch"
+      },
+      "maxItems": 0
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/item"
+      },
+      "maxItems": 0
+    },
+    "finalizations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/finalization"
+      },
+      "maxItems": 0
+    },
+    "latePayments": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/latePayment"
+      },
+      "maxItems": 0
+    }
+  },
+  "$defs": {
+    "settingChange": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "previousDay",
+        "nextDay",
+        "actorId",
+        "occurredAtUtc"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "previousDay": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 29
+        },
+        "nextDay": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 29
+        },
+        "actorId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "occurredAtUtc": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "(Z|\\+00:00)$"
+        }
+      }
+    },
+    "batch": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "persianYear",
+        "persianMonth",
+        "preparedAtUtc"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "persianYear": {
+          "type": "integer",
+          "minimum": 1300
+        },
+        "persianMonth": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 12
+        },
+        "preparedAtUtc": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "(Z|\\+00:00)$"
+        }
+      }
+    },
+    "item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "batchId",
+        "memberId",
+        "optionId",
+        "amountRials"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "batchId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "memberId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "optionId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "amountRials": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9223372036854775807
+        }
+      }
+    },
+    "finalization": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "batchId",
+        "actorId",
+        "occurredAtUtc",
+        "decisions"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "batchId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "actorId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "occurredAtUtc": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "(Z|\\+00:00)$"
+        },
+        "decisions": {
+          "type": "array",
+          "maxItems": 100,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "itemId",
+              "paid"
+            ],
+            "properties": {
+              "itemId": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "paid": {
+                "type": "boolean"
+              }
+            }
+          }
+        }
+      }
+    },
+    "latePayment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "itemId",
+        "actorId",
+        "occurredAtUtc"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "itemId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "actorId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "occurredAtUtc": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "(Z|\\+00:00)$"
+        }
+      }
+    },
+    "state": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "processingDay",
+        "settingChanges",
+        "batches",
+        "items",
+        "finalizations",
+        "latePayments"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": 1
+        },
+        "processingDay": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 29
+        },
+        "settingChanges": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/settingChange"
+          }
+        },
+        "batches": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/batch"
+          }
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/item"
+          }
+        },
+        "finalizations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/finalization"
+          }
+        },
+        "latePayments": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/latePayment"
+          }
+        }
+      }
+    }
+  }
+}

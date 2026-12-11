@@ -1,0 +1,9 @@
+@page "/employee/contributions"
+@inject CourseContributionService Contributions
+<PageTitle>پرداخت‌های سهم من</PageTitle>
+@{var resultPage=Contributions.OwnHistory(page);}
+<h1>پرداخت‌های سهم من</h1><p>جمع سهم‌های وصول‌شدهٔ نمونه: <strong>@Contributions.OwnReceivedRials.ToString("N0") ریال</strong></p><p>این مبلغ فقط دریافت‌های سهم است؛ موجودی اولیه، وام و اصلاحات مالی در این جمع نیستند. پیش‌نویس‌ها پرداخت محسوب نمی‌شوند.</p>
+@if(resultPage.TotalCount==0){<p class="empty-state">هنوز دوره‌ای برای شما نهایی نشده است.</p>}
+else{<div class="table-responsive"><table class="table"><thead><tr><th>دوره</th><th>مبلغ (ریال)</th><th>وضعیت</th><th>زمان دریافت</th></tr></thead><tbody>@foreach(var item in resultPage.Items){<tr><td>@item.Period</td><td>@item.AmountRials.ToString("N0")</td><td>@CourseContributionService.StatusText(item.Status)</td><td>@(item.ReceivedAtUtc is {} date?PersianDateFormatter.FormatTehran(date):"دریافت نشده")</td></tr>}</tbody></table></div>
+<Pager Page="resultPage.Page" HasNext="@(resultPage.Page*5<resultPage.TotalCount)" TotalPages="@Math.Max(1,(resultPage.TotalCount+4)/5)" OnPrevious="()=>page=resultPage.Page-1" OnNext="()=>page=resultPage.Page+1" />}
+@code{private int page=1;}

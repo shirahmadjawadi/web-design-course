@@ -445,5 +445,45 @@
     "copiedSha256": "e80ed9f01e36399de518c6cc813b5d26052ce5c50791c26f9c019e5405bc41f5",
     "adapted": true,
     "lineEndings": "LF"
+  },
+  {
+    "source": "Components/Pages/MonthlyProcessingSettings.razor",
+    "target": "src/Course.Web/Components/Pages/Contributions/MonthlyProcessingSettings.razor",
+    "sourceSha256": "78eab1c807b9bb963da34afffdb547f28bcf23c2f02c1cbcbe92c5312875beb3",
+    "copiedSha256": "0f0ff335bd5e7b34f36b4b678f33fc35c648844f8c4acbb190ec4e15268af917",
+    "adapted": true,
+    "lineEndings": "LF"
+  },
+  {
+    "source": "Components/Pages/MonthlyContributionProcessing.razor",
+    "target": "src/Course.Web/Components/Pages/Contributions/MonthlyContributionProcessing.razor",
+    "sourceSha256": "48805ca3d4c1d0ac337343bde36fe2e09a0681927090c0788a0b55fb07a716bb",
+    "copiedSha256": "77a4c5bd2dfc8ab7b19d4d4db2abdc0624b2307cc2d3c9c96c5c7949aaee9439",
+    "adapted": true,
+    "lineEndings": "LF"
+  },
+  {
+    "source": "Components/Pages/EmployeeContributions.razor",
+    "target": "src/Course.Web/Components/Pages/Contributions/EmployeeContributions.razor",
+    "sourceSha256": "bd36af219c75522a78d2a4d1b6d47a1c2334ec1d9dfe77ba75ff6ff53f979126",
+    "copiedSha256": "1dca0c973c9a1c6e5b4a4821300be07095407cf2643a46161892b4bc58e8bd6c",
+    "adapted": true,
+    "lineEndings": "LF"
+  },
+  {
+    "source": "Infrastructure/Contributions/MonthlyContributionStore.cs",
+    "target": "src/Course.Web/Application/Contributions/CourseContributionService.cs",
+    "sourceSha256": "3ea9ee9d1175acfe35af350a525100e8afc36e8ac7e226f3931e9edc72d77b95",
+    "copiedSha256": "ca122fd4903c6beaee4fa0253f0c5801575a23e6dab8ced2ffca1b0b48f21946",
+    "adapted": true,
+    "lineEndings": "LF"
+  },
+  {
+    "source": "Application/Contributions/ContributionCalendar.cs",
+    "target": "src/Course.Web/Application/Contributions/CourseContributionService.cs",
+    "sourceSha256": "15dd5388a06efda6629d1cdc6b995c52ff5db78cf7f5e18d127b32d40f5c2fd5",
+    "copiedSha256": "ca122fd4903c6beaee4fa0253f0c5801575a23e6dab8ced2ffca1b0b48f21946",
+    "adapted": true,
+    "lineEndings": "LF"
   }
 ]

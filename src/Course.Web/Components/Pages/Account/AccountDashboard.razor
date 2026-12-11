@@ -16,6 +16,8 @@
         }
     </div>
     <div class="employee-actions mt-4">
+        @if (Accounts.IsFinancialAdmin) { <a class="btn btn-primary" href="financial-admin/monthly-contributions">بررسی دورهٔ سهم‌ها</a> }
+        @if (Accounts.HasLinkedEmployee) { <a class="btn btn-outline-primary" href="employee/contributions">سوابق پرداخت سهم</a> }
         @if (Accounts.CanManageMembers) { <a class="btn btn-primary" href="admin/employees">فهرست و ثبت اعضا</a> }
         @if (Accounts.HasLinkedEmployee) { <a class="btn btn-outline-primary" href="employee/profile">پروندهٔ من</a> }
         @if (Accounts.IsFundAdmin) { <a class="btn btn-outline-primary" href="admin/membership-eligibility">سوابق عضویت</a> }

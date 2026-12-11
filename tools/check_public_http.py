@@ -73,6 +73,8 @@ assert get('/Data/members.json')[0] == 404
 assert get('/data/members.json')[0] == 404
 assert get('/data/shares.json')[0] == 404
 assert get('/Data/shares.json')[0] == 404
+assert get('/data/contributions.json')[0] == 404
+assert get('/Data/contributions.json')[0] == 404
 assert get('/not-an-existing-page')[0] == 404
 assert get('/', 'untrusted.invalid')[0] == 400
 
@@ -90,7 +92,8 @@ protected_paths = ['/super-admin/users', '/super-admin', '/admin', '/financial-a
     '/admin/employees/40000000-0000-0000-0000-000000000004', '/admin/employees/40000000-0000-0000-0000-000000000004/edit',
     '/admin/membership-eligibility', '/financial-admin/opening-balance-proposals', '/employee/monthly-share',
     '/admin/monthly-share-options', '/financial-admin/monthly-share-requests',
-    '/financial-admin/monthly-share-requests/70000000-0000-0000-0000-000000000001']
+    '/financial-admin/monthly-share-requests/70000000-0000-0000-0000-000000000001',
+    '/financial-admin/monthly-processing','/financial-admin/monthly-contributions','/financial-admin/late-contributions','/employee/contributions']
 for path in protected_paths:
     status, _, body = get(path)
     text = html.unescape(body.decode('utf-8'))

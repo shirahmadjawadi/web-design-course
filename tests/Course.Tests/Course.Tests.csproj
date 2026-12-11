@@ -6,6 +6,7 @@
     <IsPackable>false</IsPackable>
   </PropertyGroup>
   <ItemGroup>
+    <Content Include="../../data/contributions.json" Link="Data/contributions.json" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="../../data/shares.json" Link="Data/shares.json" CopyToOutputDirectory="PreserveNewest" />
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.12.0" />
     <PackageReference Include="xunit" Version="2.9.2" />

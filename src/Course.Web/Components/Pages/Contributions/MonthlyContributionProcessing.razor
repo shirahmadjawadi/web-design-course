@@ -1,0 +1,28 @@
+@page "/financial-admin/monthly-contributions"
+@inject CourseContributionService Contributions
+<PageTitle>پردازش ماهانهٔ سهم‌ها</PageTitle>
+<h1>پردازش ماهانهٔ سهم‌ها</h1><HelpPanel><p>قدیمی‌ترین دورهٔ سررسیدشده بررسی می‌شود. بازکردن پیش‌نویس، پرداخت ایجاد نمی‌کند. وضعیت تک‌تک ردیف‌ها را تعیین کنید؛ پس از ثبت نهایی، سوابق قبلی ویرایش نمی‌شوند.</p></HelpPanel>
+<StatusMessage Message="@result?.Message" IsError="@(result is {Saved:false})" />
+@if(review?.BatchId is null){<p class="empty-state">دورهٔ سررسیدشده‌ای وجود ندارد.</p>}
+else{
+<h2 class="h5">دورهٔ @review.Period</h2><p>@review.Items.Count ردیف در کل دوره — وضعیت انتخاب‌شدهٔ ردیف‌های پنهان هنگام جست‌وجو حفظ می‌شود.</p>
+<SearchBox Id="contribution-search" Label="جست‌وجوی عضو" Placeholder="نام یا کد پرسنلی" ButtonText="جست‌وجو" Value="@search" ValueChanged="v=>search=v" OnSearch="()=>page=1" />
+var filtered=Filtered();var current=Math.Clamp(page,1,Math.Max(1,(filtered.Length+4)/5));
+<div class="table-responsive"><table class="table"><thead><tr><th>عضو</th><th>کد پرسنلی</th><th>مبلغ (ریال)</th><th>وضعیت الزامی</th></tr></thead><tbody>
+@foreach(var item in filtered.Skip((current-1)*5).Take(5)){<tr><td>@item.MemberName</td><td><bdi>@item.PersonnelCode</bdi></td><td>@item.AmountRials.ToString("N0")</td><td><select class="form-select" aria-label="@($"وضعیت پرداخت {item.MemberName}")" @bind="decisions[item.Id]"><option value="">انتخاب کنید</option><option value="Paid">پرداخت‌شده</option><option value="Unpaid">پرداخت‌نشده</option></select></td></tr>}
+</tbody></table></div>
+<Pager Page="current" HasNext="@(current*5<filtered.Length)" TotalPages="@Math.Max(1,(filtered.Length+4)/5)" OnPrevious="()=>page=current-1" OnNext="()=>page=current+1" />
+<label class="d-block mb-3"><input type="checkbox" @bind="confirmed" /> همهٔ وضعیت‌های این دوره را بررسی کرده‌ام و ثبت نهایی را تأیید می‌کنم.</label>
+<button class="btn btn-primary" disabled="@(!confirmed||review.Items.Any(x=>decisions.GetValueOrDefault(x.Id,"").Length==0))" @onclick="()=>confirming=true">ثبت نهایی دوره</button>
+}
+<h2 class="h5 mt-4">دوره‌های نهایی‌شده</h2>
+<div class="table-responsive"><table class="table"><thead><tr><th>دوره</th><th>تعداد</th><th>پرداخت‌شده</th><th>پرداخت‌نشده</th><th>جمع پرداخت اولیه (ریال)</th><th>زمان ثبت</th></tr></thead><tbody>@foreach(var batch in Contributions.History()){<tr><td>@batch.Period</td><td>@batch.TotalCount</td><td>@batch.PaidCount</td><td>@(batch.TotalCount-batch.PaidCount)</td><td>@batch.PaidRials.ToString("N0")</td><td>@PersianDateFormatter.FormatTehran(batch.OccurredAtUtc)</td></tr>}</tbody></table></div>
+<p><a href="financial-admin/late-contributions">ثبت وصول دیرهنگام پرداخت‌نشده‌ها</a></p>
+<ConfirmationDialog Open="confirming" Title="ثبت نهایی دورهٔ سهم" ConfirmText="ثبت دورهٔ نمونه" CancelText="بازگشت" OnConfirm="FinalizePeriod" OnClose="()=>confirming=false"><p>وضعیت تمام ردیف‌های دوره ثبت می‌شود. برای رفع خطای مالی باید در مرحلهٔ اصلاحات، رکورد اصلاحی ثبت شود.</p></ConfirmationDialog>
+@code{
+private ContributionReview?review;private readonly Dictionary<Guid,string>decisions=[];private string search="";private int page=1;private bool confirmed,confirming;private ShareResult?result;
+protected override void OnInitialized()=>Load();
+private void Load(){review=Contributions.Prepare();foreach(var row in review.Items)decisions.TryAdd(row.Id,"");}
+private ContributionRow[] Filtered()=>review!.Items.Where(x=>string.IsNullOrWhiteSpace(search)||$"{x.MemberName} {x.PersonnelCode}".Contains(search,StringComparison.OrdinalIgnoreCase)).ToArray();
+private void FinalizePeriod(){if(review?.BatchId is not {} id)return;var states=review.Items.Where(x=>decisions.GetValueOrDefault(x.Id) is "Paid" or "Unpaid").ToDictionary(x=>x.Id,x=>decisions[x.Id]=="Paid");result=Contributions.FinalizeBatch(id,states,confirmed);confirmed=confirming=false;if(result.Saved){decisions.Clear();page=1;}Load();}
+}

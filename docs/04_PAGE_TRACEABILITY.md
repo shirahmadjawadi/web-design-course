@@ -28,8 +28,9 @@
 | EmployeeMonthlyShare | /employee/monthly-share | FR-19، FR-20، FR-23 | UC-04، UC-08، UC-25، UC-27 | عضو صندوق، مدیر صندوق، مدیر کل | نمایش تعاملی سهم؛ جزئیات در 11_SHARES_DEMO.md |
 | MonthlyShareChangeRequests | /financial-admin/monthly-share-requests | FR-21، FR-23 | UC-12 | مدیر مالی | نمایش تعاملی سهم؛ جزئیات در 11_SHARES_DEMO.md |
 | MonthlyShareChangeReview | /financial-admin/monthly-share-requests/{Id:guid} | FR-21 | UC-12 | مدیر مالی | نمایش تعاملی سهم؛ جزئیات در 11_SHARES_DEMO.md |
-| MonthlyProcessingSettings | /financial-admin/monthly-processing | FR-24 | UC-28 | مدیر مالی | برنامه‌ریزی‌شده |
-| MonthlyContributionProcessing | /financial-admin/monthly-contributions | FR-25، FR-26 | UC-11 | مدیر مالی | برنامه‌ریزی‌شده |
+| MonthlyProcessingSettings | /financial-admin/monthly-processing | FR-24 | UC-28 | مدیر مالی | نمایش تعاملی وصول سهم؛ جزئیات در 12_CONTRIBUTIONS_DEMO.md |
+| MonthlyContributionProcessing | /financial-admin/monthly-contributions | FR-25، FR-26 | UC-11 | مدیر مالی | نمایش تعاملی وصول سهم؛ جزئیات در 12_CONTRIBUTIONS_DEMO.md |
+| LateContributions | /financial-admin/late-contributions | FR-26 | UC-11 | مدیر مالی | نمایش تعاملی وصول دیرهنگام؛ جزئیات در 12_CONTRIBUTIONS_DEMO.md |
 | LoanPolicySettings | /admin/loan-policy | FR-27 | UC-29 | مدیر صندوق | برنامه‌ریزی‌شده |
 | EmployeeLoanRequests | /employee/loans | FR-28، FR-29، FR-30 | UC-03 | عضو صندوق | برنامه‌ریزی‌شده |
 | EmployeeLoanRequestDetail | /employee/loans/{RequestId:guid} | FR-31، FR-33 | UC-30، UC-31 | عضو صندوق، مدیر صندوق | برنامه‌ریزی‌شده |
@@ -52,7 +53,7 @@
 | AdminDashboard | /admin | FR-51، FR-59 | UC-40، UC-43 | عضو صندوق، مدیر صندوق، مدیر مالی | فقط خلاصهٔ حساب؛ داده و کارهای مالی باقی است |
 | FinancialAdminDashboard | /financial-admin | FR-51 | UC-40 | عضو صندوق، مدیر صندوق، مدیر مالی | فقط خلاصهٔ حساب؛ داده و کارهای مالی باقی است |
 | EmployeeDashboard | /employee | FR-51 | UC-40 | عضو صندوق، مدیر صندوق، مدیر مالی | فقط خلاصهٔ حساب؛ داده و کارهای مالی باقی است |
-| EmployeeContributions | /employee/contributions | FR-52 | UC-02 | عضو صندوق | برنامه‌ریزی‌شده |
+| EmployeeContributions | /employee/contributions | FR-52 | UC-02 | عضو صندوق | نمایش تعاملی وصول سهم؛ جزئیات در 12_CONTRIBUTIONS_DEMO.md |
 | EmployeeBalanceAdjustments | /employee/balance-adjustments | FR-52 | UC-02 | عضو صندوق | برنامه‌ریزی‌شده |
 | EmployeeFinancialCorrections | /employee/corrections | FR-52 | UC-02 | عضو صندوق | برنامه‌ریزی‌شده |
 | FinancialActivity | /admin/financial-activity | FR-53، FR-55 | UC-09 | مدیر صندوق، مدیر مالی، مدیر کل | برنامه‌ریزی‌شده |
@@ -356,3 +357,7 @@ FR-01، FR-03، FR-05 و FR-06 در جریان ساختگی اجرا شده‌ا
 ## مرحلهٔ سهم ماهانه
 
 FR-18 تا FR-23 در جریان JSON اجرا شده‌اند: مبالغ فعال و پیش‌فرض، انتخاب اولیهٔ عضو فاقد سهم، درخواست و لغو، تصمیم مدیر مالی، تغییر مستند مدیر مجاز و نمایش سوابق و تغییر آینده. کنترل تغییر سهم در EditEmployeeProfile اضافه شده است. پردازش دوره‌ها و وصول سهم (FR-24 تا FR-26) هنوز باقی است. جزئیات صفحه، نقش، اطلاعات و عملیات در 11_SHARES_DEMO.md آمده است.
+
+## مرحلهٔ پردازش سهم‌ها
+
+FR-24 تا FR-26 در نمونهٔ JSON اجرا شدند: روز پردازش، قدیمی‌ترین دورهٔ سررسیدشده، تصمیم کامل ردیف‌ها، نهایی‌سازی و وصول دیرهنگام. بخش سهم‌های پرداختیِ FR-52 در صفحهٔ شخصی عضو اجرا شد؛ ماندهٔ کامل، وام و اصلاحات آن نیازمندی هنوز باقی است. شرح صفحه، نقش، اطلاعات، عملیات و محل دسترسی در 12_CONTRIBUTIONS_DEMO.md آمده است.

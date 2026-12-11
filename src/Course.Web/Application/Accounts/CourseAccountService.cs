@@ -117,6 +117,8 @@ public sealed class CourseAccountService(ICourseAccountStore store, TimeProvider
             "/employee" => HasLinkedEmployee,
             "/employee/profile" => HasLinkedEmployee,
             "/employee/monthly-share" => HasLinkedEmployee,
+            "/employee/contributions" => HasLinkedEmployee,
+            "/financial-admin/monthly-processing" or "/financial-admin/monthly-contributions" or "/financial-admin/late-contributions" => IsFinancialAdmin,
             "/admin/monthly-share-options" => IsFundAdmin,
             "/financial-admin/monthly-share-requests" => IsFinancialAdmin,
             "/admin/employees" or "/admin/employees/new" or "/admin/employees/import" => CanManageMembers,

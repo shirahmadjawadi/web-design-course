@@ -455,7 +455,9 @@
       "مدیر مالی"
     ],
     "source": "Components/Pages/MonthlyProcessingSettings.razor",
-    "status": "Planned"
+    "status": "ContributionDemoImplemented",
+    "implementedFile": "src/Course.Web/Components/Pages/Contributions/MonthlyProcessingSettings.razor",
+    "evidence": "docs/12_CONTRIBUTIONS_DEMO.md; docs/08_VALIDATION.md"
   },
   {
     "name": "MonthlyContributionProcessing",
@@ -473,7 +475,9 @@
       "مدیر مالی"
     ],
     "source": "Components/Pages/MonthlyContributionProcessing.razor",
-    "status": "Planned"
+    "status": "ContributionDemoImplemented",
+    "implementedFile": "src/Course.Web/Components/Pages/Contributions/MonthlyContributionProcessing.razor",
+    "evidence": "docs/12_CONTRIBUTIONS_DEMO.md; docs/08_VALIDATION.md"
   },
   {
     "name": "LoanPolicySettings",
@@ -912,7 +916,9 @@
       "عضو صندوق"
     ],
     "source": "Components/Pages/EmployeeContributions.razor",
-    "status": "Planned"
+    "status": "ContributionDemoImplemented",
+    "implementedFile": "src/Course.Web/Components/Pages/Contributions/EmployeeContributions.razor",
+    "evidence": "docs/12_CONTRIBUTIONS_DEMO.md; docs/08_VALIDATION.md"
   },
   {
     "name": "EmployeeBalanceAdjustments",
@@ -1233,5 +1239,23 @@
     "status": "ShareDemoImplemented",
     "implementedFile": "src/Course.Web/Components/Pages/Shares/MonthlyShareChangeRequests.razor",
     "evidence": "docs/11_SHARES_DEMO.md"
+  },
+  {
+    "name": "LateContributions",
+    "routes": [
+      "/financial-admin/late-contributions"
+    ],
+    "requirements": [
+      "FR-26"
+    ],
+    "useCases": [
+      "UC-11"
+    ],
+    "roles": [
+      "مدیر مالی"
+    ],
+    "status": "ContributionDemoImplemented",
+    "implementedFile": "src/Course.Web/Components/Pages/Contributions/LateContributions.razor",
+    "evidence": "docs/12_CONTRIBUTIONS_DEMO.md"
   }
 ]

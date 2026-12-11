@@ -1,0 +1,12 @@
+@page "/financial-admin/late-contributions"
+@inject CourseContributionService Contributions
+<PageTitle>وصول دیرهنگام سهم‌ها</PageTitle>
+@{var resultPage=Contributions.Unpaid(search,page);}
+<h1>وصول دیرهنگام سهم‌ها</h1><p>فقط ردیف‌های نهایی‌شدهٔ پرداخت‌نشده قابل وصول‌اند. ثبت وصول، رکورد پرداخت‌نشدهٔ اصلی را عوض نمی‌کند و دوباره قابل ثبت نیست.</p>
+<SearchBox Id="late-search" Label="جست‌وجوی عضو" Placeholder="نام یا کد پرسنلی" ButtonText="جست‌وجو" Value="@search" ValueChanged="v=>search=v" OnSearch="()=>page=1" />
+<StatusMessage Message="@message?.Message" IsError="@(message is {Saved:false})" />
+@if(resultPage.TotalCount==0){<p class="empty-state">پرداخت‌نشده‌ای ثبت نشده است.</p>}
+else{<div class="table-responsive"><table class="table"><thead><tr><th>عضو</th><th>دوره</th><th>مبلغ (ریال)</th><th>وضعیت</th><th>عملیات یا زمان وصول</th></tr></thead><tbody>@foreach(var item in resultPage.Items){<tr><td>@item.PersonnelCode — @item.MemberName</td><td>@item.Period</td><td>@item.AmountRials.ToString("N0")</td><td>@CourseContributionService.StatusText(item.Status)</td><td>@if(item.Status=="Unpaid"){<button class="btn btn-outline-primary" @onclick="()=>target=item">ثبت وصول</button>}else if(item.ReceivedAtUtc is {} date){@PersianDateFormatter.FormatTehran(date)}</td></tr>}</tbody></table></div>
+<Pager Page="resultPage.Page" HasNext="@(resultPage.Page*5<resultPage.TotalCount)" TotalPages="@Math.Max(1,(resultPage.TotalCount+4)/5)" OnPrevious="()=>page=resultPage.Page-1" OnNext="()=>page=resultPage.Page+1" />}
+<ConfirmationDialog Open="@(target is not null)" Title="تأیید وصول دیرهنگام" ConfirmText="ثبت وصول نمونه" CancelText="بازگشت" OnConfirm="Receive" OnClose="()=>target=null">@if(target is not null){<p>@target.MemberName — دورهٔ @target.Period — @target.AmountRials.ToString("N0") ریال</p>}</ConfirmationDialog>
+@code{private string search="";private int page=1;private ContributionRow?target;private ShareResult?message;private void Receive(){if(target is not null)message=Contributions.ReceiveLate(target.Id,target.AmountRials);target=null;}}
