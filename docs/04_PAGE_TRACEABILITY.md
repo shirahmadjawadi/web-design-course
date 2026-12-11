@@ -1,4 +1,4 @@
-# ارتباط صفحات با نیازمندی‌ها و موارد کاربرد
+# 04 — ارتباط صفحات با نیازمندی‌ها و موارد کاربرد
 
 این سند مستقل، نقشهٔ طراحی و انتقال است. وجود یک ردیف به معنی پیاده‌سازی یا آزمون آن نیست. بخش عمومی، جریان حساب‌ها و پرونده و ثبت اعضای نمونه منتقل شده‌اند؛ مدیریت محتوا و بخش‌های سهم و مالی هنوز باقی‌اند. این نقشه به‌معنی تکمیل فاز دوم نیست.
 
@@ -6,24 +6,24 @@
 
 | صفحه یا بخش | مسیر طراحی | نیازمندی‌ها | Use Case | نقش‌های مرتبط در تحلیل | وضعیت |
 | --- | --- | --- | --- | --- | --- |
-| Account/Pages/Login | /Account/Login | FR-01 | UC-14 | عضو صندوق، مدیر صندوق، مدیر مالی، مدیر کل | نمونهٔ حساب پیاده شده؛ جزئیات در ACCOUNT_DEMO.md |
-| Layout/NavMenu | جزء مشترک در چیدمان یا پرونده | FR-01، FR-59 | UC-14، UC-43 | عضو صندوق، مدیر صندوق، مدیر مالی، مدیر کل | نمونهٔ حساب پیاده شده؛ جزئیات در ACCOUNT_DEMO.md |
-| Account/Pages/AccessDenied | /Account/AccessDenied | FR-02 | UC-02، UC-09، UC-13، UC-14، UC-21 | عضو صندوق، مدیر صندوق، مدیر مالی، مدیر کل | نمونهٔ حساب پیاده شده؛ جزئیات در ACCOUNT_DEMO.md |
-| AccountAdministration | /super-admin/users | FR-02، FR-03، FR-04، FR-51 | UC-02، UC-09، UC-13، UC-14، UC-15، UC-21، UC-40 | عضو صندوق، مدیر صندوق، مدیر مالی، مدیر کل | نمونهٔ حساب پیاده شده؛ جزئیات در ACCOUNT_DEMO.md |
-| MyEmployeeProfile | /employee/profile | FR-02، FR-15 | UC-02، UC-09، UC-13، UC-14، UC-21 | عضو صندوق، مدیر صندوق، مدیر مالی، مدیر کل | نمایش تعاملی با JSON؛ جزئیات در MEMBERS_DEMO.md |
-| Account/Pages/Manage/AcceptFundDocuments | /Account/Manage/AcceptFundDocuments | FR-05 | UC-16 | عضو صندوق، مدیر صندوق، مدیر مالی، مدیر کل | نمونهٔ حساب پیاده شده؛ جزئیات در ACCOUNT_DEMO.md |
-| Account/Pages/Manage/ChangePassword | /Account/Manage/ChangePassword | FR-06 | UC-17 | عضو صندوق، مدیر صندوق، مدیر مالی، مدیر کل | نمونهٔ حساب پیاده شده؛ جزئیات در ACCOUNT_DEMO.md |
+| Account/Pages/Login | /Account/Login | FR-01 | UC-14 | عضو صندوق، مدیر صندوق، مدیر مالی، مدیر کل | نمونهٔ حساب پیاده شده؛ جزئیات در 09_ACCOUNT_DEMO.md |
+| Layout/NavMenu | جزء مشترک در چیدمان یا پرونده | FR-01، FR-59 | UC-14، UC-43 | عضو صندوق، مدیر صندوق، مدیر مالی، مدیر کل | نمونهٔ حساب پیاده شده؛ جزئیات در 09_ACCOUNT_DEMO.md |
+| Account/Pages/AccessDenied | /Account/AccessDenied | FR-02 | UC-02، UC-09، UC-13، UC-14، UC-21 | عضو صندوق، مدیر صندوق، مدیر مالی، مدیر کل | نمونهٔ حساب پیاده شده؛ جزئیات در 09_ACCOUNT_DEMO.md |
+| AccountAdministration | /super-admin/users | FR-02، FR-03، FR-04، FR-51 | UC-02، UC-09، UC-13، UC-14، UC-15، UC-21، UC-40 | عضو صندوق، مدیر صندوق، مدیر مالی، مدیر کل | نمونهٔ حساب پیاده شده؛ جزئیات در 09_ACCOUNT_DEMO.md |
+| MyEmployeeProfile | /employee/profile | FR-02، FR-15 | UC-02، UC-09، UC-13، UC-14، UC-21 | عضو صندوق، مدیر صندوق، مدیر مالی، مدیر کل | نمایش تعاملی با JSON؛ جزئیات در 10_MEMBERS_DEMO.md |
+| Account/Pages/Manage/AcceptFundDocuments | /Account/Manage/AcceptFundDocuments | FR-05 | UC-16 | عضو صندوق، مدیر صندوق، مدیر مالی، مدیر کل | نمونهٔ حساب پیاده شده؛ جزئیات در 09_ACCOUNT_DEMO.md |
+| Account/Pages/Manage/ChangePassword | /Account/Manage/ChangePassword | FR-06 | UC-17 | عضو صندوق، مدیر صندوق، مدیر مالی، مدیر کل | نمونهٔ حساب پیاده شده؛ جزئیات در 09_ACCOUNT_DEMO.md |
 | Account/Pages/Manage/TwoFactorAuthentication | /Account/Manage/TwoFactorAuthentication | FR-07 | UC-18 | عضو صندوق، مدیر صندوق، مدیر مالی، مدیر کل | برنامه‌ریزی‌شده |
 | Account/Pages/ForgotPassword | /Account/ForgotPassword | FR-08 | UC-19 | عضو صندوق، مدیر صندوق، مدیر مالی، مدیر کل | برنامه‌ریزی‌شده |
 | Account/Pages/Manage/Email | /Account/Manage/Email | FR-08 | UC-19 | عضو صندوق، مدیر صندوق، مدیر مالی، مدیر کل | برنامه‌ریزی‌شده |
-| NewEmployee | /admin/employees/new | FR-09، FR-17، FR-19 | UC-08، UC-23، UC-25 | مدیر صندوق، مدیر کل | نمایش تعاملی با JSON؛ جزئیات در MEMBERS_DEMO.md |
-| Employees | /admin/employees | FR-10 | UC-08 | مدیر صندوق، مدیر کل | نمایش تعاملی با JSON؛ جزئیات در MEMBERS_DEMO.md |
-| EmployeeProfilePage | /admin/employees/{Id:guid} | FR-10، FR-11، FR-16، FR-17 | UC-08، UC-22، UC-23 | مدیر صندوق، مدیر کل | نمایش تعاملی با JSON؛ جزئیات در MEMBERS_DEMO.md |
-| EditEmployeeProfile | /admin/employees/{Id:guid}/edit | FR-11، FR-22 | UC-08، UC-26 | مدیر صندوق، مدیر کل | نمایش تعاملی با JSON؛ جزئیات در MEMBERS_DEMO.md |
+| NewEmployee | /admin/employees/new | FR-09، FR-17، FR-19 | UC-08، UC-23، UC-25 | مدیر صندوق، مدیر کل | نمایش تعاملی با JSON؛ جزئیات در 10_MEMBERS_DEMO.md |
+| Employees | /admin/employees | FR-10 | UC-08 | مدیر صندوق، مدیر کل | نمایش تعاملی با JSON؛ جزئیات در 10_MEMBERS_DEMO.md |
+| EmployeeProfilePage | /admin/employees/{Id:guid} | FR-10، FR-11، FR-16، FR-17 | UC-08، UC-22، UC-23 | مدیر صندوق، مدیر کل | نمایش تعاملی با JSON؛ جزئیات در 10_MEMBERS_DEMO.md |
+| EditEmployeeProfile | /admin/employees/{Id:guid}/edit | FR-11، FR-22 | UC-08، UC-26 | مدیر صندوق، مدیر کل | نمایش تعاملی با JSON؛ جزئیات در 10_MEMBERS_DEMO.md |
 | EmployeeFields | /admin/employee-fields | FR-12 | UC-20 | مدیر صندوق، مدیر کل | برنامه‌ریزی‌شده |
-| EmployeeImport | /admin/employees/import | FR-13، FR-14 | UC-21 | مدیر صندوق، مدیر کل | نمایش تعاملی با JSON؛ جزئیات در MEMBERS_DEMO.md |
-| MembershipEligibilityAdministration | /admin/membership-eligibility | FR-16 | UC-22 | مدیر صندوق | نمایش تعاملی با JSON؛ جزئیات در MEMBERS_DEMO.md |
-| OpeningBalanceProposals | /financial-admin/opening-balance-proposals | FR-17 | UC-23 | مدیر مالی | نمایش تعاملی با JSON؛ جزئیات در MEMBERS_DEMO.md |
+| EmployeeImport | /admin/employees/import | FR-13، FR-14 | UC-21 | مدیر صندوق، مدیر کل | نمایش تعاملی با JSON؛ جزئیات در 10_MEMBERS_DEMO.md |
+| MembershipEligibilityAdministration | /admin/membership-eligibility | FR-16 | UC-22 | مدیر صندوق | نمایش تعاملی با JSON؛ جزئیات در 10_MEMBERS_DEMO.md |
+| OpeningBalanceProposals | /financial-admin/opening-balance-proposals | FR-17 | UC-23 | مدیر مالی | نمایش تعاملی با JSON؛ جزئیات در 10_MEMBERS_DEMO.md |
 | MonthlyShareOptions | /admin/monthly-share-options | FR-18 | UC-24 | مدیر صندوق | برنامه‌ریزی‌شده |
 | EmployeeMonthlyShare | /employee/monthly-share | FR-19، FR-20، FR-23 | UC-04، UC-08، UC-25، UC-27 | عضو صندوق، مدیر صندوق، مدیر کل | برنامه‌ریزی‌شده |
 | MonthlyShareChangeReview | /financial-admin/monthly-share-requests/{Id:guid} | FR-21 | UC-12 | مدیر مالی | برنامه‌ریزی‌شده |
@@ -346,8 +346,8 @@ FR-08 وابسته به فعال‌بودن خدمات ایمیلی است؛ ت�
 
 FR-01، FR-03، FR-05 و FR-06 در جریان ساختگی اجرا شده‌اند. FR-02 در صفحات و عملیات حساب کنترل شده و باید در سایر بخش‌ها نیز تکمیل شود. FR-04 مدیریت حساب موجود را پوشش می‌دهد؛ ساخت حساب عادی همراه پرونده در مرحلهٔ اعضا تکمیل خواهد شد. FR-51 فعلاً خلاصهٔ حساب نقش را دارد؛ داشبورد مالی و کارهای نیازمند رسیدگی هنوز باقی‌اند.
 
-پنل مدیرکل با مسیر /super-admin به خلاصهٔ حساب‌ها دسترسی دارد؛ اختیار اختصاصی مدیر صندوق یا مدیر مالی به آن اضافه نشده است. مستند ACCOUNT_DEMO.md مقصد، داده، عملیات و محل دسترسی صفحه‌های منتقل‌شده را توضیح می‌دهد.
+پنل مدیرکل با مسیر /super-admin به خلاصهٔ حساب‌ها دسترسی دارد؛ اختیار اختصاصی مدیر صندوق یا مدیر مالی به آن اضافه نشده است. مستند 09_ACCOUNT_DEMO.md مقصد، داده، عملیات و محل دسترسی صفحه‌های منتقل‌شده را توضیح می‌دهد.
 
 ## مرحلهٔ اعضا
 
-ثبت عضو و حساب متصل، جست‌وجو و فیلتر و صفحه‌بندی، ویرایش و تاریخچه، پروندهٔ شخصی، الگوی اکسل و پیش‌نمایش قابل اصلاح و تأیید گروهی، شواهد عضویت و تصمیم موجودی اولیه در نمونهٔ JSON اجرا شده‌اند. صفحهٔ `/admin/employees/{Id:guid}` نیز برای مشاهدهٔ پرونده و تاریخچه در دسترس مدیران مجاز است. شرح هدف، داده، عملیات و محل دسترسی هر صفحه در MEMBERS_DEMO.md ثبت شده است. FR-19 فقط تعیین سهم در ثبت عضو را پوشش می‌دهد؛ انتخاب سهم عضو فاقد سهم و FR-22 در مرحلهٔ سهم‌ها باقی‌اند. فیلدهای تکمیلی مطلوب هنوز اجرا نشده‌اند. همهٔ عملیات این مرحله موقتی و مخصوص همان نشست‌اند.
+ثبت عضو و حساب متصل، جست‌وجو و فیلتر و صفحه‌بندی، ویرایش و تاریخچه، پروندهٔ شخصی، الگوی اکسل و پیش‌نمایش قابل اصلاح و تأیید گروهی، شواهد عضویت و تصمیم موجودی اولیه در نمونهٔ JSON اجرا شده‌اند. صفحهٔ `/admin/employees/{Id:guid}` نیز برای مشاهدهٔ پرونده و تاریخچه در دسترس مدیران مجاز است. شرح هدف، داده، عملیات و محل دسترسی هر صفحه در 10_MEMBERS_DEMO.md ثبت شده است. FR-19 فقط تعیین سهم در ثبت عضو را پوشش می‌دهد؛ انتخاب سهم عضو فاقد سهم و FR-22 در مرحلهٔ سهم‌ها باقی‌اند. فیلدهای تکمیلی مطلوب هنوز اجرا نشده‌اند. همهٔ عملیات این مرحله موقتی و مخصوص همان نشست‌اند.
