@@ -12,9 +12,7 @@
       "requiresPasswordChange": true,
       "documentsAcceptedAtUtc": null,
       "initialShareRials": null,
-      "version": 1,
-      "failedAttempts": 0,
-      "lockedUntilUtc": null
+      "version": 1
     },
     {
       "id": "30000000-0000-0000-0000-000000000002",
@@ -26,9 +24,7 @@
       "requiresPasswordChange": true,
       "documentsAcceptedAtUtc": null,
       "initialShareRials": null,
-      "version": 1,
-      "failedAttempts": 0,
-      "lockedUntilUtc": null
+      "version": 1
     },
     {
       "id": "30000000-0000-0000-0000-000000000003",
@@ -40,9 +36,7 @@
       "requiresPasswordChange": true,
       "documentsAcceptedAtUtc": null,
       "initialShareRials": null,
-      "version": 1,
-      "failedAttempts": 0,
-      "lockedUntilUtc": null
+      "version": 1
     },
     {
       "id": "30000000-0000-0000-0000-000000000004",
@@ -54,9 +48,7 @@
       "requiresPasswordChange": true,
       "documentsAcceptedAtUtc": null,
       "initialShareRials": 20000000,
-      "version": 1,
-      "failedAttempts": 0,
-      "lockedUntilUtc": null
+      "version": 1
     },
     {
       "id": "30000000-0000-0000-0000-000000000005",
@@ -68,9 +60,7 @@
       "requiresPasswordChange": true,
       "documentsAcceptedAtUtc": null,
       "initialShareRials": null,
-      "version": 1,
-      "failedAttempts": 0,
-      "lockedUntilUtc": null
+      "version": 1
     },
     {
       "id": "30000000-0000-0000-0000-000000000006",
@@ -82,9 +72,7 @@
       "requiresPasswordChange": true,
       "documentsAcceptedAtUtc": null,
       "initialShareRials": 20000000,
-      "version": 1,
-      "failedAttempts": 0,
-      "lockedUntilUtc": null
+      "version": 1
     }
   ],
   "events": []

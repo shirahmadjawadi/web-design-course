@@ -13,7 +13,7 @@ public static class CourseAccountText
     public static string Message(AccountResult code) => code switch
     {
         AccountResult.Saved => "عملیات انجام شد.",
-        AccountResult.InvalidLogin => "ورود انجام نشد. اطلاعات حساب نمونه را بررسی کنید.",
+        AccountResult.InvalidLogin => "ورود انجام نشد. اطلاعات حساب را بررسی کنید.",
         AccountResult.Forbidden => "اجازهٔ انجام این عملیات را ندارید.",
         AccountResult.InvalidPassword => "رمز واردشده را بررسی کنید. رمز جدید باید ۶ تا ۱۰۰ نویسه، متفاوت از نام کاربری و با تکرار آن یکسان باشد.",
         AccountResult.AcceptanceRequired => "ابتدا پذیرش مقررات را تأیید کنید.",

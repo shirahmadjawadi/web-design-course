@@ -122,13 +122,11 @@ public sealed class CourseAccountTests
     }
 
     [Fact]
-    public void FailureLockoutUsesRealSecurityTimeAndCanExpire()
+    public void RepeatedInvalidLoginsDoNotBlockCorrectCredentials()
     {
-        var (service, _, clock) = World();
+        var (service, _, _) = World();
         var sample = service.Samples[0];
-        for (var i = 0; i < 5; i++) Assert.Equal(AccountResult.InvalidLogin, service.Login(sample.UserName, "wrong"));
-        Assert.Equal(AccountResult.InvalidLogin, service.Login(sample.UserName, sample.UserName));
-        clock.Now = clock.Now.AddMinutes(16);
+        for (var i = 0; i < 8; i++) Assert.Equal(AccountResult.InvalidLogin, service.Login(sample.UserName, "wrong"));
         Assert.Equal(AccountResult.Saved, service.Login(sample.UserName, sample.UserName));
     }
 
@@ -261,16 +259,15 @@ public sealed class CourseAccountTests
     }
 
     [Fact]
-    public void ReactivationClearsFailureCountersWithoutChangingPasswordOrRole()
+    public void ReactivationPreservesPasswordAndRole()
     {
         var (service, store, _) = World();
         var member = service.Samples.First(x => x.Role == CourseRoles.Member && x.IsActive);
-        for (var i = 0; i < 5; i++) service.Login(member.UserName, "wrong");
         Ready(service, CourseRoles.SuperAdmin);
-        Assert.Equal(AccountResult.Saved, service.SetActive(new Dictionary<Guid, long> { [member.Id] = member.Version }, true));
+        Assert.Equal(AccountResult.Saved, service.SetActive(new Dictionary<Guid, long> { [member.Id] = member.Version }, false));
         var current = store.Data.Accounts.Single(x => x.Id == member.Id);
-        Assert.Equal(0, current.FailedAttempts);
-        Assert.Null(current.LockedUntilUtc);
+        Assert.Equal(AccountResult.Saved, service.SetActive(new Dictionary<Guid, long> { [current.Id] = current.Version }, true));
+        Assert.True(current.IsActive);
         Assert.Equal(member.Role, current.Role);
         Assert.True(store.VerifyPassword(member.Id, member.UserName));
     }

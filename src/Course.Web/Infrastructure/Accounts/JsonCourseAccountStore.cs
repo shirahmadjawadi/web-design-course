@@ -58,7 +58,7 @@ public sealed class JsonCourseAccountStore : ICourseAccountStore
                 CourseAccountRules.NormalizeUserName(account.UserName) != account.UserName ||
                 !CourseRoles.IsAssignable(account.Role) && account.Role != CourseRoles.SuperAdmin ||
                 !account.RequiresPasswordChange || account.DocumentsAcceptedAtUtc is not null ||
-                account.Version != 1 || account.FailedAttempts != 0 || account.LockedUntilUtc is not null ||
+                account.Version != 1 ||
                 account.InitialShareRials is <= 0 || account.EmployeeId is null && account.InitialShareRials is not null)
                 throw new InvalidDataException("Invalid initial account seed.");
         }

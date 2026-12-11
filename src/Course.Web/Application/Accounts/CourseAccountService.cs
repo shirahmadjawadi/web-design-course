@@ -14,8 +14,7 @@ public sealed class CourseAccountService(ICourseAccountStore store, TimeProvider
         get
         {
             var value = store.Data.Accounts.SingleOrDefault(x => x.Id == currentId);
-            return value is not null && value.IsActive && value.Version == issuedVersion &&
-                (value.LockedUntilUtc is null || value.LockedUntilUtc <= time.GetUtcNow()) ? value : null;
+            return value is not null && value.IsActive && value.Version == issuedVersion ? value : null;
         }
     }
     public AccountView? Current => CurrentRecord is { } account ? View(account) : null;
@@ -49,25 +48,16 @@ public sealed class CourseAccountService(ICourseAccountStore store, TimeProvider
         currentId = null;
         var normalized = CourseAccountRules.NormalizeUserName(userName);
         var account = store.Data.Accounts.SingleOrDefault(x => x.UserName == normalized);
-        var now = time.GetUtcNow();
-        if (account is null || !account.IsActive || account.LockedUntilUtc > now || string.IsNullOrEmpty(password) || password.Length > 100)
+        if (account is null || !account.IsActive || string.IsNullOrEmpty(password) || password.Length > 100)
         {
             Changed?.Invoke();
             return AccountResult.InvalidLogin;
         }
         if (!store.VerifyPassword(account.Id, password))
         {
-            account.FailedAttempts++;
-            if (account.FailedAttempts >= 5)
-            {
-                account.LockedUntilUtc = now.AddMinutes(15);
-                account.FailedAttempts = 0;
-            }
             Changed?.Invoke();
             return AccountResult.InvalidLogin;
         }
-        account.FailedAttempts = 0;
-        account.LockedUntilUtc = null;
         currentId = account.Id;
         issuedVersion = account.Version;
         Append(account.Id, "SignedIn");
@@ -168,11 +158,10 @@ public sealed class CourseAccountService(ICourseAccountStore store, TimeProvider
         if (target.Version != expectedVersion) return AccountResult.Conflict;
         if (!CourseRoles.IsAssignable(role) || !IsSuperAdmin && role != target.Role) return AccountResult.Forbidden;
         if (role != CourseRoles.Member && store.Data.Accounts.Any(x => x.Id != id && x.Role == role)) return AccountResult.RoleOccupied;
-        if (target.Role == role && target.IsActive == active && (!active || target.FailedAttempts == 0 && target.LockedUntilUtc is null)) return AccountResult.Saved;
+        if (target.Role == role && target.IsActive == active) return AccountResult.Saved;
         var previousRole = target.Role;
         var previousActive = target.IsActive;
         target.Role = role; target.IsActive = active; target.Version++;
-        if (active) { target.FailedAttempts = 0; target.LockedUntilUtc = null; }
         Append(id, "AccountUpdated", previousRole, role, previousActive, active);
         Changed?.Invoke();
         return AccountResult.Saved;
@@ -185,10 +174,9 @@ public sealed class CourseAccountService(ICourseAccountStore store, TimeProvider
         if (targets.Any(x => x!.Version != selected[x.Id])) return AccountResult.Conflict;
         foreach (var target in targets.Cast<CourseAccount>())
         {
-            if (target.IsActive == active && (!active || target.FailedAttempts == 0 && target.LockedUntilUtc is null)) continue;
+            if (target.IsActive == active) continue;
             var previous = target.IsActive;
             target.IsActive = active; target.Version++;
-            if (active) { target.FailedAttempts = 0; target.LockedUntilUtc = null; }
             Append(target.Id, "AccountUpdated", target.Role, target.Role, previous, active);
         }
         Changed?.Invoke();
@@ -204,7 +192,7 @@ public sealed class CourseAccountService(ICourseAccountStore store, TimeProvider
         if (store.Data.Accounts.Any(x => x.Role == role)) return AccountResult.RoleOccupied;
         var account = new CourseAccount { Id = Guid.NewGuid(), EmployeeId = null, DisplayName = displayName.Trim(), UserName = normalized,
             Role = role, IsActive = true, RequiresPasswordChange = true, DocumentsAcceptedAtUtc = null, InitialShareRials = null,
-            Version = 1, FailedAttempts = 0, LockedUntilUtc = null };
+            Version = 1 };
         store.Data.Accounts.Add(account);
         store.SetPassword(account.Id, normalized);
         Append(account.Id, "AccountCreated", nextRole: role, nextActive: true);
@@ -250,7 +238,7 @@ public sealed class CourseAccountService(ICourseAccountStore store, TimeProvider
         if (store.Data.Accounts.Any(x => x.UserName == userName)) return AccountResult.DuplicateUserName;
         var account = new CourseAccount { Id = Guid.NewGuid(), EmployeeId = memberId, DisplayName = displayName, UserName = userName,
             Role = CourseRoles.Member, IsActive = true, RequiresPasswordChange = true, DocumentsAcceptedAtUtc = null,
-            InitialShareRials = initialShareRials, Version = 1, FailedAttempts = 0, LockedUntilUtc = null };
+            InitialShareRials = initialShareRials, Version = 1 };
         store.Data.Accounts.Add(account);
         store.SetPassword(account.Id, userName);
         accountId = account.Id;

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "status": "FrozenAtPhase2",
   "files": {
-    "account-seed.schema.json": "c02b86946a06b40b2813a8790a228a7bfc2e9ac76a0eac2daeefad0a0742cf50",
+    "account-seed.schema.json": "157fc40496a1ba795fa4b565be246572df2e83df0bc9b1c63795bde88c73cce6",
     "completion.schema.json": "eca13b0a755d1a94756c99f4ff91c0a301a791e229e72bb813ba5d06d896f95e",
     "contributions.schema.json": "8e19f3e136c06946af6eb95f90ccd671b96a8046946697715256967d43f59186",
     "extensions.schema.json": "d134197e46ba35e7a8cf7da8f60544be6fca697ddc67a66d1922774debb47d4a",

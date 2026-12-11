@@ -314,7 +314,7 @@
     "source": "Infrastructure/Identity/SimplePasswordPolicy.cs",
     "target": "src/Course.Web/Domain/Accounts/CourseAccounts.cs",
     "sourceSha256": "e7790f22b4e015479bbd756031c95698e2c83757bff617d58331e674c51bb4ec",
-    "copiedSha256": "c8a8e7391f7dc8a5db29d038b506b7a4caa91d9c0166dd7ecc9d4bc31a2051bd",
+    "copiedSha256": "3dc41867f6c128839dd68003ae175c755529ce63d73cbcd550cb955510cc1409",
     "adapted": true,
     "lineEndings": "LF"
   },

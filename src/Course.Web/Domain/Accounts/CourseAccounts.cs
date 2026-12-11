@@ -21,8 +21,6 @@ public sealed class CourseAccount
     public required DateTimeOffset? DocumentsAcceptedAtUtc { get; set; }
     public required long? InitialShareRials { get; init; }
     public required long Version { get; set; }
-    public required int FailedAttempts { get; set; }
-    public required DateTimeOffset? LockedUntilUtc { get; set; }
 }
 
 public sealed class CourseAccountData
