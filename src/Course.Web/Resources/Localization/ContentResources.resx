@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
+  </resheader>
+  <data name="News" xml:space="preserve">
+    <value>اخبار صندوق</value>
+  </data>
+  <data name="LatestNews" xml:space="preserve">
+    <value>تازه‌ترین اخبار صندوق</value>
+  </data>
+  <data name="NoNews" xml:space="preserve">
+    <value>هنوز خبری منتشر نشده است.</value>
+  </data>
+  <data name="AllNews" xml:space="preserve">
+    <value>مشاهده همه اخبار</value>
+  </data>
+  <data name="NewsNotFound" xml:space="preserve">
+    <value>خبر منتشرشده‌ای با این نشانی یافت نشد.</value>
+  </data>
+  <data name="Read" xml:space="preserve">
+    <value>مشاهده خبر</value>
+  </data>
+  <data name="Documents" xml:space="preserve">
+    <value>اسناد رسمی صندوق</value>
+  </data>
+  <data name="Charter" xml:space="preserve">
+    <value>اساسنامه صندوق</value>
+  </data>
+  <data name="Regulations" xml:space="preserve">
+    <value>آیین‌نامه صندوق</value>
+  </data>
+  <data name="Unavailable" xml:space="preserve">
+    <value>نسخه‌ای در دسترس نیست.</value>
+  </data>
+  <data name="DownloadCurrent" xml:space="preserve">
+    <value>دریافت نسخه جاری</value>
+  </data>
+</root>

@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>UniversityLoanFund.Web</AssemblyName>
+    <RootNamespace>UniversityLoanFund.Web</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <Content Include="../../data/public-content.json" Link="Data/public-content.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

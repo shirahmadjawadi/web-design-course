@@ -1,0 +1,62 @@
+@inject Microsoft.Extensions.Localization.IStringLocalizer<UniversityLoanFund.Web.Localization.EmployeeResources> SearchText
+<form class="mb-3 list-search" aria-busy="@busy.ToString().ToLowerInvariant()" @onsubmit="SubmitAsync" @onsubmit:preventDefault>
+    <fieldset class="input-group" disabled="@busy">
+        <label class="visually-hidden" for="@Id">@Label</label>
+        <input id="@Id" name="@Id" type="text" role="searchbox" class="form-control" value="@pendingValue" @oninput="Changed" placeholder="@Placeholder" />
+        @AdditionalFilters
+        @if (!string.IsNullOrEmpty(EffectiveClearText))
+        {
+            <button type="button" class="btn search-clear" aria-label="@EffectiveClearText" title="@EffectiveClearText" disabled="@(busy || string.IsNullOrEmpty(pendingValue))" @onclick="ClearAsync"><span aria-hidden="true">×</span></button>
+        }
+        <button type="submit" class="btn btn-outline-primary">@ButtonText</button>
+    </fieldset>
+</form>
+@code {
+    [Parameter, EditorRequired] public string Id { get; set; } = "";
+    [Parameter] public string? Value { get; set; }
+    [Parameter] public EventCallback<string?> ValueChanged { get; set; }
+    [Parameter] public EventCallback OnSearch { get; set; }
+    [Parameter] public string? ClearText { get; set; }
+    [Parameter] public RenderFragment? AdditionalFilters { get; set; }
+    [Parameter, EditorRequired] public string Label { get; set; } = "";
+    [Parameter, EditorRequired] public string Placeholder { get; set; } = "";
+    [Parameter, EditorRequired] public string ButtonText { get; set; } = "";
+    private bool busy;
+    private string? pendingValue;
+    private string EffectiveClearText => ClearText ?? SearchText["ClearSearchFilters"];
+
+    protected override void OnParametersSet() => pendingValue = Value;
+
+    private Task Changed(ChangeEventArgs e)
+    {
+        pendingValue = e.Value?.ToString();
+        return ValueChanged.InvokeAsync(pendingValue);
+    }
+
+    private async Task ClearAsync()
+    {
+        pendingValue = null;
+        await SubmitAsync();
+    }
+
+    private async Task SubmitAsync()
+    {
+        if (busy)
+        {
+            return;
+        }
+
+        busy = true;
+        try
+        {
+            var trimmed = pendingValue?.Trim();
+            pendingValue = string.IsNullOrEmpty(trimmed) ? null : trimmed;
+            await ValueChanged.InvokeAsync(pendingValue);
+            await OnSearch.InvokeAsync();
+        }
+        finally
+        {
+            busy = false;
+        }
+    }
+}

@@ -1,0 +1,16 @@
+@using UniversityLoanFund.Web.Localization
+@inject IStringLocalizer<HelpResources> L
+
+<details id="@Id" class="help-panel">
+    <summary>
+        <span class="help-panel__show">@(Title ?? L["Help"])</span>
+        <span class="help-panel__hide">@L["CloseHelp"]</span>
+    </summary>
+    <div class="help-panel__content">@ChildContent</div>
+</details>
+
+@code {
+    [Parameter] public string? Id { get; set; }
+    [Parameter] public string? Title { get; set; }
+    [Parameter, EditorRequired] public RenderFragment ChildContent { get; set; } = default!;
+}

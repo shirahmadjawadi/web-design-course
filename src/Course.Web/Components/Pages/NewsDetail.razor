@@ -1,0 +1,8 @@
+@page "/news/{Id:guid}"
+@using Microsoft.Extensions.Localization
+@using UniversityLoanFund.Application.Content
+@using UniversityLoanFund.Web.Localization
+@inject FundContentService Service
+@inject IStringLocalizer<ContentResources> L
+<PageTitle>@(item?.Title??L["News"])</PageTitle><main class="container py-4" dir="rtl">@if(item is null){<h1>@L["News"]</h1><p class="empty-state" role="status">@L["NewsNotFound"]</p>}else{<article><h1>@item.Title</h1>@if(item.HasCoverImage){<figure class="news-cover-detail-frame"><img class="news-cover news-cover--detail" src="news/@item.Id/cover" alt="@item.Title"/></figure>}<p class="text-break" style="white-space:pre-line">@item.Body</p><p class="text-muted">تاریخ انتشار: @PersianDateFormatter.FormatTehran(item.PublishedAtUtc!.Value)</p><a href="news">بازگشت به اخبار</a></article>}</main>
+@code{[Parameter]public Guid Id{get;set;}private NewsView?item;protected override async Task OnParametersSetAsync()=>item=await Service.PublishedNewsAsync(Id);}

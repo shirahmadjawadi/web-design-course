@@ -13,10 +13,10 @@ patterns = {
     'GitHub token': r'\b(?:gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,})',
     'private key': r'-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----',
     'database connection': r'(?i)\b(?:Server|Data Source)\s*=\s*[^;\s]+',
-    'user secrets registration': r'<UserSecretsId>',
+    'user secrets registration': r'<UserSecretsId\s*>',
     'absolute workstation path': r'[A-Za-z]:[\\/](?:users|Users)[\\/]',
 }
-text_suffixes = {'.cs', '.razor', '.json', '.resx', '.js', '.css', '.md', '.py', '.csproj', '.props', '.sln', '.yml', '.yaml'}
+text_suffixes = {'.cs', '.razor', '.json', '.resx', '.js', '.css', '.md', '.txt', '.html', '.svg', '.py', '.csproj', '.props', '.sln', '.yml', '.yaml'}
 findings = []
 count = 0
 for name in sorted(set(filter(None, paths))):

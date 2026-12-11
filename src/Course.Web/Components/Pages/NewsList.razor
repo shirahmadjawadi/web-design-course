@@ -1,0 +1,57 @@
+@page "/news"
+@using UniversityLoanFund.Application.Content
+@inject FundContentService Service
+@inject NavigationManager Navigation
+@inject IStringLocalizer<ContentResources> L
+<PageTitle>@L["News"]</PageTitle>
+<section class="container py-4" aria-labelledby="news-title">
+    <h1 id="news-title">@L["News"]</h1>
+    <HelpPanel Id="news-search-help" Title="راهنمای جست‌وجو"><p>بخشی از عنوان یا متن خبر را بنویسید. با دکمهٔ پاک‌کردن می‌توانید دوباره همهٔ اخبار را ببینید.</p></HelpPanel>
+    <SearchBox Id="news-search" Label="جست‌وجو در اخبار" Placeholder="عنوان یا متن خبر" ButtonText="جست‌وجو" Value="search" ValueChanged="SearchChanged" OnSearch="SearchAsync" />
+    @if (error is not null) { <p class="alert alert-danger" role="alert">@error</p> }
+    <p role="status">تعداد نتیجه: @total</p>
+    @if (items.Count == 0) { <p class="empty-state" role="status">@L["NoNews"]</p> }
+    @foreach (var item in items)
+    {
+        <article class="card p-3 mb-3 news-card">
+            <div class="news-card__content">
+                <h2 class="h4"><a href="news/@item.Id">@item.Title</a></h2>
+                <p class="text-break" style="white-space:pre-line">@item.Body</p>
+                <p class="text-muted">@PersianDateFormatter.FormatTehran(item.PublishedAtUtc!.Value)</p>
+            </div>
+        </article>
+    }
+    <Pager Page="page" TotalPages="totalPages" HasNext="@(page < totalPages)" OnPrevious="PreviousAsync" OnNext="NextAsync" OnPageSelected="GoAsync" />
+</section>
+@code {
+    private const int PageSize = 3;
+    [SupplyParameterFromQuery(Name = "page")] public int RequestedPage { get; set; } = 1;
+    [SupplyParameterFromQuery(Name = "q")] public string? Query { get; set; }
+    private string? search;
+    private string? error;
+    private int page = 1, total, totalPages = 1;
+    private IReadOnlyList<NewsView> items = [];
+    protected override async Task OnParametersSetAsync()
+    {
+        search = Query;
+        if ((search?.Length ?? 0) > 200)
+        {
+            error = "عبارت جست‌وجو باید حداکثر ۲۰۰ نویسه باشد.";
+            items = []; total = 0; page = 1; totalPages = 1;
+            return;
+        }
+        error = null;
+        var result = await Service.PublishedNewsAsync(RequestedPage, PageSize, search);
+        items = result.Items; total = result.TotalCount; page = result.Page;
+        totalPages = Math.Max(1, (total + PageSize - 1) / PageSize);
+    }
+    private Task SearchChanged(string? value) { search = value; return Task.CompletedTask; }
+    private Task SearchAsync() => GoAsync(1);
+    private Task PreviousAsync() => GoAsync(page - 1);
+    private Task NextAsync() => GoAsync(page + 1);
+    private Task GoAsync(int target)
+    {
+        Navigation.NavigateTo($"/news?page={Math.Max(1, target)}&q={Uri.EscapeDataString(search ?? "")}");
+        return Task.CompletedTask;
+    }
+}

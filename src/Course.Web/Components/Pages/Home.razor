@@ -1,0 +1,50 @@
+@page "/"
+
+@using Microsoft.Extensions.Localization
+@using UniversityLoanFund.Web.Localization
+@inject IStringLocalizer<HomeResources> Localizer
+
+<PageTitle>@Localizer["PageTitle"]</PageTitle>
+
+<main class="home-page" dir="rtl">
+    <section class="hero" aria-labelledby="hero-title">
+        <div class="hero__content">
+            <span class="hero__eyebrow">@Localizer["HeroEyebrow"]</span>
+            <h1 id="hero-title">@Localizer["HeroTitle"]</h1>
+            <p>@Localizer["HeroDescription"]</p>
+            <div class="hero__actions">
+                <a class="home-button home-button--primary" href="news">@Localizer["NewsAction"]</a>
+                <a class="home-button home-button--secondary" href="fund-documents/FundRegulations">@Localizer["DocumentsAction"]</a>
+            </div>
+        </div>
+        <div class="hero__mark" aria-hidden="true"><span></span></div>
+    </section>
+
+    <section class="home-section" aria-labelledby="principles-title">
+        <header class="section-heading"><span>@Localizer["PrinciplesEyebrow"]</span><h2 id="principles-title">@Localizer["PrinciplesTitle"]</h2></header>
+        <div class="principles-grid">
+            <article class="principle-card"><span aria-hidden="true">✓</span><h3>@Localizer["NoInterest"]</h3></article>
+            <article class="principle-card"><span aria-hidden="true">✓</span><h3>@Localizer["NoFee"]</h3></article>
+            <article class="principle-card"><span aria-hidden="true">✓</span><h3>@Localizer["NoGuarantor"]</h3></article>
+            <article class="principle-card"><span aria-hidden="true">✓</span><h3>@Localizer["TransparentManagement"]</h3></article>
+        </div>
+    </section>
+
+    <section class="home-section process-section" aria-labelledby="process-title">
+        <header class="section-heading">
+            <span>@Localizer["ProcessEyebrow"]</span><h2 id="process-title">@Localizer["ProcessTitle"]</h2><p>@Localizer["ProcessDescription"]</p>
+        </header>
+        <ol class="process-list">
+            <li><span>۱</span><p>@Localizer["ProcessStepOne"]</p></li>
+            <li><span>۲</span><p>@Localizer["ProcessStepTwo"]</p></li>
+            <li><span>۳</span><p>@Localizer["ProcessStepThree"]</p></li>
+        </ol>
+    </section>
+
+    <section class="home-section"><PublishedFundContent /></section>
+
+    <aside class="privacy-note" aria-labelledby="privacy-title">
+        <span class="privacy-note__icon" aria-hidden="true"></span>
+        <div><h2 id="privacy-title">@Localizer["PrivacyTitle"]</h2><p>@Localizer["PrivacyDescription"]</p></div>
+    </aside>
+</main>

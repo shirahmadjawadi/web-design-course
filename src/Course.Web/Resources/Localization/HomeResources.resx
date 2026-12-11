@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
+  </resheader>
+  <data name="PageTitle" xml:space="preserve">
+    <value>سامانهٔ نمونهٔ صندوق وام</value>
+  </data>
+  <data name="HeroEyebrow" xml:space="preserve">
+    <value>همراه اعضای صندوق</value>
+  </data>
+  <data name="HeroTitle" xml:space="preserve">
+    <value>سامانهٔ نمونهٔ صندوق وام</value>
+  </data>
+  <data name="HeroDescription" xml:space="preserve">
+    <value>پیگیری روشن سهم‌های ماهانه، درخواست وام و اقساط در یک محیط ساده</value>
+  </data>
+  <data name="PrinciplesEyebrow" xml:space="preserve">
+    <value>اصول صندوق</value>
+  </data>
+  <data name="PrinciplesTitle" xml:space="preserve">
+    <value>ساده، حمایتی و شفاف</value>
+  </data>
+  <data name="NoInterest" xml:space="preserve">
+    <value>وام بدون سود</value>
+  </data>
+  <data name="NoFee" xml:space="preserve">
+    <value>بدون کارمزد</value>
+  </data>
+  <data name="NoGuarantor" xml:space="preserve">
+    <value>بدون ضامن</value>
+  </data>
+  <data name="TransparentManagement" xml:space="preserve">
+    <value>مدیریت شفاف درخواست‌ها و اقساط</value>
+  </data>
+  <data name="ProcessEyebrow" xml:space="preserve">
+    <value>نمای کلی فرایند</value>
+  </data>
+  <data name="ProcessTitle" xml:space="preserve">
+    <value>مسیر عضویت و پیگیری</value>
+  </data>
+  <data name="ProcessDescription" xml:space="preserve">
+    <value>عضویت توسط مدیر صندوق، ورود با نام کاربری و پیگیری درخواست‌ها در سامانه.</value>
+  </data>
+  <data name="ProcessStepOne" xml:space="preserve">
+    <value>پروندهٔ عضو توسط مسئول صندوق ثبت می‌شود.</value>
+  </data>
+  <data name="ProcessStepTwo" xml:space="preserve">
+    <value>کاربر با نام کاربری وارد می‌شود و رمز اولیه را تغییر می‌دهد؛ ثبت‌نام دوباره لازم نیست.</value>
+  </data>
+  <data name="ProcessStepThree" xml:space="preserve">
+    <value>درخواست‌ها پس از بررسی مسئولان پیگیری می‌شوند.</value>
+  </data>
+  <data name="PrivacyTitle" xml:space="preserve">
+    <value>نسخهٔ آموزشی</value>
+  </data>
+  <data name="PrivacyDescription" xml:space="preserve">
+    <value>اطلاعات و اسناد نمایش‌داده‌شده، نمونه و ساختگی هستند.</value>
+  </data>
+  <data name="NewsAction" xml:space="preserve">
+    <value>مشاهدهٔ اخبار</value>
+  </data>
+  <data name="DocumentsAction" xml:space="preserve">
+    <value>مطالعهٔ مقررات</value>
+  </data>
+</root>

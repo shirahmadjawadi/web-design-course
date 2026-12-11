@@ -1,0 +1,29 @@
+@using Microsoft.Extensions.Localization
+@using UniversityLoanFund.Web.Localization
+@inject IStringLocalizer<InstallmentResources> L
+<nav class="pager list-pager d-flex flex-wrap gap-2 align-items-center my-3" aria-label="@L["PaginationLabel"]">
+    <button type="button" class="btn btn-outline-secondary history-previous" disabled="@(Busy || Page <= 1)" aria-label="@L["Previous"]" @onclick="OnPrevious">@L["Previous"]</button>
+    <span class="page-position" role="status">@(TotalPages.HasValue ? L["PageOfTotal", Page, Math.Max(1, TotalPages.Value)] : L["Page", Page])</span>
+    <button type="button" class="btn btn-outline-secondary history-next" disabled="@(Busy || !HasNext)" aria-label="@L["Next"]" @onclick="OnNext">@L["Next"]</button>
+    @if (OnPageSelected.HasDelegate)
+    {
+        <label class="d-flex align-items-center gap-2 mb-0">@L["GoToPage"]
+            <input type="number" class="form-control" style="width:6rem" min="1" max="@(TotalPages ?? 1000000)" step="1" inputmode="numeric" aria-label="@L["GoToPage"]" @bind="targetPage" disabled="@Busy" />
+        </label>
+        <button type="button" class="btn btn-outline-primary pagination-go" disabled="@(Busy || targetPage < 1 || targetPage > (TotalPages ?? 1000000))" @onclick="JumpAsync">@L["Go"]</button>
+    }
+</nav>
+@code {
+    [Parameter] public int Page { get; set; }
+    [Parameter] public bool HasNext { get; set; }
+    [Parameter] public int? TotalPages { get; set; }
+    [Parameter] public bool Busy { get; set; }
+    [Parameter] public EventCallback OnPrevious { get; set; }
+    [Parameter] public EventCallback OnNext { get; set; }
+    [Parameter] public EventCallback<int> OnPageSelected { get; set; }
+    private int targetPage = 1;
+    private int previousPage;
+    protected override void OnParametersSet() { if (Page != previousPage) { targetPage = Page; previousPage = Page; } }
+    private Task JumpAsync() => !Busy && targetPage >= 1 && targetPage <= (TotalPages ?? 1000000)
+        ? OnPageSelected.InvokeAsync(targetPage) : Task.CompletedTask;
+}

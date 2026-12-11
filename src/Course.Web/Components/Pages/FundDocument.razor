@@ -1,0 +1,26 @@
+@page "/fund-documents/{Kind}"
+@using UniversityLoanFund.Application.Content
+@using UniversityLoanFund.Domain.Content
+@inject FundContentService Service
+<PageTitle>@title</PageTitle>
+<section class="container py-4">
+    <h1>@title</h1>
+    @if (current is null) { <p role="status">سند جاری در دسترس نیست.</p> }
+    else
+    {
+        <p>این نسخهٔ جاری سند نمونه است.</p>
+        <p>تاریخ انتشار: @PersianDateFormatter.FormatTehran(current.UploadedAtUtc)</p>
+        <a class="btn btn-primary" href="@($"/documents/{Kind}")">دریافت نسخهٔ جاری PDF</a>
+    }
+    <p class="mt-3"><a href="/">بازگشت به خانه</a></p>
+</section>
+@code {
+    [Parameter] public string Kind { get; set; } = "";
+    private string title = "اسناد صندوق";
+    private DocumentVersionView? current;
+    protected override async Task OnParametersSetAsync()
+    {
+        title = Kind switch { OfficialDocumentKind.FundCharter => "اساسنامهٔ نمونه", OfficialDocumentKind.FundRegulations => "مقررات نمونه", _ => "سند نامعتبر" };
+        current = (await Service.CurrentDocumentsAsync()).SingleOrDefault(x => x.Kind == Kind);
+    }
+}

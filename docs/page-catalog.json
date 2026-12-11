@@ -974,7 +974,8 @@
       "مدیر صندوق"
     ],
     "source": "Components/Pages/Home.razor",
-    "status": "Planned"
+    "status": "PublicReadImplemented",
+    "implementedAccess": "Public"
   },
   {
     "name": "NewsList",
@@ -994,7 +995,8 @@
       "مدیر صندوق"
     ],
     "source": "Components/Pages/NewsList.razor",
-    "status": "Planned"
+    "status": "PublicReadImplemented",
+    "implementedAccess": "Public"
   },
   {
     "name": "NewsDetail",
@@ -1014,7 +1016,8 @@
       "مدیر صندوق"
     ],
     "source": "Components/Pages/NewsDetail.razor",
-    "status": "Planned"
+    "status": "PublicReadImplemented",
+    "implementedAccess": "Public"
   },
   {
     "name": "AdminNews",
@@ -1075,7 +1078,8 @@
       "مدیر صندوق"
     ],
     "source": "Components/Pages/FundDocument.razor",
-    "status": "Planned"
+    "status": "PublicReadImplemented",
+    "implementedAccess": "Public"
   },
   {
     "name": "AdminDocuments",

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
+  </resheader>
+  <data name="Previous" xml:space="preserve">
+    <value>صفحه قبل</value>
+  </data>
+  <data name="Next" xml:space="preserve">
+    <value>صفحه بعد</value>
+  </data>
+  <data name="Page" xml:space="preserve">
+    <value>صفحه {0}</value>
+  </data>
+  <data name="PaginationLabel" xml:space="preserve">
+    <value>صفحه‌بندی فهرست</value>
+  </data>
+  <data name="PageOfTotal" xml:space="preserve">
+    <value>صفحه {0} از {1}</value>
+  </data>
+  <data name="GoToPage" xml:space="preserve">
+    <value>رفتن به صفحه</value>
+  </data>
+  <data name="Go" xml:space="preserve">
+    <value>برو</value>
+  </data>
+</root>

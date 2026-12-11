@@ -1,0 +1,57 @@
+using System.Globalization;
+using System.Net;
+using Microsoft.AspNetCore.DataProtection;
+using Microsoft.AspNetCore.DataProtection.KeyManagement;
+using UniversityLoanFund.Application.Content;
+using UniversityLoanFund.Infrastructure.Content;
+using UniversityLoanFund.Web.Components;
+
+var builder = WebApplication.CreateBuilder(args);
+// This course composition deliberately ignores machine/deployment configuration.
+builder.Configuration.Sources.Clear();
+builder.WebHost.UseStaticWebAssets();
+builder.WebHost.ConfigureKestrel(options => options.ListenLocalhost(5296));
+builder.Logging.ClearProviders();
+builder.Logging.AddConsole();
+builder.Services.AddDataProtection().SetApplicationName("LoanFund.Course.PublicDemo");
+builder.Services.Configure<KeyManagementOptions>(options => options.XmlRepository = new CourseKeyRepository());
+builder.Services.AddRazorComponents().AddInteractiveServerComponents();
+builder.Services.AddLocalization(options => options.ResourcesPath = "Resources");
+builder.Services.AddSingleton<IPublicContentStore>(_ => JsonPublicContentStore.Load(
+    Path.Combine(AppContext.BaseDirectory, "Data", "public-content.json")));
+builder.Services.AddScoped<FundContentService>();
+
+var app = builder.Build();
+_ = app.Services.GetRequiredService<IPublicContentStore>();
+app.UseExceptionHandler("/Error");
+app.Use(async (context, next) =>
+{
+    if (context.Connection.RemoteIpAddress is not { } address || !IPAddress.IsLoopback(address) ||
+        context.Request.Host.Host is not ("localhost" or "127.0.0.1" or "[::1]"))
+    {
+        context.Response.StatusCode = StatusCodes.Status400BadRequest;
+        return;
+    }
+    context.Response.Headers["X-Content-Type-Options"] = "nosniff";
+    context.Response.Headers["Referrer-Policy"] = "no-referrer";
+    context.Response.Headers["X-Frame-Options"] = "DENY";
+    context.Response.Headers["Content-Security-Policy"] = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' ws://localhost:5296 ws://127.0.0.1:5296; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'";
+    await next(context);
+});
+var culture = CultureInfo.GetCultureInfo("fa");
+app.UseRequestLocalization(new RequestLocalizationOptions
+{
+    DefaultRequestCulture = new(culture), SupportedCultures = [culture], SupportedUICultures = [culture]
+});
+app.UseStatusCodePagesWithReExecute("/not-found");
+app.UseAntiforgery();
+app.MapStaticAssets();
+app.MapGet("/documents/{kind}", async (string kind, FundContentService service, CancellationToken ct) =>
+{
+    var file = await service.DownloadCurrentAsync(kind, ct);
+    return file is null ? Results.NotFound() : Results.File(file.Content, file.ContentType, file.FileName);
+});
+app.MapRazorComponents<App>().AddInteractiveServerRenderMode();
+app.Run();
+
+public partial class Program;
