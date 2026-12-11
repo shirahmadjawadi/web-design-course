@@ -818,7 +818,7 @@
     "source": "Components/Layout/NavMenu.razor",
     "target": "src/Course.Web/Components/Layout/NavMenu.razor",
     "sourceSha256": "4cdf3922c5765d4abb356f289312529afd95ad22ef82199a0e4e08cf967a2920",
-    "copiedSha256": "fe6291ecf32dd257197919ae6e0af65e8c23e3e304f1533b6d4bcf4f600b289b",
+    "copiedSha256": "514a15555129470259e1ea65f41b4e1cc1e2bf4f1757b8b7de173c9685d0ae4e",
     "adapted": true,
     "lineEndings": "LF"
   },

@@ -46,7 +46,7 @@
 {<div class="nav-item px-3"><NavLink class="nav-link" href="admin/financial-activity">@FinancialCorrectionLocalizer["ActivityTitle"]</NavLink></div>}
         @if (Accounts.IsSuperAdmin)
 {<div class="nav-item px-3"><NavLink class="nav-link" href="super-admin/users">@AccountText["Title"]</NavLink><NavLink class="nav-link" href="admin/employees" Match="NavLinkMatch.All">@EmployeeLocalizer["Employees"]</NavLink><NavLink class="nav-link" href="admin/employees/new">@EmployeeLocalizer["AddIndividual"]</NavLink><NavLink class="nav-link" href="admin/employees/import">@EmployeeLocalizer["AddBulkExcel"]</NavLink></div>}
-        
+
             @if (Accounts.Current is not null)
 {
                 @if (Accounts.IsFundAdmin)
@@ -118,7 +118,7 @@
                     </NavLink>
                 </div>
             }
-        
+
     </nav>
 </div>
 
