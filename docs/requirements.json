@@ -1,0 +1,892 @@
+[
+  {
+    "number": 1,
+    "priority": "ضروری",
+    "description": "سامانه باید ورود و خروج کاربران و شناسایی حساب عضو با نام کاربری را فراهم کند.",
+    "title": "ورود و خروج",
+    "id": "FR-01",
+    "useCases": [
+      "UC-14"
+    ],
+    "pages": [
+      "Account/Pages/Login",
+      "Layout/NavMenu"
+    ],
+    "implementationStatus": "Planned"
+  },
+  {
+    "number": 2,
+    "priority": "ضروری",
+    "description": "سامانه باید دسترسی به اطلاعات و عملیات را بر اساس نقش و مالکیت اطلاعات محدود کند.",
+    "title": "کنترل دسترسی",
+    "id": "FR-02",
+    "useCases": [
+      "UC-02",
+      "UC-09",
+      "UC-13",
+      "UC-14",
+      "UC-21"
+    ],
+    "pages": [
+      "Account/Pages/AccessDenied",
+      "AccountAdministration",
+      "MyEmployeeProfile"
+    ],
+    "implementationStatus": "Planned"
+  },
+  {
+    "number": 3,
+    "priority": "ضروری",
+    "description": "مدیر کل باید بتواند حساب‌های مدیریتی و نقش‌های آن‌ها را مدیریت کند.",
+    "title": "مدیریت مدیران",
+    "id": "FR-03",
+    "useCases": [
+      "UC-13"
+    ],
+    "pages": [
+      "AccountAdministration"
+    ],
+    "implementationStatus": "Planned"
+  },
+  {
+    "number": 4,
+    "priority": "ضروری",
+    "description": "مدیر مجاز باید بتواند حساب عضو را ایجاد، فعال یا غیرفعال و رمز آن را بازنشانی کند.",
+    "title": "مدیریت حساب اعضا",
+    "id": "FR-04",
+    "useCases": [
+      "UC-15"
+    ],
+    "pages": [
+      "AccountAdministration"
+    ],
+    "implementationStatus": "Planned"
+  },
+  {
+    "number": 5,
+    "priority": "ضروری",
+    "description": "سامانه باید پذیرش مقررات صندوق را برای حساب‌های دارای رمز اولیه، پیش از تغییر رمز ثبت کند.",
+    "title": "پذیرش مقررات",
+    "id": "FR-05",
+    "useCases": [
+      "UC-16"
+    ],
+    "pages": [
+      "Account/Pages/Manage/AcceptFundDocuments"
+    ],
+    "implementationStatus": "Planned"
+  },
+  {
+    "number": 6,
+    "priority": "ضروری",
+    "description": "کاربر باید بتواند رمز خود را تغییر دهد و سامانه باید تغییر رمز اولیه را الزامی کند.",
+    "title": "تغییر رمز",
+    "id": "FR-06",
+    "useCases": [
+      "UC-17"
+    ],
+    "pages": [
+      "Account/Pages/Manage/ChangePassword"
+    ],
+    "implementationStatus": "Planned"
+  },
+  {
+    "number": 7,
+    "priority": "مطلوب",
+    "description": "کاربر باید بتواند احراز هویت دومرحله‌ای و کدهای بازیابی حساب را مدیریت کند.",
+    "title": "ورود دومرحله‌ای",
+    "id": "FR-07",
+    "useCases": [
+      "UC-18"
+    ],
+    "pages": [
+      "Account/Pages/Manage/TwoFactorAuthentication"
+    ],
+    "implementationStatus": "Planned"
+  },
+  {
+    "number": 8,
+    "priority": "مطلوب",
+    "description": "در صورت فعال‌سازی سرویس ایمیل، سامانه باید بازیابی رمز و تأیید و تغییر ایمیل را فراهم کند.",
+    "title": "خدمات ایمیلی",
+    "id": "FR-08",
+    "useCases": [
+      "UC-19"
+    ],
+    "pages": [
+      "Account/Pages/ForgotPassword",
+      "Account/Pages/Manage/Email"
+    ],
+    "implementationStatus": "Planned"
+  },
+  {
+    "number": 9,
+    "priority": "ضروری",
+    "description": "مدیر مجاز باید بتواند اطلاعات عضو جدید را همراه با حساب کاربری متصل به پرونده ثبت کند.",
+    "title": "ثبت اعضا",
+    "id": "FR-09",
+    "useCases": [
+      "UC-08"
+    ],
+    "pages": [
+      "NewEmployee"
+    ],
+    "implementationStatus": "Planned"
+  },
+  {
+    "number": 10,
+    "priority": "ضروری",
+    "description": "مدیر مجاز باید بتواند اعضا را جست‌وجو و نتایج را به‌صورت صفحه‌بندی‌شده مشاهده کند.",
+    "title": "فهرست اعضا",
+    "id": "FR-10",
+    "useCases": [
+      "UC-08"
+    ],
+    "pages": [
+      "Employees"
+    ],
+    "implementationStatus": "Planned"
+  },
+  {
+    "number": 11,
+    "priority": "ضروری",
+    "description": "مدیر مجاز باید بتواند اطلاعات اعضا را با اعتبارسنجی و ثبت سابقهٔ تغییرات ویرایش کند.",
+    "title": "ویرایش پرونده",
+    "id": "FR-11",
+    "useCases": [
+      "UC-08"
+    ],
+    "pages": [
+      "EditEmployeeProfile"
+    ],
+    "implementationStatus": "Planned"
+  },
+  {
+    "number": 12,
+    "priority": "مطلوب",
+    "description": "مدیر مجاز باید بتواند فیلدهای تکمیلی پروندهٔ اعضا را تعریف، ویرایش یا غیرفعال کند.",
+    "title": "فیلدهای سفارشی",
+    "id": "FR-12",
+    "useCases": [
+      "UC-20"
+    ],
+    "pages": [
+      "EmployeeFields"
+    ],
+    "implementationStatus": "Planned"
+  },
+  {
+    "number": 13,
+    "priority": "ضروری",
+    "description": "مدیر مجاز باید بتواند با استفاده از فایل الگو، اطلاعات اعضا را به‌صورت گروهی وارد کند.",
+    "title": "ورود از اکسل",
+    "id": "FR-13",
+    "useCases": [
+      "UC-21"
+    ],
+    "pages": [
+      "EmployeeImport"
+    ],
+    "implementationStatus": "Planned"
+  },
+  {
+    "number": 14,
+    "priority": "ضروری",
+    "description": "سامانه باید پیش‌نمایش، نمایش خطاها و اصلاح ردیف‌های اکسل را پیش از تأیید نهایی فراهم کند.",
+    "title": "بررسی فایل ورودی",
+    "id": "FR-14",
+    "useCases": [
+      "UC-21"
+    ],
+    "pages": [
+      "EmployeeImport"
+    ],
+    "implementationStatus": "Planned"
+  },
+  {
+    "number": 15,
+    "priority": "ضروری",
+    "description": "عضو باید بتواند اطلاعات پروندهٔ خودش را مشاهده و نام کاربری خود را ویرایش کند.",
+    "title": "پروندهٔ شخصی",
+    "id": "FR-15",
+    "useCases": [
+      "UC-02"
+    ],
+    "pages": [
+      "MyEmployeeProfile"
+    ],
+    "implementationStatus": "Planned"
+  },
+  {
+    "number": 16,
+    "priority": "ضروری",
+    "description": "مدیر صندوق باید بتواند تاریخ معتبر عضویت و معافیت مجاز از شرط سابقه را با حفظ شواهد ثبت کند.",
+    "title": "سابقهٔ عضویت",
+    "id": "FR-16",
+    "useCases": [
+      "UC-22"
+    ],
+    "pages": [
+      "MembershipEligibilityAdministration"
+    ],
+    "implementationStatus": "Planned"
+  },
+  {
+    "number": 17,
+    "priority": "ضروری",
+    "description": "سامانه باید پیشنهاد موجودی اولیهٔ عضو را ثبت و فقط پس از تأیید مدیر مالی به ماندهٔ او اضافه کند.",
+    "title": "موجودی اولیهٔ عضو",
+    "id": "FR-17",
+    "useCases": [
+      "UC-23"
+    ],
+    "pages": [
+      "OpeningBalanceProposals",
+      "NewEmployee"
+    ],
+    "implementationStatus": "Planned"
+  },
+  {
+    "number": 18,
+    "priority": "ضروری",
+    "description": "مدیر صندوق باید بتواند مبالغ مجاز سهم ماهانه و گزینهٔ پیش‌فرض را مدیریت کند.",
+    "title": "گزینه‌های سهم",
+    "id": "FR-18",
+    "useCases": [
+      "UC-24"
+    ],
+    "pages": [
+      "MonthlyShareOptions"
+    ],
+    "implementationStatus": "Planned"
+  },
+  {
+    "number": 19,
+    "priority": "ضروری",
+    "description": "سامانه باید هنگام ثبت عضو سهم اولیه را تعیین و انتخاب اولیهٔ عضو فاقد سهم را پشتیبانی کند.",
+    "title": "تعیین سهم اولیه",
+    "id": "FR-19",
+    "useCases": [
+      "UC-08",
+      "UC-25"
+    ],
+    "pages": [
+      "NewEmployee",
+      "EmployeeMonthlyShare"
+    ],
+    "implementationStatus": "Planned"
+  },
+  {
+    "number": 20,
+    "priority": "ضروری",
+    "description": "عضو باید بتواند درخواست تغییر سهم ماهانه را ثبت یا پیش از تصمیم نهایی لغو کند.",
+    "title": "درخواست تغییر سهم",
+    "id": "FR-20",
+    "useCases": [
+      "UC-04"
+    ],
+    "pages": [
+      "EmployeeMonthlyShare"
+    ],
+    "implementationStatus": "Planned"
+  },
+  {
+    "number": 21,
+    "priority": "ضروری",
+    "description": "مدیر مالی باید بتواند درخواست تغییر سهم را تأیید یا با ذکر دلیل رد کند.",
+    "title": "بررسی تغییر سهم",
+    "id": "FR-21",
+    "useCases": [
+      "UC-12"
+    ],
+    "pages": [
+      "MonthlyShareChangeReview"
+    ],
+    "implementationStatus": "Planned"
+  },
+  {
+    "number": 22,
+    "priority": "ضروری",
+    "description": "مدیر مجاز باید بتواند سهم عضو را با ثبت دلیل مقداردهی یا تغییر آن را برای ماه بعد برنامه‌ریزی کند.",
+    "title": "تغییر سهم توسط مدیر",
+    "id": "FR-22",
+    "useCases": [
+      "UC-26"
+    ],
+    "pages": [
+      "EditEmployeeProfile"
+    ],
+    "implementationStatus": "Planned"
+  },
+  {
+    "number": 23,
+    "priority": "ضروری",
+    "description": "سامانه باید سهم فعلی، تغییر تأییدشدهٔ آینده و سوابق درخواست‌ها و تصمیم‌ها را نمایش دهد.",
+    "title": "سابقهٔ سهم",
+    "id": "FR-23",
+    "useCases": [
+      "UC-27"
+    ],
+    "pages": [
+      "EmployeeMonthlyShare"
+    ],
+    "implementationStatus": "Planned"
+  },
+  {
+    "number": 24,
+    "priority": "ضروری",
+    "description": "مدیر مالی باید بتواند روز پردازش ماهانهٔ سهم‌ها و اقساط را تعیین کند.",
+    "title": "روز پردازش",
+    "id": "FR-24",
+    "useCases": [
+      "UC-28"
+    ],
+    "pages": [
+      "MonthlyProcessingSettings"
+    ],
+    "implementationStatus": "Planned"
+  },
+  {
+    "number": 25,
+    "priority": "ضروری",
+    "description": "مدیر مالی باید بتواند وضعیت پرداخت یا عدم پرداخت سهم اعضا را به‌ترتیب دوره‌های ماهانه ثبت نهایی کند.",
+    "title": "ثبت سهم ماهانه",
+    "id": "FR-25",
+    "useCases": [
+      "UC-11"
+    ],
+    "pages": [
+      "MonthlyContributionProcessing"
+    ],
+    "implementationStatus": "Planned"
+  },
+  {
+    "number": 26,
+    "priority": "ضروری",
+    "description": "مدیر مالی باید بتواند پرداخت دیرهنگام سهم ثبت‌شده به‌عنوان پرداخت‌نشده را ثبت کند.",
+    "title": "وصول سهم معوق",
+    "id": "FR-26",
+    "useCases": [
+      "UC-11"
+    ],
+    "pages": [
+      "MonthlyContributionProcessing"
+    ],
+    "implementationStatus": "Planned"
+  },
+  {
+    "number": 27,
+    "priority": "ضروری",
+    "description": "مدیر صندوق باید بتواند سقف وام، ضریب موجودی و دوره‌های انتظار دریافت وام را تنظیم کند.",
+    "title": "سیاست‌های وام",
+    "id": "FR-27",
+    "useCases": [
+      "UC-29"
+    ],
+    "pages": [
+      "LoanPolicySettings"
+    ],
+    "implementationStatus": "Planned"
+  },
+  {
+    "number": 28,
+    "priority": "ضروری",
+    "description": "سامانه باید شرایط عضویت، موجودی، وام فعال و دورهٔ انتظار را برای تعیین امکان درخواست بررسی کند.",
+    "title": "بررسی شرایط وام",
+    "id": "FR-28",
+    "useCases": [
+      "UC-03"
+    ],
+    "pages": [
+      "EmployeeLoanRequests"
+    ],
+    "implementationStatus": "Planned"
+  },
+  {
+    "number": 29,
+    "priority": "ضروری",
+    "description": "سامانه باید سقف مجاز، تعداد اقساط و مبلغ اقساط را پیش از ارسال درخواست وام نمایش دهد.",
+    "title": "پیش‌نمایش بازپرداخت",
+    "id": "FR-29",
+    "useCases": [
+      "UC-03"
+    ],
+    "pages": [
+      "EmployeeLoanRequests"
+    ],
+    "implementationStatus": "Planned"
+  },
+  {
+    "number": 30,
+    "priority": "ضروری",
+    "description": "عضو واجد شرایط باید بتواند درخواست وام ثبت و وضعیت و جزئیات آن را پیگیری کند.",
+    "title": "درخواست وام",
+    "id": "FR-30",
+    "useCases": [
+      "UC-03"
+    ],
+    "pages": [
+      "EmployeeLoanRequests"
+    ],
+    "implementationStatus": "Planned"
+  },
+  {
+    "number": 31,
+    "priority": "ضروری",
+    "description": "عضو باید بتواند در وضعیت مجاز درخواست را پس بگیرد یا تقاضای لغو آن را برای بررسی مدیر ارسال کند.",
+    "title": "لغو درخواست وام",
+    "id": "FR-31",
+    "useCases": [
+      "UC-30"
+    ],
+    "pages": [
+      "EmployeeLoanRequestDetail"
+    ],
+    "implementationStatus": "Planned"
+  },
+  {
+    "number": 32,
+    "priority": "ضروری",
+    "description": "مدیر صندوق باید بتواند درخواست‌های وام و لغو آن‌ها را بررسی و تصمیم خود را ثبت کند.",
+    "title": "بررسی درخواست وام",
+    "id": "FR-32",
+    "useCases": [
+      "UC-07"
+    ],
+    "pages": [
+      "LoanRequestQueue",
+      "LoanRequestReview"
+    ],
+    "implementationStatus": "Planned"
+  },
+  {
+    "number": 33,
+    "priority": "ضروری",
+    "description": "عضو و مدیر صندوق باید بتوانند در وضعیت‌های مجاز دربارهٔ درخواست وام پیام مبادله کنند.",
+    "title": "پیام‌های درخواست",
+    "id": "FR-33",
+    "useCases": [
+      "UC-31"
+    ],
+    "pages": [
+      "EmployeeLoanRequestDetail",
+      "LoanRequestReview"
+    ],
+    "implementationStatus": "Planned"
+  },
+  {
+    "number": 34,
+    "priority": "ضروری",
+    "description": "مدیر مالی باید بتواند پرداخت واقعی وام تأییدشده را ثبت کند تا وام فعال و برنامهٔ اقساط ایجاد شود.",
+    "title": "ثبت پرداخت وام",
+    "id": "FR-34",
+    "useCases": [
+      "UC-10"
+    ],
+    "pages": [
+      "LoanDisbursements"
+    ],
+    "implementationStatus": "Planned"
+  },
+  {
+    "number": 35,
+    "priority": "ضروری",
+    "description": "سامانه باید موجودی سهم عضو دارای وام فعال را تا تسویه مسدود و پس از تسویه آزاد کند.",
+    "title": "مسدودی موجودی",
+    "id": "FR-35",
+    "useCases": [
+      "UC-10",
+      "UC-11"
+    ],
+    "pages": [
+      "EmployeeOperationalLoan"
+    ],
+    "implementationStatus": "Planned"
+  },
+  {
+    "number": 36,
+    "priority": "ضروری",
+    "description": "مدیر مالی باید بتواند وضعیت پرداخت اقساط و وصول دیرهنگام آن‌ها را ثبت کند.",
+    "title": "وصول اقساط وام",
+    "id": "FR-36",
+    "useCases": [
+      "UC-11"
+    ],
+    "pages": [
+      "InstallmentProcessing"
+    ],
+    "implementationStatus": "Planned"
+  },
+  {
+    "number": 37,
+    "priority": "ضروری",
+    "description": "سامانه باید ماندهٔ بدهی و اقساط را نمایش دهد و پس از پرداخت کامل، وام را تسویه‌شده اعلام کند.",
+    "title": "مانده و تسویهٔ وام",
+    "id": "FR-37",
+    "useCases": [
+      "UC-02",
+      "UC-11"
+    ],
+    "pages": [
+      "EmployeeOperationalLoan"
+    ],
+    "implementationStatus": "Planned"
+  },
+  {
+    "number": 38,
+    "priority": "ضروری",
+    "description": "مدیر مجاز باید بتواند وام‌های پیش از راه‌اندازی سامانه را با مانده و اقساط باقی‌مانده ثبت کند.",
+    "title": "ثبت وام‌های قدیمی",
+    "id": "FR-38",
+    "useCases": [
+      "UC-32"
+    ],
+    "pages": [
+      "LegacyLoans"
+    ],
+    "implementationStatus": "Planned"
+  },
+  {
+    "number": 39,
+    "priority": "ضروری",
+    "description": "مدیر مجاز باید بتواند مبالغ مجاز اقساط باقی‌ماندهٔ وام قدیمی را با ثبت دلیل و حفظ نسخه‌های قبلی اصلاح کند.",
+    "title": "اصلاح وام قدیمی",
+    "id": "FR-39",
+    "useCases": [
+      "UC-33"
+    ],
+    "pages": [
+      "LegacyLoans"
+    ],
+    "implementationStatus": "Planned"
+  },
+  {
+    "number": 40,
+    "priority": "ضروری",
+    "description": "مدیر مالی باید بتواند افزایش یا کاهش مجاز ماندهٔ عضو را با ثبت دلیل انجام دهد.",
+    "title": "تعدیل ماندهٔ عضو",
+    "id": "FR-40",
+    "useCases": [
+      "UC-34"
+    ],
+    "pages": [
+      "ManualBalanceAdjustments"
+    ],
+    "implementationStatus": "Planned"
+  },
+  {
+    "number": 41,
+    "priority": "ضروری",
+    "description": "مدیر مالی باید بتواند پرداخت‌های اشتباه را با ثبت اصلاحیه و حفظ اصل سوابق اصلاح کند.",
+    "title": "اصلاح پرداخت‌ها",
+    "id": "FR-41",
+    "useCases": [
+      "UC-12"
+    ],
+    "pages": [
+      "FinancialCorrectionCreate",
+      "FinancialCorrectionHistory"
+    ],
+    "implementationStatus": "Planned"
+  },
+  {
+    "number": 42,
+    "priority": "ضروری",
+    "description": "مدیر صندوق باید بتواند موجودی نقدی پیش از شروع سامانه و اصلاحات مستند آن را ثبت کند.",
+    "title": "موجودی نقدی مبنا",
+    "id": "FR-42",
+    "useCases": [
+      "UC-35"
+    ],
+    "pages": [
+      "FundCash"
+    ],
+    "implementationStatus": "Planned"
+  },
+  {
+    "number": 43,
+    "priority": "ضروری",
+    "description": "سامانه باید موجودی نقدی صندوق را از مبلغ مبنا و دریافت‌ها و پرداخت‌های مؤثر محاسبه و نمایش دهد.",
+    "title": "محاسبهٔ نقدینگی",
+    "id": "FR-43",
+    "useCases": [
+      "UC-35"
+    ],
+    "pages": [
+      "FundCash"
+    ],
+    "implementationStatus": "Planned"
+  },
+  {
+    "number": 44,
+    "priority": "مطلوب",
+    "description": "مدیر صندوق باید بتواند مشخصات، تصویر، قیمت، شرایط اقساط و وضعیت فعال‌بودن کالا را مدیریت کند.",
+    "title": "مدیریت کالا",
+    "id": "FR-44",
+    "useCases": [
+      "UC-36"
+    ],
+    "pages": [
+      "ProductAdministration",
+      "ProductEditor"
+    ],
+    "implementationStatus": "Planned"
+  },
+  {
+    "number": 45,
+    "priority": "مطلوب",
+    "description": "مدیر صندوق باید بتواند افزایش یا کاهش موجودی کالا را با دلیل و حفظ سابقه ثبت کند.",
+    "title": "مدیریت موجودی کالا",
+    "id": "FR-45",
+    "useCases": [
+      "UC-37"
+    ],
+    "pages": [
+      "ProductDetails"
+    ],
+    "implementationStatus": "Planned"
+  },
+  {
+    "number": 46,
+    "priority": "مطلوب",
+    "description": "عضو واجد شرایط باید بتواند کالاهای عرضه‌شده را مشاهده و سفارش خود را با تأیید شرایط ثبت کند.",
+    "title": "ثبت سفارش",
+    "id": "FR-46",
+    "useCases": [
+      "UC-05"
+    ],
+    "pages": [
+      "EmployeeProducts"
+    ],
+    "implementationStatus": "Planned"
+  },
+  {
+    "number": 47,
+    "priority": "مطلوب",
+    "description": "سامانه باید موجودی سفارش را رزرو و هنگام رد یا لغو آزاد کند و هنگام تأیید، رزرو را مصرف کند.",
+    "title": "رزرو موجودی",
+    "id": "FR-47",
+    "useCases": [
+      "UC-05",
+      "UC-38"
+    ],
+    "pages": [
+      "ProductOrders"
+    ],
+    "implementationStatus": "Planned"
+  },
+  {
+    "number": 48,
+    "priority": "مطلوب",
+    "description": "مدیر صندوق باید بتواند سفارش را تأیید یا با دلیل رد کند و عضو بتواند سفارش در انتظار را لغو کند.",
+    "title": "بررسی سفارش",
+    "id": "FR-48",
+    "useCases": [
+      "UC-38"
+    ],
+    "pages": [
+      "ProductOrders"
+    ],
+    "implementationStatus": "Planned"
+  },
+  {
+    "number": 49,
+    "priority": "مطلوب",
+    "description": "سامانه باید برای سفارش تأییدشده برنامهٔ اقساط ایجاد و مانده و وضعیت پرداخت آن را نمایش دهد.",
+    "title": "اقساط خرید",
+    "id": "FR-49",
+    "useCases": [
+      "UC-38",
+      "UC-39"
+    ],
+    "pages": [
+      "EmployeeProducts",
+      "PurchaseProcessing"
+    ],
+    "implementationStatus": "Planned"
+  },
+  {
+    "number": 50,
+    "priority": "مطلوب",
+    "description": "مدیر مالی باید بتواند پرداخت، عدم پرداخت، وصول دیرهنگام و اصلاح پرداخت اقساط خرید را ثبت کند.",
+    "title": "وصول اقساط خرید",
+    "id": "FR-50",
+    "useCases": [
+      "UC-39"
+    ],
+    "pages": [
+      "PurchaseProcessing"
+    ],
+    "implementationStatus": "Planned"
+  },
+  {
+    "number": 51,
+    "priority": "ضروری",
+    "description": "سامانه باید خلاصهٔ اطلاعات و کارهای نیازمند رسیدگی را متناسب با نقش کاربر نمایش دهد.",
+    "title": "داشبوردها",
+    "id": "FR-51",
+    "useCases": [
+      "UC-40"
+    ],
+    "pages": [
+      "AdminDashboard",
+      "FinancialAdminDashboard",
+      "EmployeeDashboard",
+      "AccountAdministration"
+    ],
+    "implementationStatus": "Planned"
+  },
+  {
+    "number": 52,
+    "priority": "ضروری",
+    "description": "عضو باید بتواند مانده، سهم‌های پرداختی، وام‌ها، اقساط و تعدیلات و اصلاحات خودش را مشاهده کند.",
+    "title": "سوابق مالی عضو",
+    "id": "FR-52",
+    "useCases": [
+      "UC-02"
+    ],
+    "pages": [
+      "EmployeeContributions",
+      "EmployeeOperationalLoan",
+      "EmployeeBalanceAdjustments",
+      "EmployeeFinancialCorrections"
+    ],
+    "implementationStatus": "Planned"
+  },
+  {
+    "number": 53,
+    "priority": "ضروری",
+    "description": "مدیران مجاز باید بتوانند تاریخچهٔ فعالیت‌های مالی را همراه با مبلغ، زمان، عامل و شرح مشاهده کنند.",
+    "title": "گزارش فعالیت مالی",
+    "id": "FR-53",
+    "useCases": [
+      "UC-09"
+    ],
+    "pages": [
+      "FinancialActivity"
+    ],
+    "implementationStatus": "Planned"
+  },
+  {
+    "number": 54,
+    "priority": "ضروری",
+    "description": "مدیران مجاز باید بتوانند مبالغ برنامه‌ریزی‌شده و وصول‌شدهٔ سهم، وام و خرید را برای ماه انتخابی مشاهده کنند.",
+    "title": "گزارش ماهانه",
+    "id": "FR-54",
+    "useCases": [
+      "UC-09"
+    ],
+    "pages": [
+      "PayrollSummary"
+    ],
+    "implementationStatus": "Planned"
+  },
+  {
+    "number": 55,
+    "priority": "ضروری",
+    "description": "مدیران مجاز باید بتوانند گزارش فعالیت‌های مالی و خلاصهٔ ماهانه را به‌صورت فایل اکسل دریافت کنند.",
+    "title": "خروجی اکسل",
+    "id": "FR-55",
+    "useCases": [
+      "UC-09"
+    ],
+    "pages": [
+      "PayrollSummary",
+      "FinancialActivity"
+    ],
+    "implementationStatus": "Planned"
+  },
+  {
+    "number": 56,
+    "priority": "مطلوب",
+    "description": "مدیر صندوق باید بتواند خبر دارای تصویر را ایجاد، ویرایش و منتشر کند و بازدیدکنندگان اخبار منتشرشده را ببینند.",
+    "title": "مدیریت اخبار",
+    "id": "FR-56",
+    "useCases": [
+      "UC-01",
+      "UC-44"
+    ],
+    "pages": [
+      "Home",
+      "NewsList",
+      "NewsDetail",
+      "AdminNews",
+      "AdminNewsEdit"
+    ],
+    "implementationStatus": "Planned"
+  },
+  {
+    "number": 57,
+    "priority": "ضروری",
+    "description": "مدیر صندوق باید بتواند نسخه‌های اسناد رسمی را منتشر و نگهداری کند و بازدیدکنندگان نسخهٔ جاری را دریافت کنند.",
+    "title": "اسناد رسمی",
+    "id": "FR-57",
+    "useCases": [
+      "UC-01",
+      "UC-41"
+    ],
+    "pages": [
+      "Home",
+      "FundDocument",
+      "AdminDocuments"
+    ],
+    "implementationStatus": "Planned"
+  },
+  {
+    "number": 58,
+    "priority": "ضروری",
+    "description": "سامانه باید تصمیم‌ها و تغییرات مرتبط را به عضو اطلاع دهد و وضعیت خوانده‌شدن اعلان را ثبت کند.",
+    "title": "اعلان‌های اعضا",
+    "id": "FR-58",
+    "useCases": [
+      "UC-42"
+    ],
+    "pages": [
+      "EmployeeNotifications"
+    ],
+    "implementationStatus": "Planned"
+  },
+  {
+    "number": 59,
+    "priority": "ضروری",
+    "description": "سامانه باید تعداد درخواست‌ها و سفارش‌های نیازمند رسیدگی و اعلان‌های خرید تأییدشده را به مدیر مربوط نمایش دهد.",
+    "title": "اعلان‌های مدیریتی",
+    "id": "FR-59",
+    "useCases": [
+      "UC-43"
+    ],
+    "pages": [
+      "AdminDashboard",
+      "Layout/NavMenu"
+    ],
+    "implementationStatus": "Planned"
+  },
+  {
+    "number": 60,
+    "priority": "مطلوب",
+    "description": "کاربر باید بتواند اطلاعات شخصی حساب خود را به‌صورت فایل دریافت کند.",
+    "title": "دریافت اطلاعات شخصی",
+    "id": "FR-60",
+    "useCases": [
+      "UC-45"
+    ],
+    "pages": [
+      "Account/Pages/Manage/PersonalData"
+    ],
+    "implementationStatus": "Planned"
+  },
+  {
+    "number": 61,
+    "priority": "مطلوب",
+    "description": "سامانه باید در محیط آزمایشی توسعه، امکان پیش‌برد کنترل‌شدهٔ زمان را برای مدیر کل فراهم کند.",
+    "title": "آزمایش مالی",
+    "id": "FR-61",
+    "useCases": [
+      "UC-46"
+    ],
+    "pages": [
+      "FinancialSandbox"
+    ],
+    "implementationStatus": "Planned"
+  }
+]

@@ -1,0 +1,1154 @@
+[
+  {
+    "name": "Account/Pages/Login",
+    "routes": [
+      "/Account/Login"
+    ],
+    "requirements": [
+      "FR-01"
+    ],
+    "useCases": [
+      "UC-14"
+    ],
+    "roles": [
+      "عضو صندوق",
+      "مدیر صندوق",
+      "مدیر مالی",
+      "مدیر کل"
+    ],
+    "source": "Components/Account/Pages/Login.razor",
+    "status": "Planned"
+  },
+  {
+    "name": "Layout/NavMenu",
+    "routes": [
+      "جزء مشترک در چیدمان یا پرونده"
+    ],
+    "requirements": [
+      "FR-01",
+      "FR-59"
+    ],
+    "useCases": [
+      "UC-14",
+      "UC-43"
+    ],
+    "roles": [
+      "عضو صندوق",
+      "مدیر صندوق",
+      "مدیر مالی",
+      "مدیر کل"
+    ],
+    "source": "Components/Layout/NavMenu.razor",
+    "status": "Planned"
+  },
+  {
+    "name": "Account/Pages/AccessDenied",
+    "routes": [
+      "/Account/AccessDenied"
+    ],
+    "requirements": [
+      "FR-02"
+    ],
+    "useCases": [
+      "UC-02",
+      "UC-09",
+      "UC-13",
+      "UC-14",
+      "UC-21"
+    ],
+    "roles": [
+      "عضو صندوق",
+      "مدیر صندوق",
+      "مدیر مالی",
+      "مدیر کل"
+    ],
+    "source": "Components/Account/Pages/AccessDenied.razor",
+    "status": "Planned"
+  },
+  {
+    "name": "AccountAdministration",
+    "routes": [
+      "/super-admin/users"
+    ],
+    "requirements": [
+      "FR-02",
+      "FR-03",
+      "FR-04",
+      "FR-51"
+    ],
+    "useCases": [
+      "UC-02",
+      "UC-09",
+      "UC-13",
+      "UC-14",
+      "UC-15",
+      "UC-21",
+      "UC-40"
+    ],
+    "roles": [
+      "عضو صندوق",
+      "مدیر صندوق",
+      "مدیر مالی",
+      "مدیر کل"
+    ],
+    "source": "Components/Pages/AccountAdministration.razor",
+    "status": "Planned"
+  },
+  {
+    "name": "MyEmployeeProfile",
+    "routes": [
+      "/employee/profile"
+    ],
+    "requirements": [
+      "FR-02",
+      "FR-15"
+    ],
+    "useCases": [
+      "UC-02",
+      "UC-09",
+      "UC-13",
+      "UC-14",
+      "UC-21"
+    ],
+    "roles": [
+      "عضو صندوق",
+      "مدیر صندوق",
+      "مدیر مالی",
+      "مدیر کل"
+    ],
+    "source": "Components/Pages/MyEmployeeProfile.razor",
+    "status": "Planned"
+  },
+  {
+    "name": "Account/Pages/Manage/AcceptFundDocuments",
+    "routes": [
+      "/Account/Manage/AcceptFundDocuments"
+    ],
+    "requirements": [
+      "FR-05"
+    ],
+    "useCases": [
+      "UC-16"
+    ],
+    "roles": [
+      "عضو صندوق",
+      "مدیر صندوق",
+      "مدیر مالی",
+      "مدیر کل"
+    ],
+    "source": "Components/Account/Pages/Manage/AcceptFundDocuments.razor",
+    "status": "Planned"
+  },
+  {
+    "name": "Account/Pages/Manage/ChangePassword",
+    "routes": [
+      "/Account/Manage/ChangePassword"
+    ],
+    "requirements": [
+      "FR-06"
+    ],
+    "useCases": [
+      "UC-17"
+    ],
+    "roles": [
+      "عضو صندوق",
+      "مدیر صندوق",
+      "مدیر مالی",
+      "مدیر کل"
+    ],
+    "source": "Components/Account/Pages/Manage/ChangePassword.razor",
+    "status": "Planned"
+  },
+  {
+    "name": "Account/Pages/Manage/TwoFactorAuthentication",
+    "routes": [
+      "/Account/Manage/TwoFactorAuthentication"
+    ],
+    "requirements": [
+      "FR-07"
+    ],
+    "useCases": [
+      "UC-18"
+    ],
+    "roles": [
+      "عضو صندوق",
+      "مدیر صندوق",
+      "مدیر مالی",
+      "مدیر کل"
+    ],
+    "source": "Components/Account/Pages/Manage/TwoFactorAuthentication.razor",
+    "status": "Planned"
+  },
+  {
+    "name": "Account/Pages/ForgotPassword",
+    "routes": [
+      "/Account/ForgotPassword"
+    ],
+    "requirements": [
+      "FR-08"
+    ],
+    "useCases": [
+      "UC-19"
+    ],
+    "roles": [
+      "عضو صندوق",
+      "مدیر صندوق",
+      "مدیر مالی",
+      "مدیر کل"
+    ],
+    "source": "Components/Account/Pages/ForgotPassword.razor",
+    "status": "Planned"
+  },
+  {
+    "name": "Account/Pages/Manage/Email",
+    "routes": [
+      "/Account/Manage/Email"
+    ],
+    "requirements": [
+      "FR-08"
+    ],
+    "useCases": [
+      "UC-19"
+    ],
+    "roles": [
+      "عضو صندوق",
+      "مدیر صندوق",
+      "مدیر مالی",
+      "مدیر کل"
+    ],
+    "source": "Components/Account/Pages/Manage/Email.razor",
+    "status": "Planned"
+  },
+  {
+    "name": "NewEmployee",
+    "routes": [
+      "/admin/employees/new"
+    ],
+    "requirements": [
+      "FR-09",
+      "FR-17",
+      "FR-19"
+    ],
+    "useCases": [
+      "UC-08",
+      "UC-23",
+      "UC-25"
+    ],
+    "roles": [
+      "عضو صندوق",
+      "مدیر صندوق",
+      "مدیر مالی",
+      "مدیر کل"
+    ],
+    "source": "Components/Pages/NewEmployee.razor",
+    "status": "Planned"
+  },
+  {
+    "name": "Employees",
+    "routes": [
+      "/admin/employees"
+    ],
+    "requirements": [
+      "FR-10"
+    ],
+    "useCases": [
+      "UC-08"
+    ],
+    "roles": [
+      "مدیر صندوق",
+      "مدیر کل"
+    ],
+    "source": "Components/Pages/Employees.razor",
+    "status": "Planned"
+  },
+  {
+    "name": "EditEmployeeProfile",
+    "routes": [
+      "/admin/employees/{Id:guid}/edit"
+    ],
+    "requirements": [
+      "FR-11",
+      "FR-22"
+    ],
+    "useCases": [
+      "UC-08",
+      "UC-26"
+    ],
+    "roles": [
+      "مدیر صندوق",
+      "مدیر کل"
+    ],
+    "source": "Components/Pages/EditEmployeeProfile.razor",
+    "status": "Planned"
+  },
+  {
+    "name": "EmployeeFields",
+    "routes": [
+      "/admin/employee-fields"
+    ],
+    "requirements": [
+      "FR-12"
+    ],
+    "useCases": [
+      "UC-20"
+    ],
+    "roles": [
+      "مدیر صندوق",
+      "مدیر کل"
+    ],
+    "source": "Components/Pages/EmployeeFields.razor",
+    "status": "Planned"
+  },
+  {
+    "name": "EmployeeImport",
+    "routes": [
+      "/admin/employees/import"
+    ],
+    "requirements": [
+      "FR-13",
+      "FR-14"
+    ],
+    "useCases": [
+      "UC-21"
+    ],
+    "roles": [
+      "مدیر صندوق",
+      "مدیر کل"
+    ],
+    "source": "Components/Pages/EmployeeImport.razor",
+    "status": "Planned"
+  },
+  {
+    "name": "MembershipEligibilityAdministration",
+    "routes": [
+      "/admin/membership-eligibility"
+    ],
+    "requirements": [
+      "FR-16"
+    ],
+    "useCases": [
+      "UC-22"
+    ],
+    "roles": [
+      "مدیر صندوق"
+    ],
+    "source": "Components/Pages/MembershipEligibilityAdministration.razor",
+    "status": "Planned"
+  },
+  {
+    "name": "OpeningBalanceProposals",
+    "routes": [
+      "/financial-admin/opening-balance-proposals"
+    ],
+    "requirements": [
+      "FR-17"
+    ],
+    "useCases": [
+      "UC-23"
+    ],
+    "roles": [
+      "مدیر صندوق",
+      "مدیر مالی",
+      "مدیر کل"
+    ],
+    "source": "Components/Pages/OpeningBalanceProposals.razor",
+    "status": "Planned"
+  },
+  {
+    "name": "MonthlyShareOptions",
+    "routes": [
+      "/admin/monthly-share-options"
+    ],
+    "requirements": [
+      "FR-18"
+    ],
+    "useCases": [
+      "UC-24"
+    ],
+    "roles": [
+      "مدیر صندوق"
+    ],
+    "source": "Components/Pages/MonthlyShareOptions.razor",
+    "status": "Planned"
+  },
+  {
+    "name": "EmployeeMonthlyShare",
+    "routes": [
+      "/employee/monthly-share"
+    ],
+    "requirements": [
+      "FR-19",
+      "FR-20",
+      "FR-23"
+    ],
+    "useCases": [
+      "UC-04",
+      "UC-08",
+      "UC-25",
+      "UC-27"
+    ],
+    "roles": [
+      "عضو صندوق",
+      "مدیر صندوق",
+      "مدیر کل"
+    ],
+    "source": "Components/Pages/EmployeeMonthlyShare.razor",
+    "status": "Planned"
+  },
+  {
+    "name": "MonthlyShareChangeReview",
+    "routes": [
+      "/financial-admin/monthly-share-requests/{Id:guid}"
+    ],
+    "requirements": [
+      "FR-21"
+    ],
+    "useCases": [
+      "UC-12"
+    ],
+    "roles": [
+      "مدیر مالی"
+    ],
+    "source": "Components/Pages/MonthlyShareChangeReview.razor",
+    "status": "Planned"
+  },
+  {
+    "name": "MonthlyProcessingSettings",
+    "routes": [
+      "/financial-admin/monthly-processing"
+    ],
+    "requirements": [
+      "FR-24"
+    ],
+    "useCases": [
+      "UC-28"
+    ],
+    "roles": [
+      "مدیر مالی"
+    ],
+    "source": "Components/Pages/MonthlyProcessingSettings.razor",
+    "status": "Planned"
+  },
+  {
+    "name": "MonthlyContributionProcessing",
+    "routes": [
+      "/financial-admin/monthly-contributions"
+    ],
+    "requirements": [
+      "FR-25",
+      "FR-26"
+    ],
+    "useCases": [
+      "UC-11"
+    ],
+    "roles": [
+      "مدیر مالی"
+    ],
+    "source": "Components/Pages/MonthlyContributionProcessing.razor",
+    "status": "Planned"
+  },
+  {
+    "name": "LoanPolicySettings",
+    "routes": [
+      "/admin/loan-policy"
+    ],
+    "requirements": [
+      "FR-27"
+    ],
+    "useCases": [
+      "UC-29"
+    ],
+    "roles": [
+      "مدیر صندوق"
+    ],
+    "source": "Components/Pages/LoanPolicySettings.razor",
+    "status": "Planned"
+  },
+  {
+    "name": "EmployeeLoanRequests",
+    "routes": [
+      "/employee/loans"
+    ],
+    "requirements": [
+      "FR-28",
+      "FR-29",
+      "FR-30"
+    ],
+    "useCases": [
+      "UC-03"
+    ],
+    "roles": [
+      "عضو صندوق"
+    ],
+    "source": "Components/Pages/EmployeeLoanRequests.razor",
+    "status": "Planned"
+  },
+  {
+    "name": "EmployeeLoanRequestDetail",
+    "routes": [
+      "/employee/loans/{RequestId:guid}"
+    ],
+    "requirements": [
+      "FR-31",
+      "FR-33"
+    ],
+    "useCases": [
+      "UC-30",
+      "UC-31"
+    ],
+    "roles": [
+      "عضو صندوق",
+      "مدیر صندوق"
+    ],
+    "source": "Components/Pages/EmployeeLoanRequestDetail.razor",
+    "status": "Planned"
+  },
+  {
+    "name": "LoanRequestQueue",
+    "routes": [
+      "/admin/loan-requests"
+    ],
+    "requirements": [
+      "FR-32"
+    ],
+    "useCases": [
+      "UC-07"
+    ],
+    "roles": [
+      "مدیر صندوق"
+    ],
+    "source": "Components/Pages/LoanRequestQueue.razor",
+    "status": "Planned"
+  },
+  {
+    "name": "LoanRequestReview",
+    "routes": [
+      "/admin/loan-requests/{RequestId:guid}"
+    ],
+    "requirements": [
+      "FR-32",
+      "FR-33"
+    ],
+    "useCases": [
+      "UC-07",
+      "UC-31"
+    ],
+    "roles": [
+      "عضو صندوق",
+      "مدیر صندوق"
+    ],
+    "source": "Components/Pages/LoanRequestReview.razor",
+    "status": "Planned"
+  },
+  {
+    "name": "LoanDisbursements",
+    "routes": [
+      "/financial-admin/loan-disbursements"
+    ],
+    "requirements": [
+      "FR-34"
+    ],
+    "useCases": [
+      "UC-10"
+    ],
+    "roles": [
+      "مدیر مالی"
+    ],
+    "source": "Components/Pages/LoanDisbursements.razor",
+    "status": "Planned"
+  },
+  {
+    "name": "EmployeeOperationalLoan",
+    "routes": [
+      "/employee/operational-loans/{LoanId:guid}"
+    ],
+    "requirements": [
+      "FR-35",
+      "FR-37",
+      "FR-52"
+    ],
+    "useCases": [
+      "UC-02",
+      "UC-10",
+      "UC-11"
+    ],
+    "roles": [
+      "عضو صندوق",
+      "مدیر مالی"
+    ],
+    "source": "Components/Pages/EmployeeOperationalLoan.razor",
+    "status": "Planned"
+  },
+  {
+    "name": "InstallmentProcessing",
+    "routes": [
+      "/financial-admin/installments"
+    ],
+    "requirements": [
+      "FR-36"
+    ],
+    "useCases": [
+      "UC-11"
+    ],
+    "roles": [
+      "مدیر مالی"
+    ],
+    "source": "Components/Pages/InstallmentProcessing.razor",
+    "status": "Planned"
+  },
+  {
+    "name": "LegacyLoans",
+    "routes": [
+      "/admin/employees/{EmployeeId:guid}/legacy-loans"
+    ],
+    "requirements": [
+      "FR-38",
+      "FR-39"
+    ],
+    "useCases": [
+      "UC-32",
+      "UC-33"
+    ],
+    "roles": [
+      "مدیر صندوق",
+      "مدیر کل"
+    ],
+    "source": "Components/Pages/LegacyLoans.razor",
+    "status": "Planned"
+  },
+  {
+    "name": "ManualBalanceAdjustments",
+    "routes": [
+      "/financial-admin/balance-adjustments"
+    ],
+    "requirements": [
+      "FR-40"
+    ],
+    "useCases": [
+      "UC-34"
+    ],
+    "roles": [
+      "مدیر مالی"
+    ],
+    "source": "Components/Pages/ManualBalanceAdjustments.razor",
+    "status": "Planned"
+  },
+  {
+    "name": "FinancialCorrectionCreate",
+    "routes": [
+      "/financial-admin/corrections/{Kind}/{TargetId:guid}"
+    ],
+    "requirements": [
+      "FR-41"
+    ],
+    "useCases": [
+      "UC-12"
+    ],
+    "roles": [
+      "مدیر مالی"
+    ],
+    "source": "Components/Pages/FinancialCorrectionCreate.razor",
+    "status": "Planned"
+  },
+  {
+    "name": "FinancialCorrectionHistory",
+    "routes": [
+      "/financial-admin/corrections/history"
+    ],
+    "requirements": [
+      "FR-41"
+    ],
+    "useCases": [
+      "UC-12"
+    ],
+    "roles": [
+      "مدیر مالی"
+    ],
+    "source": "Components/Pages/FinancialCorrectionHistory.razor",
+    "status": "Planned"
+  },
+  {
+    "name": "FundCash",
+    "routes": [
+      "/admin/fund-cash"
+    ],
+    "requirements": [
+      "FR-42",
+      "FR-43"
+    ],
+    "useCases": [
+      "UC-35"
+    ],
+    "roles": [
+      "مدیر صندوق",
+      "مدیر مالی",
+      "مدیر کل"
+    ],
+    "source": "Components/Pages/FundCash.razor",
+    "status": "Planned"
+  },
+  {
+    "name": "ProductAdministration",
+    "routes": [
+      "/admin/products"
+    ],
+    "requirements": [
+      "FR-44"
+    ],
+    "useCases": [
+      "UC-36"
+    ],
+    "roles": [
+      "مدیر صندوق"
+    ],
+    "source": "Components/Pages/ProductAdministration.razor",
+    "status": "Planned"
+  },
+  {
+    "name": "ProductEditor",
+    "routes": [
+      "/admin/products/new",
+      "/admin/products/{ProductId:guid}/edit"
+    ],
+    "requirements": [
+      "FR-44"
+    ],
+    "useCases": [
+      "UC-36"
+    ],
+    "roles": [
+      "مدیر صندوق"
+    ],
+    "source": "Components/Pages/ProductEditor.razor",
+    "status": "Planned"
+  },
+  {
+    "name": "ProductDetails",
+    "routes": [
+      "/admin/products/{ProductId:guid}"
+    ],
+    "requirements": [
+      "FR-45"
+    ],
+    "useCases": [
+      "UC-37"
+    ],
+    "roles": [
+      "مدیر صندوق"
+    ],
+    "source": "Components/Pages/ProductDetails.razor",
+    "status": "Planned"
+  },
+  {
+    "name": "EmployeeProducts",
+    "routes": [
+      "/employee/products"
+    ],
+    "requirements": [
+      "FR-46",
+      "FR-49"
+    ],
+    "useCases": [
+      "UC-05",
+      "UC-38",
+      "UC-39"
+    ],
+    "roles": [
+      "عضو صندوق",
+      "مدیر صندوق",
+      "مدیر مالی"
+    ],
+    "source": "Components/Pages/EmployeeProducts.razor",
+    "status": "Planned"
+  },
+  {
+    "name": "ProductOrders",
+    "routes": [
+      "/employee/product-orders",
+      "/admin/product-orders",
+      "/financial-admin/purchase-orders"
+    ],
+    "requirements": [
+      "FR-47",
+      "FR-48"
+    ],
+    "useCases": [
+      "UC-05",
+      "UC-38"
+    ],
+    "roles": [
+      "عضو صندوق",
+      "مدیر صندوق"
+    ],
+    "source": "Components/Pages/ProductOrders.razor",
+    "status": "Planned"
+  },
+  {
+    "name": "PurchaseProcessing",
+    "routes": [
+      "/financial-admin/purchases"
+    ],
+    "requirements": [
+      "FR-49",
+      "FR-50"
+    ],
+    "useCases": [
+      "UC-38",
+      "UC-39"
+    ],
+    "roles": [
+      "عضو صندوق",
+      "مدیر صندوق",
+      "مدیر مالی"
+    ],
+    "source": "Components/Pages/PurchaseProcessing.razor",
+    "status": "Planned"
+  },
+  {
+    "name": "AdminDashboard",
+    "routes": [
+      "/admin"
+    ],
+    "requirements": [
+      "FR-51",
+      "FR-59"
+    ],
+    "useCases": [
+      "UC-40",
+      "UC-43"
+    ],
+    "roles": [
+      "عضو صندوق",
+      "مدیر صندوق",
+      "مدیر مالی"
+    ],
+    "source": "Components/Pages/AdminDashboard.razor",
+    "status": "Planned"
+  },
+  {
+    "name": "FinancialAdminDashboard",
+    "routes": [
+      "/financial-admin"
+    ],
+    "requirements": [
+      "FR-51"
+    ],
+    "useCases": [
+      "UC-40"
+    ],
+    "roles": [
+      "عضو صندوق",
+      "مدیر صندوق",
+      "مدیر مالی"
+    ],
+    "source": "Components/Pages/FinancialAdminDashboard.razor",
+    "status": "Planned"
+  },
+  {
+    "name": "EmployeeDashboard",
+    "routes": [
+      "/employee"
+    ],
+    "requirements": [
+      "FR-51"
+    ],
+    "useCases": [
+      "UC-40"
+    ],
+    "roles": [
+      "عضو صندوق",
+      "مدیر صندوق",
+      "مدیر مالی"
+    ],
+    "source": "Components/Pages/EmployeeDashboard.razor",
+    "status": "Planned"
+  },
+  {
+    "name": "EmployeeContributions",
+    "routes": [
+      "/employee/contributions"
+    ],
+    "requirements": [
+      "FR-52"
+    ],
+    "useCases": [
+      "UC-02"
+    ],
+    "roles": [
+      "عضو صندوق"
+    ],
+    "source": "Components/Pages/EmployeeContributions.razor",
+    "status": "Planned"
+  },
+  {
+    "name": "EmployeeBalanceAdjustments",
+    "routes": [
+      "/employee/balance-adjustments"
+    ],
+    "requirements": [
+      "FR-52"
+    ],
+    "useCases": [
+      "UC-02"
+    ],
+    "roles": [
+      "عضو صندوق"
+    ],
+    "source": "Components/Pages/EmployeeBalanceAdjustments.razor",
+    "status": "Planned"
+  },
+  {
+    "name": "EmployeeFinancialCorrections",
+    "routes": [
+      "/employee/corrections"
+    ],
+    "requirements": [
+      "FR-52"
+    ],
+    "useCases": [
+      "UC-02"
+    ],
+    "roles": [
+      "عضو صندوق"
+    ],
+    "source": "Components/Pages/EmployeeFinancialCorrections.razor",
+    "status": "Planned"
+  },
+  {
+    "name": "FinancialActivity",
+    "routes": [
+      "/admin/financial-activity"
+    ],
+    "requirements": [
+      "FR-53",
+      "FR-55"
+    ],
+    "useCases": [
+      "UC-09"
+    ],
+    "roles": [
+      "مدیر صندوق",
+      "مدیر مالی",
+      "مدیر کل"
+    ],
+    "source": "Components/Pages/FinancialActivity.razor",
+    "status": "Planned"
+  },
+  {
+    "name": "PayrollSummary",
+    "routes": [
+      "/financial-admin/payroll-summary"
+    ],
+    "requirements": [
+      "FR-54",
+      "FR-55"
+    ],
+    "useCases": [
+      "UC-09"
+    ],
+    "roles": [
+      "مدیر صندوق",
+      "مدیر مالی",
+      "مدیر کل"
+    ],
+    "source": "Components/Pages/PayrollSummary.razor",
+    "status": "Planned"
+  },
+  {
+    "name": "Home",
+    "routes": [
+      "/"
+    ],
+    "requirements": [
+      "FR-56",
+      "FR-57"
+    ],
+    "useCases": [
+      "UC-01",
+      "UC-41",
+      "UC-44"
+    ],
+    "roles": [
+      "بازدیدکننده",
+      "عضو صندوق",
+      "مدیر صندوق"
+    ],
+    "source": "Components/Pages/Home.razor",
+    "status": "Planned"
+  },
+  {
+    "name": "NewsList",
+    "routes": [
+      "/news"
+    ],
+    "requirements": [
+      "FR-56"
+    ],
+    "useCases": [
+      "UC-01",
+      "UC-44"
+    ],
+    "roles": [
+      "بازدیدکننده",
+      "عضو صندوق",
+      "مدیر صندوق"
+    ],
+    "source": "Components/Pages/NewsList.razor",
+    "status": "Planned"
+  },
+  {
+    "name": "NewsDetail",
+    "routes": [
+      "/news/{Id:guid}"
+    ],
+    "requirements": [
+      "FR-56"
+    ],
+    "useCases": [
+      "UC-01",
+      "UC-44"
+    ],
+    "roles": [
+      "بازدیدکننده",
+      "عضو صندوق",
+      "مدیر صندوق"
+    ],
+    "source": "Components/Pages/NewsDetail.razor",
+    "status": "Planned"
+  },
+  {
+    "name": "AdminNews",
+    "routes": [
+      "/admin/news"
+    ],
+    "requirements": [
+      "FR-56"
+    ],
+    "useCases": [
+      "UC-01",
+      "UC-44"
+    ],
+    "roles": [
+      "بازدیدکننده",
+      "عضو صندوق",
+      "مدیر صندوق"
+    ],
+    "source": "Components/Pages/AdminNews.razor",
+    "status": "Planned"
+  },
+  {
+    "name": "AdminNewsEdit",
+    "routes": [
+      "/admin/news/create",
+      "/admin/news/{Id:guid}/edit"
+    ],
+    "requirements": [
+      "FR-56"
+    ],
+    "useCases": [
+      "UC-01",
+      "UC-44"
+    ],
+    "roles": [
+      "بازدیدکننده",
+      "عضو صندوق",
+      "مدیر صندوق"
+    ],
+    "source": "Components/Pages/AdminNewsEdit.razor",
+    "status": "Planned"
+  },
+  {
+    "name": "FundDocument",
+    "routes": [
+      "/fund-documents/{Kind}"
+    ],
+    "requirements": [
+      "FR-57"
+    ],
+    "useCases": [
+      "UC-01",
+      "UC-41"
+    ],
+    "roles": [
+      "بازدیدکننده",
+      "عضو صندوق",
+      "مدیر صندوق"
+    ],
+    "source": "Components/Pages/FundDocument.razor",
+    "status": "Planned"
+  },
+  {
+    "name": "AdminDocuments",
+    "routes": [
+      "/admin/documents"
+    ],
+    "requirements": [
+      "FR-57"
+    ],
+    "useCases": [
+      "UC-01",
+      "UC-41"
+    ],
+    "roles": [
+      "بازدیدکننده",
+      "عضو صندوق",
+      "مدیر صندوق"
+    ],
+    "source": "Components/Pages/AdminDocuments.razor",
+    "status": "Planned"
+  },
+  {
+    "name": "EmployeeNotifications",
+    "routes": [
+      "/employee/notifications"
+    ],
+    "requirements": [
+      "FR-58"
+    ],
+    "useCases": [
+      "UC-42"
+    ],
+    "roles": [
+      "عضو صندوق"
+    ],
+    "source": "Components/Pages/EmployeeNotifications.razor",
+    "status": "Planned"
+  },
+  {
+    "name": "Account/Pages/Manage/PersonalData",
+    "routes": [
+      "/Account/Manage/PersonalData"
+    ],
+    "requirements": [
+      "FR-60"
+    ],
+    "useCases": [
+      "UC-45"
+    ],
+    "roles": [
+      "عضو صندوق",
+      "مدیر صندوق",
+      "مدیر مالی",
+      "مدیر کل"
+    ],
+    "source": "Components/Account/Pages/Manage/PersonalData.razor",
+    "status": "Planned"
+  },
+  {
+    "name": "FinancialSandbox",
+    "routes": [
+      "/sandbox"
+    ],
+    "requirements": [
+      "FR-61"
+    ],
+    "useCases": [
+      "UC-46"
+    ],
+    "roles": [
+      "مدیر کل"
+    ],
+    "source": "Components/Pages/FinancialSandbox.razor",
+    "status": "Planned"
+  }
+]
