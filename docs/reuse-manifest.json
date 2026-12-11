@@ -210,7 +210,7 @@
     "source": "Components/Pages/NewsList.razor",
     "target": "src/Course.Web/Components/Pages/NewsList.razor",
     "sourceSha256": "cee64ba18c288b1db84a0f9bd8e2e8c911ec4ef8ca7c3e5afbe88931f61af10d",
-    "copiedSha256": "46664f6e0b20a3de3c1f57bbcc06c08be2a660ceb6f1cb70012e9329fe67f404",
+    "copiedSha256": "22588f3f5725f02758f958a9a8d62d1cc9858842fc59394c048314fe88627d07",
     "adapted": true,
     "lineEndings": "LF"
   },
@@ -219,6 +219,102 @@
     "target": "src/Course.Web/Components/Pages/FundDocument.razor",
     "sourceSha256": "a0a3b69dda214b513c1517a44b1bfed524f70a3c0135e94db0916b5471f75760",
     "copiedSha256": "d7bb54999dd7bd615bbf16576baefe2963b9a8fb43e516a0e146ce0d38ad2703",
+    "adapted": true,
+    "lineEndings": "LF"
+  },
+  {
+    "source": "Components/Account/Pages/Login.razor.css",
+    "target": "src/Course.Web/Components/Pages/Account/Login.razor.css",
+    "sourceSha256": "59e00d1b5f1dfd3349a0b58e9646c18b37710c99fde03ddc5c21863dbf4beccc",
+    "copiedSha256": "c350817d08a2ae6640ddbae125ab5db15346152e97f8d7a1c9b313ae15690a8a",
+    "adapted": true,
+    "lineEndings": "LF"
+  },
+  {
+    "source": "Components/Shared/ConfirmationDialog.razor",
+    "target": "src/Course.Web/Components/Shared/ConfirmationDialog.razor",
+    "sourceSha256": "8ae9b53a1a27980f852a6a78218db5072a9fae64c32dd302b25139342fb4798a",
+    "copiedSha256": "13a27bbea2bec4fc26f6a197ec5fa251f300c81285e7d1d11f223616a88c94fc",
+    "adapted": true,
+    "lineEndings": "LF"
+  },
+  {
+    "source": "Components/Shared/PasswordVisibilityToggle.razor",
+    "target": "src/Course.Web/Components/Shared/PasswordVisibilityToggle.razor",
+    "sourceSha256": "65c9f92e897ea18f76aa8543b8c72002e4c4f838d18183c3de2690969d5e1acc",
+    "copiedSha256": "6fb43e7bf531daf9d00e6948b3289088b0e3af99cb3ca1c788eca13a3e2ea550",
+    "adapted": true,
+    "lineEndings": "LF"
+  },
+  {
+    "source": "wwwroot/password-visibility.js",
+    "target": "src/Course.Web/wwwroot/password-visibility.js",
+    "sourceSha256": "60bb3a093538566e72642484031dd7c61513dff161746ff4922d44a1949e6f18",
+    "copiedSha256": "5b9a3d1732c87347f2b338f4913436f42f9287ff77d0cca77a886df43ab99ca8",
+    "adapted": true,
+    "lineEndings": "LF"
+  },
+  {
+    "source": "Localization/AccountResources.cs",
+    "target": "src/Course.Web/Localization/AccountResources.cs",
+    "sourceSha256": "c8c4de92a7570ccad6e6098e0dd4199a15ffea38e772310067f584a76364e552",
+    "copiedSha256": "fa4972ce6e9ce41ee90a68d5f2e630c94184abf95098d8fc0f4bce445d4ffa44",
+    "adapted": true,
+    "lineEndings": "LF"
+  },
+  {
+    "source": "Resources/Localization/AccountResources.resx",
+    "target": "src/Course.Web/Resources/Localization/AccountResources.resx",
+    "sourceSha256": "e90112df5695a0deec48c305ee306406b602f51400566ec16bde4b53255250ba",
+    "copiedSha256": "2b0c05fea1630dc33fd32376d39c044c9b96b35dbfb0e678c61eb971b3e0f90f",
+    "adapted": true,
+    "lineEndings": "LF"
+  },
+  {
+    "source": "Components/Account/Pages/Login.razor",
+    "target": "src/Course.Web/Components/Pages/Account/Login.razor",
+    "sourceSha256": "1787d547205ac7307383bb600ad4641356140f552b02527d89245e935c4581d0",
+    "copiedSha256": "bee50c0c95a6e9feefd603ba080f43e9bb0f15a1ee3a711547f18dcbb79c0969",
+    "adapted": true,
+    "lineEndings": "LF"
+  },
+  {
+    "source": "Components/Account/Pages/Manage/AcceptFundDocuments.razor",
+    "target": "src/Course.Web/Components/Pages/Account/AcceptFundDocuments.razor",
+    "sourceSha256": "c6b8406f97380c7aac75f45c595eb4003fcf3d892c44a74308bb15ce13c52a6c",
+    "copiedSha256": "a3199abb142ef0fc88a62a386541479f626e5729afc7365a14f7ab3640177e19",
+    "adapted": true,
+    "lineEndings": "LF"
+  },
+  {
+    "source": "Components/Account/Pages/Manage/ChangePassword.razor",
+    "target": "src/Course.Web/Components/Pages/Account/ChangePassword.razor",
+    "sourceSha256": "9c99befa27d572f14dd7af992640db247955783079228f78584f09bbf193a4c9",
+    "copiedSha256": "595ea10fac86b79463d56fe895bc8039714a3908b079be4de5bad787601df547",
+    "adapted": true,
+    "lineEndings": "LF"
+  },
+  {
+    "source": "Components/Pages/AccountAdministration.razor",
+    "target": "src/Course.Web/Components/Pages/Account/AccountAdministration.razor",
+    "sourceSha256": "d2f97cf2154da68283794be8348bc21eb7793cee7fc42897c2ea36b2518db41f",
+    "copiedSha256": "9f4c0c48b415c8323684cbca1536f1896b273b0dd96e98d1cf2a10d4d84d7705",
+    "adapted": true,
+    "lineEndings": "LF"
+  },
+  {
+    "source": "Components/Account/Shared/StatusMessage.razor",
+    "target": "src/Course.Web/Components/Shared/StatusMessage.razor",
+    "sourceSha256": "dd88e7c2cac8556cd8aabdd84949e5ac54691dd63c0f64763550919b502adbb0",
+    "copiedSha256": "1fa1945c237b59dffe27703eb6527f64f92e6cb19bb9ec4a46e5a8fd09a92463",
+    "adapted": true,
+    "lineEndings": "LF"
+  },
+  {
+    "source": "Infrastructure/Identity/SimplePasswordPolicy.cs",
+    "target": "src/Course.Web/Domain/Accounts/CourseAccounts.cs",
+    "sourceSha256": "e7790f22b4e015479bbd756031c95698e2c83757bff617d58331e674c51bb4ec",
+    "copiedSha256": "feeb9176b018e0abaabb29541bcbcaeb3efb6afa6460cc6554fa52a5ca7cbf29",
     "adapted": true,
     "lineEndings": "LF"
   }

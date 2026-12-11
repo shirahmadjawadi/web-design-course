@@ -1,0 +1,26 @@
+@implements IDisposable
+@inject CourseAccountService Accounts
+@inject NavigationManager Navigation
+
+@if (access.Allowed)
+{
+    @ChildContent
+}
+else
+{
+    <LayoutView Layout="typeof(Layout.MainLayout)">
+        <h1>دسترسی به صفحه</h1>
+        <p role="alert">برای ادامه، ورود و مراحل حساب یا دسترسی نقش خود را بررسی کنید.</p>
+        <a class="btn btn-primary" href="@access.Destination">ادامه</a>
+        <a class="btn btn-outline-secondary" href="/">خانه</a>
+    </LayoutView>
+}
+@code {
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+    private CourseRouteAccess access = new(false, "/Account/Login");
+    protected override void OnInitialized() => Accounts.Changed += Changed;
+    protected override void OnParametersSet() => Evaluate();
+    private void Evaluate() => access = Accounts.Access(Navigation.ToBaseRelativePath(Navigation.Uri));
+    private void Changed() => _ = InvokeAsync(() => { Evaluate(); StateHasChanged(); });
+    public void Dispose() => Accounts.Changed -= Changed;
+}

@@ -1,4 +1,7 @@
 @inherits LayoutComponentBase
+@implements IDisposable
+@inject CourseAccountService Accounts
+@inject NavigationManager Navigation
 <a href="#main-content" class="skip-link">رفتن به محتوای اصلی</a>
 <header class="course-header">
     <a class="course-brand" href="/">صندوق وام نمونه</a>
@@ -7,9 +10,27 @@
         <NavLink href="news">اخبار</NavLink>
         <NavLink href="fund-documents/FundCharter">اساسنامه</NavLink>
         <NavLink href="fund-documents/FundRegulations">مقررات</NavLink>
+        @if (Accounts.Current is null)
+        {
+            <NavLink href="Account/Login">ورود نمونه</NavLink>
+        }
+        else
+        {
+            <NavLink href="@Accounts.StartPath">پنل من</NavLink>
+            @if (Accounts.HasLinkedEmployee && Accounts.Current?.Role != CourseRoles.Member) { <NavLink href="employee">پنل عضویت من</NavLink> }
+            @if (Accounts.CanManageAccounts) { <NavLink href="super-admin/users">مدیریت حساب‌ها</NavLink> }
+            @if (Accounts.IsReady) { <NavLink href="Account/Manage/ChangePassword">تغییر رمز</NavLink> }
+            <button type="button" class="btn btn-outline-secondary" @onclick="Logout">خروج</button>
+        }
     </nav>
 </header>
-<div class="course-notice" role="note">نسخهٔ آموزشی؛ اطلاعات و اسناد نمونه هستند.</div>
+<div class="course-notice" role="note">نسخهٔ آموزشی؛ اطلاعات و اسناد نمونه هستند. نمونه‌ها با بارگذاری کامل صفحه از نو آغاز می‌شوند.</div>
 <div id="main-content" class="course-content" tabindex="-1">@Body</div>
 <footer class="course-footer">سامانهٔ نمونهٔ صندوق وام — پروژهٔ درس طراحی وب</footer>
 <div id="blazor-error-ui" role="alert">ارتباط صفحه قطع شد. <a href="" class="reload">بارگذاری مجدد</a></div>
+@code {
+    protected override void OnInitialized() => Accounts.Changed += Changed;
+    private void Changed() => _ = InvokeAsync(StateHasChanged);
+    private void Logout() { Accounts.Logout(); Navigation.NavigateTo("/Account/Login"); }
+    public void Dispose() => Accounts.Changed -= Changed;
+}

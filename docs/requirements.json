@@ -12,7 +12,7 @@
       "Account/Pages/Login",
       "Layout/NavMenu"
     ],
-    "implementationStatus": "Planned"
+    "implementationStatus": "AccountDemoImplemented"
   },
   {
     "number": 2,
@@ -32,7 +32,7 @@
       "AccountAdministration",
       "MyEmployeeProfile"
     ],
-    "implementationStatus": "Planned"
+    "implementationStatus": "PartialAccountDemo"
   },
   {
     "number": 3,
@@ -46,7 +46,7 @@
     "pages": [
       "AccountAdministration"
     ],
-    "implementationStatus": "Planned"
+    "implementationStatus": "AccountDemoImplemented"
   },
   {
     "number": 4,
@@ -60,7 +60,7 @@
     "pages": [
       "AccountAdministration"
     ],
-    "implementationStatus": "Planned"
+    "implementationStatus": "PartialAccountDemo"
   },
   {
     "number": 5,
@@ -74,7 +74,7 @@
     "pages": [
       "Account/Pages/Manage/AcceptFundDocuments"
     ],
-    "implementationStatus": "Planned"
+    "implementationStatus": "AccountDemoImplemented"
   },
   {
     "number": 6,
@@ -88,7 +88,7 @@
     "pages": [
       "Account/Pages/Manage/ChangePassword"
     ],
-    "implementationStatus": "Planned"
+    "implementationStatus": "AccountDemoImplemented"
   },
   {
     "number": 7,
@@ -734,7 +734,7 @@
       "EmployeeDashboard",
       "AccountAdministration"
     ],
-    "implementationStatus": "Planned"
+    "implementationStatus": "PartialAccountDemo"
   },
   {
     "number": 52,

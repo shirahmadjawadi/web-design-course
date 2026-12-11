@@ -1,0 +1,71 @@
+@implements IDisposable
+@using Microsoft.AspNetCore.Components.Routing
+@inject NavigationManager Navigation
+
+@if (Open)
+{
+    <div class="confirmation-layer" @onkeydown="HandleKey" data-confirmation-layer>
+        <div class="modal-backdrop show" aria-hidden="true" @onclick="BackdropClicked"></div>
+        <section @ref="dialog" class="card p-4 shadow confirmation-dialog @(Wide ? "dialog-editor" : "")" role="dialog" aria-modal="true"
+                 aria-labelledby="@TitleId" tabindex="-1" @onclick:stopPropagation="true">
+            @if (Wide)
+            {
+                <div class="dialog-editor-header">
+                    <h2 id="@TitleId" class="h5 mb-0">@Title</h2>
+                    <button type="button" class="btn-close" aria-label="@CancelText" disabled="@Busy" @onclick="CloseAsync"></button>
+                </div>
+            }
+            else { <h2 id="@TitleId" class="h5">@Title</h2> }
+            @ChildContent
+            <div class="d-flex gap-2">
+                @if (ShowConfirm) { <button class="btn btn-primary" disabled="@Busy" @onclick="ConfirmOnceAsync">@ConfirmText</button> }
+                @if (!Wide) { <button class="btn btn-secondary" disabled="@Busy" @onclick="CloseAsync">@CancelText</button> }
+            </div>
+        </section>
+    </div>
+}
+
+@code {
+    [Parameter] public bool Open { get; set; }
+    [Parameter] public bool Busy { get; set; }
+    [Parameter] public bool ShowConfirm { get; set; } = true;
+    [Parameter] public bool Wide { get; set; }
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+    [Parameter] public string Title { get; set; } = string.Empty;
+    [Parameter] public string ConfirmText { get; set; } = string.Empty;
+    [Parameter] public string CancelText { get; set; } = string.Empty;
+    [Parameter] public EventCallback OnConfirm { get; set; }
+    [Parameter] public EventCallback OnClose { get; set; }
+    [Parameter] public ElementReference ReturnFocusTo { get; set; }
+    [Parameter] public string TitleId { get; set; } = $"confirmation-{Guid.NewGuid():N}";
+    private ElementReference dialog;
+    private bool focusPending;
+    private bool confirming;
+    private bool wasOpen;
+
+    protected override void OnInitialized() => Navigation.LocationChanged += Navigated;
+    protected override void OnParametersSet() { if (Open && !wasOpen) focusPending = true; if (!Open) confirming = false; wasOpen = Open; }
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!focusPending || !Open) return;
+        focusPending = false;
+        try { await dialog.FocusAsync(); } catch (InvalidOperationException) { }
+    }
+    private async Task ConfirmOnceAsync()
+    {
+        if (Busy || confirming) return;
+        confirming = true;
+        try { await OnConfirm.InvokeAsync(); }
+        finally { confirming = false; }
+    }
+    private async Task HandleKey(KeyboardEventArgs args) { if (args.Key == "Escape" && !Busy) await CloseAsync(); }
+    private Task BackdropClicked() => Wide ? CloseAsync() : Task.CompletedTask;
+    private async Task CloseAsync()
+    {
+        if (Busy) return;
+        await OnClose.InvokeAsync();
+        try { await ReturnFocusTo.FocusAsync(); } catch (InvalidOperationException) { }
+    }
+    private void Navigated(object? sender, LocationChangedEventArgs args) { if (Open) _ = InvokeAsync(OnClose.InvokeAsync); }
+    public void Dispose() => Navigation.LocationChanged -= Navigated;
+}

@@ -7,7 +7,7 @@
 <section class="container py-4" aria-labelledby="news-title">
     <h1 id="news-title">@L["News"]</h1>
     <HelpPanel Id="news-search-help" Title="راهنمای جست‌وجو"><p>بخشی از عنوان یا متن خبر را بنویسید. با دکمهٔ پاک‌کردن می‌توانید دوباره همهٔ اخبار را ببینید.</p></HelpPanel>
-    <SearchBox Id="news-search" Label="جست‌وجو در اخبار" Placeholder="عنوان یا متن خبر" ButtonText="جست‌وجو" Value="search" ValueChanged="SearchChanged" OnSearch="SearchAsync" />
+    <SearchBox Id="news-search" Label="جست‌وجو در اخبار" Placeholder="عنوان یا متن خبر" ButtonText="جست‌وجو" Value="@search" ValueChanged="SearchChanged" OnSearch="SearchAsync" />
     @if (error is not null) { <p class="alert alert-danger" role="alert">@error</p> }
     <p role="status">تعداد نتیجه: @total</p>
     @if (items.Count == 0) { <p class="empty-state" role="status">@L["NoNews"]</p> }

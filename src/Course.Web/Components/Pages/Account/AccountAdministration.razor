@@ -1,0 +1,158 @@
+@page "/super-admin/users"
+@inject CourseAccountService Accounts
+<PageTitle>مدیریت حساب‌های نمونه</PageTitle>
+<h1>مدیریت حساب‌های نمونه</h1>
+<p>غیرفعال‌کردن حساب، نقش و سابقهٔ آن را حفظ می‌کند. هر نقش مدیریتی حداکثر یک دارنده دارد.</p>
+@if (Accounts.IsSuperAdmin)
+{
+    <section class="border rounded p-3 mb-3"><h2 class="h5">تنظیم ثبت اعضا</h2>
+        <label><input type="checkbox" @bind="personnelRequired" /> کد پرسنلی برای عضو جدید الزامی باشد</label>
+        <button type="button" class="btn btn-outline-primary ms-2" @onclick="SaveSettings">ثبت تنظیم</button>
+    </section>
+    <button class="btn btn-primary mb-3" type="button" @onclick="New">افزودن مدیر نمونه</button>
+}
+<StatusMessage Message="@message" IsError="isError" />
+<SearchBox Id="account-search" Label="جست‌وجوی حساب" Placeholder="نام یا نام کاربری نمونه" ButtonText="جست‌وجو" Value="@search" ValueChanged="SearchChanged" OnSearch="Search">
+    <AdditionalFilters><select class="form-select" aria-label="فیلتر وضعیت حساب" @bind="filter"><option value="">همهٔ وضعیت‌ها</option><option value="Active">فعال</option><option value="Inactive">غیرفعال</option></select></AdditionalFilters>
+</SearchBox>
+@if (selected.Count > 0)
+{
+    <div class="d-flex flex-wrap gap-2 mb-3"><span>@selected.Count حساب انتخاب شده</span>
+        <button class="btn btn-success" type="button" @onclick="() => pendingActive = true">فعال‌کردن انتخاب‌ها</button>
+        <button class="btn btn-outline-danger" type="button" @onclick="() => pendingActive = false">غیرفعال‌کردن انتخاب‌ها</button>
+        <button class="btn btn-secondary" type="button" @onclick="() => selected.Clear()">پاک‌کردن انتخاب</button>
+    </div>
+}
+<p role="status">تعداد نتیجه: @result.TotalCount</p>
+@if (result.Items.Count == 0) { <p class="empty-state" role="status">حسابی با این شرایط پیدا نشد.</p> }
+else
+{
+    <div class="responsive-table"><table class="table account-table">
+        <thead><tr><th>انتخاب</th><th>ردیف</th><th>نام نمونه</th><th>نام کاربری نمونه</th><th>نقش</th><th>وضعیت</th><th>عملیات</th></tr></thead>
+        <tbody>@for (var index = 0; index < result.Items.Count; index++)
+        {
+            var account = result.Items[index];
+            <tr @key="account.Id"><td><input type="checkbox" aria-label="انتخاب @account.DisplayName" checked="@selected.ContainsKey(account.Id)" disabled="@(!Accounts.CanManage(account))" @onchange="e => Select(account, e.Value is true)" /></td>
+            <td>@((result.Page - 1) * PageSize + index + 1)</td><td>@account.DisplayName</td><td class="ltr">@account.UserName</td><td>@CourseAccountText.Role(account.Role)</td><td>@(account.IsActive ? "فعال" : "غیرفعال")</td>
+            <td><div class="member-row-actions"><button class="btn btn-outline-primary" type="button" disabled="@(!Accounts.CanManage(account))" @onclick="() => Edit(account)">ویرایش دسترسی</button>
+            <button class="btn btn-outline-secondary" type="button" disabled="@(!Accounts.CanManage(account))" @onclick="() => OpenReset(account)">بازنشانی رمز</button></div></td></tr>
+        }</tbody>
+    </table></div>
+}
+<Pager Page="result.Page" TotalPages="totalPages" HasNext="@(result.Page < totalPages)" OnPrevious="() => Go(result.Page - 1)" OnNext="() => Go(result.Page + 1)" OnPageSelected="Go" />
+
+<ConfirmationDialog Open="editing" Wide="true" ShowConfirm="false" Busy="busy" Title="@(target is null ? "افزودن مدیر نمونه" : "ویرایش دسترسی")" CancelText="بستن" OnClose="CloseEditor">
+    <ChildContent>
+        <StatusMessage Message="@editorMessage" IsError="true" />
+        @if (editorConfirm)
+        {
+            <p>تغییر حساب نمونهٔ @displayName را تأیید می‌کنید؟</p>
+            <button class="btn btn-primary" type="button" disabled="@busy" @onclick="SaveEditor">تأیید و ثبت</button>
+            <button class="btn btn-secondary" type="button" @onclick="() => editorConfirm = false">بازگشت به فرم</button>
+        }
+        else
+        {
+            <EditForm Model="this" FormName="course-manage-account" OnSubmit="() => editorConfirm = true">
+                <label for="account-name" class="form-label">نام نمایشی ساختگی</label><InputText id="account-name" class="form-control" @bind-Value="displayName" disabled="@(target is not null)" maxlength="100" />
+                <label for="account-username" class="form-label">نام کاربری ساختگی</label><InputText id="account-username" class="form-control ltr" @bind-Value="userName" disabled="@(target is not null)" maxlength="32" />
+                <p class="text-muted small">۳ تا ۳۲ نویسه؛ شروع با حرف انگلیسی، سپس حروف انگلیسی، رقم، نقطه، خط تیره یا زیرخط.</p>
+                @if (Accounts.IsSuperAdmin)
+                {
+                    <label for="account-role" class="form-label">نقش</label><InputSelect id="account-role" class="form-select" @bind-Value="role">
+                    @if (target is not null) { <option value="Member">کاربر عادی</option> }
+                    <option value="FundAdmin">مدیر صندوق</option><option value="FinancialAdmin">مدیر مالی</option></InputSelect>
+                }
+                @if (target is not null)
+                { <label class="d-block my-3"><InputCheckbox @bind-Value="active" /> حساب فعال باشد</label> }
+                else { <p class="text-muted mt-2">رمز اولیه برابر نام کاربری نمونه خواهد بود و باید در اولین ورود تغییر کند.</p> }
+                <button class="btn btn-primary mt-3" type="submit">بررسی و تأیید</button>
+            </EditForm>
+        }
+    </ChildContent>
+</ConfirmationDialog>
+<ConfirmationDialog Open="@pendingActive.HasValue" Busy="busy" Title="@(pendingActive == true ? "تأیید فعال‌کردن انتخاب‌ها" : "تأیید غیرفعال‌کردن انتخاب‌ها")" ConfirmText="تأیید" CancelText="انصراف" OnConfirm="ApplyActive" OnClose="() => pendingActive = null" />
+<ConfirmationDialog Open="@(resetTarget is not null)" Wide="true" ShowConfirm="false" Busy="busy" Title="بازنشانی رمز نمونه" CancelText="بستن" OnClose="CloseReset">
+    <ChildContent>
+        <p>@resetTarget?.DisplayName</p>
+        <StatusMessage Message="@resetMessage" IsError="true" />
+        @if (resetConfirm)
+        {
+            <p>بازنشانی رمز این حساب نمونه را تأیید می‌کنید؟ نقش، وضعیت فعالیت و سابقه حفظ می‌شوند.</p>
+            <button type="button" class="btn btn-primary" disabled="@busy" @onclick="ResetPassword">تأیید بازنشانی</button>
+            <button type="button" class="btn btn-secondary" @onclick="() => resetConfirm = false">بازگشت</button>
+        }
+        else
+        {
+            <EditForm Model="this" FormName="course-reset-password" OnSubmit="() => resetConfirm = true">
+                <label for="reset-password" class="form-label">رمز جدید نمونه</label><InputText id="reset-password" type="password" class="form-control" @bind-Value="resetPassword" autocomplete="off" maxlength="100" /><PasswordVisibilityToggle InputId="reset-password" />
+                <label for="reset-confirmation" class="form-label">تکرار رمز جدید</label><InputText id="reset-confirmation" type="password" class="form-control" @bind-Value="resetConfirmation" autocomplete="off" maxlength="100" />
+                <p class="text-muted">از رمز واقعی استفاده نکنید. رمز جدید باید ۶ تا ۱۰۰ نویسه و متفاوت از نام کاربری باشد.</p>
+                <button type="submit" class="btn btn-primary mt-3">بررسی و تأیید</button>
+            </EditForm>
+        }
+    </ChildContent>
+</ConfirmationDialog>
+<section class="mt-4"><h2 class="h5">رویدادهای اخیر حساب‌های در دسترس</h2><p>سوابق پیشین حفظ می‌شوند و هیچ رمزی در رویدادها ثبت نمی‌شود.</p>
+    <div class="responsive-table"><table class="table"><thead><tr><th>رویداد</th><th>حساب نمونه</th><th>تاریخ شمسی</th></tr></thead><tbody>
+    @foreach (var entry in Accounts.RecentEvents())
+    { <tr><td>@CourseAccountText.Event(entry.Kind)</td><td>@TargetName(entry.TargetId)</td><td>@PersianDateFormatter.FormatTehran(entry.OccurredAtUtc)</td></tr> }
+    </tbody></table></div>
+</section>
+@code {
+    private const int PageSize = 5;
+    private AccountPage result = new([], 1, 0);
+    private readonly Dictionary<Guid, long> selected = [];
+    private AccountView? target, resetTarget;
+    private string? search, message, editorMessage, resetMessage;
+    private string filter = "", displayName = "", userName = "", role = CourseRoles.FundAdmin;
+    private string resetPassword = "", resetConfirmation = "";
+    private bool editing, editorConfirm, resetConfirm, active, personnelRequired, busy, isError;
+    private bool? pendingActive;
+    private int totalPages => Math.Max(1, (result.TotalCount + PageSize - 1) / PageSize);
+    protected override void OnInitialized() { personnelRequired = Accounts.PersonnelCodeRequired; Refresh(1); }
+    private void Refresh(int page) => result = Accounts.List(search, page, PageSize, filter);
+    private Task SearchChanged(string? value) { search = value; return Task.CompletedTask; }
+    private void Search() { selected.Clear(); Refresh(1); }
+    private void Go(int page) { selected.Clear(); Refresh(page); }
+    private void Select(AccountView account, bool value) { if (value) selected[account.Id] = account.Version; else selected.Remove(account.Id); }
+    private void Show(AccountResult value) { message = CourseAccountText.Message(value); isError = value != AccountResult.Saved; }
+    private void SaveSettings() => Show(Accounts.SetPersonnelCodeRequired(personnelRequired));
+    private void New() { target = null; displayName = userName = ""; role = CourseRoles.FundAdmin; editorMessage = null; editorConfirm = false; editing = true; }
+    private void Edit(AccountView value) { target = value; displayName = value.DisplayName; userName = value.UserName; role = value.Role; active = value.IsActive; editorMessage = null; editorConfirm = false; editing = true; }
+    private void CloseEditor() { editing = editorConfirm = false; target = null; editorMessage = null; }
+    private void SaveEditor()
+    {
+        if (busy) return;
+        busy = true;
+        try
+        {
+            var code = target is null ? Accounts.CreateAdministrator(displayName, userName, role) : Accounts.UpdateAccount(target.Id, target.Version, role, active);
+            if (code == AccountResult.Saved) { CloseEditor(); selected.Clear(); Show(code); Refresh(result.Page); }
+            else { editorConfirm = false; editorMessage = CourseAccountText.Message(code); }
+        }
+        finally { busy = false; }
+    }
+    private void ApplyActive()
+    {
+        if (busy || pendingActive is null) return;
+        busy = true;
+        try { var code = Accounts.SetActive(selected, pendingActive.Value); pendingActive = null; selected.Clear(); Show(code); Refresh(result.Page); }
+        finally { busy = false; }
+    }
+    private void OpenReset(AccountView value) { resetTarget = value; resetPassword = resetConfirmation = ""; resetMessage = null; resetConfirm = false; }
+    private void CloseReset() { resetTarget = null; resetPassword = resetConfirmation = ""; resetMessage = null; resetConfirm = false; }
+    private void ResetPassword()
+    {
+        if (busy || resetTarget is null) return;
+        busy = true;
+        try
+        {
+            var code = Accounts.ResetPassword(resetTarget.Id, resetTarget.Version, resetPassword, resetConfirmation);
+            resetPassword = resetConfirmation = "";
+            if (code == AccountResult.Saved) { CloseReset(); selected.Clear(); Show(code); Refresh(result.Page); }
+            else { resetConfirm = false; resetMessage = CourseAccountText.Message(code); }
+        }
+        finally { busy = false; }
+    }
+    private string TargetName(Guid id) => Accounts.Samples.SingleOrDefault(x => x.Id == id)?.DisplayName ?? "حساب نمونه";
+}

@@ -5,6 +5,7 @@ import html
 from pathlib import Path
 import urllib.request
 import urllib.error
+import urllib.parse
 
 base = 'http://localhost:5296'
 root = Path(__file__).resolve().parents[1]
@@ -14,8 +15,11 @@ class Links(HTMLParser):
     def __init__(self):
         super().__init__()
         self.urls = []
+        self.inputs = {}
     def handle_starttag(self, tag, attrs):
         data = dict(attrs)
+        if tag == 'input' and 'id' in data:
+            self.inputs[data['id']] = data.get('value', '')
         if tag in {'a', 'link', 'script'}:
             value = data.get('href') or data.get('src')
             if value and not value.startswith('#'):
@@ -43,6 +47,8 @@ for index, path in enumerate(paths):
     (out / f'page-{index}.html').write_text(text, encoding='utf-8')
     links = Links()
     links.feed(text)
+    if path.startswith('/news?q='):
+        assert links.inputs['news-search'] == urllib.parse.parse_qs(urllib.parse.urlsplit(path).query)['q'][0]
     for url in links.urls:
         assert not url.startswith(('http:', 'https:', '//')), url
         if not url.startswith('/'):
@@ -61,9 +67,24 @@ for kind in ['FundCharter', 'FundRegulations']:
 assert get('/documents/Unknown')[0] == 404
 assert get('/Data/public-content.json')[0] == 404
 assert get('/data/public-content.json')[0] == 404
+assert get('/Data/accounts.json')[0] == 404
+assert get('/data/accounts.json')[0] == 404
 assert get('/not-an-existing-page')[0] == 404
 assert get('/', 'untrusted.invalid')[0] == 400
+
+login = html.unescape(get('/Account/Login')[2].decode('utf-8'))
+login_fields = Links()
+login_fields.feed(login)
+assert 'login-username' in login_fields.inputs and 'نام کاربری نمونه' in login
+assert 'maxlength="32"' in login
+home = html.unescape(get('/')[2].decode('utf-8'))
+assert 'ورود با نام کاربری' in home
 draft = html.unescape(get('/news/10000000-0000-0000-0000-000000000006')[2].decode('utf-8'))
 assert 'این متن نباید در فهرست عمومی' not in draft
+for path in ['/super-admin/users', '/super-admin', '/admin', '/financial-admin', '/employee', '/Account/Manage/ChangePassword', '/Account/Manage/AcceptFundDocuments']:
+    status, _, body = get(path)
+    text = html.unescape(body.decode('utf-8'))
+    assert status == 200 and 'دسترسی به صفحه' in text
+    assert 'finance.demo' not in text and 'account-search' not in text
 print(json.dumps({'pages':len(paths),'unique_navigation_and_asset_targets':len(checked),
-    'pdf_downloads':2,'private_data_and_invalid_routes':'blocked','untrusted_host':'blocked'}))
+    'pdf_downloads':2,'private_data_and_invalid_routes':'blocked','anonymous_protected_pages':7,'untrusted_host':'blocked'}))

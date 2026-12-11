@@ -1,0 +1,5 @@
+@page "/Account/AccessDenied"
+@inject CourseAccountService Accounts
+<PageTitle>دسترسی مجاز نیست</PageTitle>
+<h1>دسترسی مجاز نیست</h1><p role="alert">این بخش در اختیار نقش فعلی نیست.</p>
+<a class="btn btn-primary" href="@Accounts.StartPath">بازگشت به بخش مجاز</a>

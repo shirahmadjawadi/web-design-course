@@ -1,0 +1,57 @@
+@page "/Account/Login"
+@inject CourseAccountService Accounts
+@inject NavigationManager Navigation
+<PageTitle>ورود به حساب نمونه</PageTitle>
+<main class="login-page" dir="rtl">
+    <section class="login-card" aria-labelledby="login-title">
+        <div class="login-card__header"><h1 id="login-title">ورود به حساب نمونه</h1><p>فقط از اطلاعات ساختگی استفاده کنید.</p></div>
+        <div class="login-card__content">
+            <section class="local-login">
+                <label for="sample-account" class="form-label">پرکردن فرم با اطلاعات اولیهٔ نمونه</label>
+                <select id="sample-account" class="form-select mb-2" @onchange="FillSample" disabled="@(!interactive || busy)">
+                    <option value="">یک نمونه را انتخاب کنید</option>
+                    @foreach (var sample in Accounts.Samples)
+                    {
+                        <option value="@sample.Id">@sample.DisplayName — @(sample.IsActive ? "فعال" : "غیرفعال")</option>
+                    }
+                </select>
+                <p class="text-muted">رمز اولیه برابر نام کاربری نمونه است. رمز تغییرکرده را خودتان وارد کنید.</p>
+                <StatusMessage Message="@message" IsError="true" />
+                <EditForm Model="input" FormName="course-login" OnSubmit="LoginUser">
+                    <div class="mb-3"><label for="login-username" class="form-label">نام کاربری نمونه</label>
+                    <InputText id="login-username" class="form-control login-ltr-input" @bind-Value="input.UserName" autocomplete="off" maxlength="32" /></div>
+                    <p class="text-muted small">نام کاربری ۳ تا ۳۲ نویسه است؛ با حرف انگلیسی آغاز می‌شود و می‌تواند شامل رقم، نقطه، خط تیره و زیرخط باشد.</p>
+                    <div class="mb-3"><label for="login-password" class="form-label">رمز نمونه</label>
+                    <InputText id="login-password" type="password" class="form-control login-ltr-input" @bind-Value="input.Password" autocomplete="off" maxlength="100" />
+                    <PasswordVisibilityToggle InputId="login-password" /></div>
+                    <button class="w-100 btn btn-lg btn-primary" type="submit" disabled="@(!interactive || busy)">ورود</button>
+                </EditForm>
+            </section>
+        </div>
+    </section>
+</main>
+@code {
+    private readonly LoginInput input = new();
+    private string? message;
+    private bool interactive, busy;
+    protected override void OnAfterRender(bool firstRender) { if (firstRender) { interactive = true; StateHasChanged(); } }
+    private void FillSample(ChangeEventArgs args)
+    {
+        if (Guid.TryParse(args.Value?.ToString(), out var id) && Accounts.Samples.SingleOrDefault(x => x.Id == id) is { } sample)
+        { input.UserName = input.Password = sample.UserName; message = null; }
+    }
+    private void LoginUser()
+    {
+        if (busy) return;
+        busy = true;
+        try
+        {
+            var result = Accounts.Login(input.UserName, input.Password);
+            input.Password = "";
+            message = result == AccountResult.Saved ? null : CourseAccountText.Message(result);
+            if (result == AccountResult.Saved) Navigation.NavigateTo(Accounts.StartPath);
+        }
+        finally { busy = false; }
+    }
+    private sealed class LoginInput { public string UserName { get; set; } = ""; public string Password { get; set; } = ""; }
+}

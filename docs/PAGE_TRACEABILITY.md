@@ -1,18 +1,18 @@
 # ارتباط صفحات با نیازمندی‌ها و موارد کاربرد
 
-این سند مستقل، نقشهٔ طراحی و انتقال است. وجود یک ردیف به معنی پیاده‌سازی یا آزمون آن نیست. چهار صفحهٔ عمومی منتقل شده‌اند؛ مدیریت محتوا و سایر صفحات هنوز برنامه‌ریزی‌شده‌اند. این نقشه به‌معنی تکمیل فاز دوم نیست.
+این سند مستقل، نقشهٔ طراحی و انتقال است. وجود یک ردیف به معنی پیاده‌سازی یا آزمون آن نیست. بخش عمومی و جریان حساب‌های نمونه منتقل شده‌اند؛ پروندهٔ اعضا، محتوا و بخش‌های مالی هنوز باقی‌اند. این نقشه به‌معنی تکمیل فاز دوم نیست.
 
 مخزن: https://github.com/shirahmadjawadi/web-design-course
 
 | صفحه یا بخش | مسیر طراحی | نیازمندی‌ها | Use Case | نقش‌های مرتبط در تحلیل | وضعیت |
 | --- | --- | --- | --- | --- | --- |
-| Account/Pages/Login | /Account/Login | FR-01 | UC-14 | عضو صندوق، مدیر صندوق، مدیر مالی، مدیر کل | برنامه‌ریزی‌شده |
-| Layout/NavMenu | جزء مشترک در چیدمان یا پرونده | FR-01، FR-59 | UC-14، UC-43 | عضو صندوق، مدیر صندوق، مدیر مالی، مدیر کل | برنامه‌ریزی‌شده |
-| Account/Pages/AccessDenied | /Account/AccessDenied | FR-02 | UC-02، UC-09، UC-13، UC-14، UC-21 | عضو صندوق، مدیر صندوق، مدیر مالی، مدیر کل | برنامه‌ریزی‌شده |
-| AccountAdministration | /super-admin/users | FR-02، FR-03، FR-04، FR-51 | UC-02، UC-09، UC-13، UC-14، UC-15، UC-21، UC-40 | عضو صندوق، مدیر صندوق، مدیر مالی، مدیر کل | برنامه‌ریزی‌شده |
+| Account/Pages/Login | /Account/Login | FR-01 | UC-14 | عضو صندوق، مدیر صندوق، مدیر مالی، مدیر کل | نمونهٔ حساب پیاده شده؛ جزئیات در ACCOUNT_DEMO.md |
+| Layout/NavMenu | جزء مشترک در چیدمان یا پرونده | FR-01، FR-59 | UC-14، UC-43 | عضو صندوق، مدیر صندوق، مدیر مالی، مدیر کل | نمونهٔ حساب پیاده شده؛ جزئیات در ACCOUNT_DEMO.md |
+| Account/Pages/AccessDenied | /Account/AccessDenied | FR-02 | UC-02، UC-09، UC-13، UC-14، UC-21 | عضو صندوق، مدیر صندوق، مدیر مالی، مدیر کل | نمونهٔ حساب پیاده شده؛ جزئیات در ACCOUNT_DEMO.md |
+| AccountAdministration | /super-admin/users | FR-02، FR-03، FR-04، FR-51 | UC-02، UC-09، UC-13، UC-14، UC-15، UC-21، UC-40 | عضو صندوق، مدیر صندوق، مدیر مالی، مدیر کل | نمونهٔ حساب پیاده شده؛ جزئیات در ACCOUNT_DEMO.md |
 | MyEmployeeProfile | /employee/profile | FR-02، FR-15 | UC-02، UC-09، UC-13، UC-14، UC-21 | عضو صندوق، مدیر صندوق، مدیر مالی، مدیر کل | برنامه‌ریزی‌شده |
-| Account/Pages/Manage/AcceptFundDocuments | /Account/Manage/AcceptFundDocuments | FR-05 | UC-16 | عضو صندوق، مدیر صندوق، مدیر مالی، مدیر کل | برنامه‌ریزی‌شده |
-| Account/Pages/Manage/ChangePassword | /Account/Manage/ChangePassword | FR-06 | UC-17 | عضو صندوق، مدیر صندوق، مدیر مالی، مدیر کل | برنامه‌ریزی‌شده |
+| Account/Pages/Manage/AcceptFundDocuments | /Account/Manage/AcceptFundDocuments | FR-05 | UC-16 | عضو صندوق، مدیر صندوق، مدیر مالی، مدیر کل | نمونهٔ حساب پیاده شده؛ جزئیات در ACCOUNT_DEMO.md |
+| Account/Pages/Manage/ChangePassword | /Account/Manage/ChangePassword | FR-06 | UC-17 | عضو صندوق، مدیر صندوق، مدیر مالی، مدیر کل | نمونهٔ حساب پیاده شده؛ جزئیات در ACCOUNT_DEMO.md |
 | Account/Pages/Manage/TwoFactorAuthentication | /Account/Manage/TwoFactorAuthentication | FR-07 | UC-18 | عضو صندوق، مدیر صندوق، مدیر مالی، مدیر کل | برنامه‌ریزی‌شده |
 | Account/Pages/ForgotPassword | /Account/ForgotPassword | FR-08 | UC-19 | عضو صندوق، مدیر صندوق، مدیر مالی، مدیر کل | برنامه‌ریزی‌شده |
 | Account/Pages/Manage/Email | /Account/Manage/Email | FR-08 | UC-19 | عضو صندوق، مدیر صندوق، مدیر مالی، مدیر کل | برنامه‌ریزی‌شده |
@@ -47,9 +47,9 @@
 | EmployeeProducts | /employee/products | FR-46، FR-49 | UC-05، UC-38، UC-39 | عضو صندوق، مدیر صندوق، مدیر مالی | برنامه‌ریزی‌شده |
 | ProductOrders | /employee/product-orders، /admin/product-orders، /financial-admin/purchase-orders | FR-47، FR-48 | UC-05، UC-38 | عضو صندوق، مدیر صندوق | برنامه‌ریزی‌شده |
 | PurchaseProcessing | /financial-admin/purchases | FR-49، FR-50 | UC-38، UC-39 | عضو صندوق، مدیر صندوق، مدیر مالی | برنامه‌ریزی‌شده |
-| AdminDashboard | /admin | FR-51، FR-59 | UC-40، UC-43 | عضو صندوق، مدیر صندوق، مدیر مالی | برنامه‌ریزی‌شده |
-| FinancialAdminDashboard | /financial-admin | FR-51 | UC-40 | عضو صندوق، مدیر صندوق، مدیر مالی | برنامه‌ریزی‌شده |
-| EmployeeDashboard | /employee | FR-51 | UC-40 | عضو صندوق، مدیر صندوق، مدیر مالی | برنامه‌ریزی‌شده |
+| AdminDashboard | /admin | FR-51، FR-59 | UC-40، UC-43 | عضو صندوق، مدیر صندوق، مدیر مالی | فقط خلاصهٔ حساب؛ داده و کارهای مالی باقی است |
+| FinancialAdminDashboard | /financial-admin | FR-51 | UC-40 | عضو صندوق، مدیر صندوق، مدیر مالی | فقط خلاصهٔ حساب؛ داده و کارهای مالی باقی است |
+| EmployeeDashboard | /employee | FR-51 | UC-40 | عضو صندوق، مدیر صندوق، مدیر مالی | فقط خلاصهٔ حساب؛ داده و کارهای مالی باقی است |
 | EmployeeContributions | /employee/contributions | FR-52 | UC-02 | عضو صندوق | برنامه‌ریزی‌شده |
 | EmployeeBalanceAdjustments | /employee/balance-adjustments | FR-52 | UC-02 | عضو صندوق | برنامه‌ریزی‌شده |
 | EmployeeFinancialCorrections | /employee/corrections | FR-52 | UC-02 | عضو صندوق | برنامه‌ریزی‌شده |
@@ -340,3 +340,9 @@ FR-02 کنترل دسترسی و مالکیت در همهٔ عملیات مرت�
 FR-51 برای مدیرکل در تحلیل پیشین داشبورد مستقل قطعی ندارد. در طراحی، خلاصهٔ حساب‌ها و کارهای مربوط به اختیار همان نقش در بخش مدیریت حساب‌ها نمایش داده می‌شود؛ اختیار مدیر صندوق یا مدیر مالی به مدیرکل اضافه نمی‌شود. این تفسیر باید در گزارش نهایی آشکار بماند.
 
 FR-08 وابسته به فعال‌بودن خدمات ایمیلی است؛ تعامل آموزشی آن نباید ایمیل واقعی ارسال کند. FR-61 فقط محیط آموزشی کنترل زمان است. نیازمندی‌های امنیت سمت سرور و استقرار با نمایش ظاهری احراز نمی‌شوند و در گزارش به‌عنوان مسئولیت فاز مربوط توضیح داده خواهند شد.
+
+## به‌روزرسانی حساب‌ها
+
+FR-01، FR-03، FR-05 و FR-06 در جریان ساختگی اجرا شده‌اند. FR-02 در صفحات و عملیات حساب کنترل شده و باید در سایر بخش‌ها نیز تکمیل شود. FR-04 مدیریت حساب موجود را پوشش می‌دهد؛ ساخت حساب عادی همراه پرونده در مرحلهٔ اعضا تکمیل خواهد شد. FR-51 فعلاً خلاصهٔ حساب نقش را دارد؛ داشبورد مالی و کارهای نیازمند رسیدگی هنوز باقی‌اند.
+
+پنل مدیرکل با مسیر /super-admin به خلاصهٔ حساب‌ها دسترسی دارد؛ اختیار اختصاصی مدیر صندوق یا مدیر مالی به آن اضافه نشده است. مستند ACCOUNT_DEMO.md مقصد، داده، عملیات و محل دسترسی صفحه‌های منتقل‌شده را توضیح می‌دهد.

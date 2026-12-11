@@ -5,6 +5,8 @@ using Microsoft.AspNetCore.DataProtection.KeyManagement;
 using UniversityLoanFund.Application.Content;
 using UniversityLoanFund.Infrastructure.Content;
 using UniversityLoanFund.Web.Components;
+using UniversityLoanFund.Application.Accounts;
+using UniversityLoanFund.Infrastructure.Accounts;
 
 var builder = WebApplication.CreateBuilder(args);
 // This course composition deliberately ignores machine/deployment configuration.
@@ -20,9 +22,15 @@ builder.Services.AddLocalization(options => options.ResourcesPath = "Resources")
 builder.Services.AddSingleton<IPublicContentStore>(_ => JsonPublicContentStore.Load(
     Path.Combine(AppContext.BaseDirectory, "Data", "public-content.json")));
 builder.Services.AddScoped<FundContentService>();
+builder.Services.AddSingleton(TimeProvider.System);
+builder.Services.AddSingleton(_ => JsonCourseAccountStore.LoadSeed(Path.Combine(AppContext.BaseDirectory, "Data", "accounts.json")));
+builder.Services.AddScoped<ICourseAccountStore, JsonCourseAccountStore>();
+builder.Services.AddScoped<CourseAccountService>();
+builder.Services.AddAntiforgery(options => options.Cookie.Name = ".LoanFund.Course.Antiforgery");
 
 var app = builder.Build();
 _ = app.Services.GetRequiredService<IPublicContentStore>();
+_ = app.Services.GetRequiredService<UniversityLoanFund.Domain.Accounts.CourseAccountData>();
 app.UseExceptionHandler("/Error");
 app.Use(async (context, next) =>
 {

@@ -1,0 +1,18 @@
+@page "/super-admin"
+@page "/admin"
+@page "/financial-admin"
+@page "/employee"
+@page "/Account/Manage"
+@inject CourseAccountService Accounts
+<PageTitle>پنل حساب نمونه</PageTitle>
+@if (Accounts.Current is { } user)
+{
+    <section class="dashboard-welcome p-4 mb-4 rounded"><h1>پنل @CourseAccountText.Role(user.Role)</h1><p>@user.DisplayName</p></section>
+    <div class="row g-3">
+        <section class="col-md-6"><div class="card p-3"><h2 class="h5">اطلاعات حساب</h2><dl><dt>نام کاربری نمونه</dt><dd class="ltr">@user.UserName</dd><dt>وضعیت</dt><dd>فعال</dd><dt>پذیرش مقررات</dt><dd>@(user.DocumentsAcceptedAtUtc is { } date ? PersianDateFormatter.FormatTehran(date) : "ثبت نشده")</dd></dl><a href="Account/Manage/ChangePassword">تغییر رمز نمونه</a></div></section>
+        @if (Accounts.CanManageAccounts)
+        {
+            <section class="col-md-6"><div class="card p-3"><h2 class="h5">حساب‌های در دسترس</h2><p>@Accounts.List(null, 1).TotalCount حساب</p><a href="super-admin/users">مدیریت حساب‌ها</a></div></section>
+        }
+    </div>
+}
