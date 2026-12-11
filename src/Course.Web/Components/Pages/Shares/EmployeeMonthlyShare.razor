@@ -1,0 +1,28 @@
+@page "/employee/monthly-share"
+@inject CourseShareService Shares
+<PageTitle>سهم ماهانهٔ من</PageTitle>
+@{ var state=Shares.Own; }
+<h1>سهم ماهانهٔ من</h1><HelpPanel><p>انتخاب سهم، پرداخت یا موجودی ایجاد نمی‌کند. درخواست تغییر پس از تأیید مدیر مالی از ابتدای ماه شمسی بعد اعمال می‌شود.</p></HelpPanel>
+<StatusMessage Message="@result?.Message" IsError="@(result is { Saved:false })" />
+@if(state is null) { <p>پروندهٔ متصل پیدا نشد.</p> }
+else {
+<section class="card p-3 mb-3"><h2 class="h5">سهم فعلی</h2><p>@(state.Current is { } current ? $"{current.AmountRials:N0} ریال — از {PersianDateFormatter.Format(current.EffectiveDate)}" : "هنوز انتخاب نشده است")</p></section>
+@if(state.Scheduled is { } scheduled) { <p class="alert alert-info">سهم آینده: @scheduled.AmountRials.ToString("N0") ریال از @PersianDateFormatter.Format(scheduled.EffectiveDate)</p> }
+@if(state.Scheduled is null && !state.Requests.Any(x=>x.Status=="Pending")) {
+<EditForm Model="input" FormName="course-own-share" OnSubmit="Save"><label for="own-share-option">مبلغ فعال</label><InputSelect id="own-share-option" class="form-select mb-2" @bind-Value="input.OptionId"><option value="@Guid.Empty">انتخاب کنید</option>@foreach(var option in Shares.ActiveOptions.Where(x=>x.AmountRials!=state.Current?.AmountRials)){<option value="@option.Id">@option.AmountRials.ToString("N0") ریال</option>}</InputSelect>
+@if(state.Current is not null) { <label for="share-explanation">توضیح اختیاری</label><InputTextArea id="share-explanation" class="form-control mb-2" @bind-Value="input.Explanation" maxlength="500" /> }
+<button type="submit" class="btn btn-primary">@(state.Current is null ? "ثبت انتخاب اولیه" : "ثبت درخواست تغییر")</button></EditForm>
+} else { <p>تا تعیین تکلیف درخواست یا رسیدن تاریخ تغییر آینده، درخواست جدید ثبت نمی‌شود.</p> }
+<h2 class="h5 mt-4">تاریخچهٔ درخواست‌ها</h2>
+@if(state.Requests.Count==0){<p>درخواستی ثبت نشده است.</p>}
+@foreach(var request in state.Requests){<article class="card p-3 mb-2"><p>@CourseShareService.StatusText(request.Status) — @request.Request.AmountRials.ToString("N0") ریال</p><p>@PersianDateFormatter.FormatTehran(request.Request.OccurredAtUtc) — @request.Request.Explanation</p><p>@request.ReviewNote</p>@if(request.EffectiveDate is {} date){<p>شروع: @PersianDateFormatter.Format(date)</p>}@if(request.Status=="Pending"){<button class="btn btn-outline-danger" @onclick="()=>cancelId=request.Request.Id">لغو درخواست</button>}</article>}
+<h2 class="h5 mt-4">سوابق انتخاب و تغییر سهم</h2>
+@foreach(var selection in state.Selections){<p>@selection.AmountRials.ToString("N0") ریال — از @PersianDateFormatter.Format(selection.EffectiveDate) — @selection.Reason</p>}
+}
+<ConfirmationDialog Open="@(cancelId.HasValue)" Title="لغو درخواست تغییر سهم" ConfirmText="لغو درخواست" CancelText="بازگشت" OnConfirm="Cancel" OnClose="()=>cancelId=null"><p>درخواست لغو می‌شود و سابقهٔ آن باقی می‌ماند.</p></ConfirmationDialog>
+@code {
+    private Input input=new(); private ShareResult? result; private Guid? cancelId;
+    private void Save(){result=Shares.Own?.Current is null ? Shares.SelectInitial(input.OptionId) : Shares.RequestChange(input.OptionId,input.Explanation);if(result.Saved)input=new();}
+    private void Cancel(){if(cancelId is {} id)result=Shares.Cancel(id);cancelId=null;}
+    private sealed class Input{public Guid OptionId{get;set;}public string Explanation{get;set;}="";}
+}

@@ -262,7 +262,7 @@
     "pages": [
       "MonthlyShareOptions"
     ],
-    "implementationStatus": "Planned"
+    "implementationStatus": "ShareDemoImplemented"
   },
   {
     "number": 19,
@@ -278,7 +278,7 @@
       "NewEmployee",
       "EmployeeMonthlyShare"
     ],
-    "implementationStatus": "PartialInitialShareAtRegistration"
+    "implementationStatus": "ShareDemoImplemented"
   },
   {
     "number": 20,
@@ -292,7 +292,7 @@
     "pages": [
       "EmployeeMonthlyShare"
     ],
-    "implementationStatus": "Planned"
+    "implementationStatus": "ShareDemoImplemented"
   },
   {
     "number": 21,
@@ -304,9 +304,10 @@
       "UC-12"
     ],
     "pages": [
-      "MonthlyShareChangeReview"
+      "MonthlyShareChangeReview",
+      "MonthlyShareChangeRequests"
     ],
-    "implementationStatus": "Planned"
+    "implementationStatus": "ShareDemoImplemented"
   },
   {
     "number": 22,
@@ -320,7 +321,7 @@
     "pages": [
       "EditEmployeeProfile"
     ],
-    "implementationStatus": "Planned"
+    "implementationStatus": "ShareDemoImplemented"
   },
   {
     "number": 23,
@@ -332,9 +333,10 @@
       "UC-27"
     ],
     "pages": [
-      "EmployeeMonthlyShare"
+      "EmployeeMonthlyShare",
+      "MonthlyShareChangeRequests"
     ],
-    "implementationStatus": "Planned"
+    "implementationStatus": "ShareDemoImplemented"
   },
   {
     "number": 24,

@@ -30,7 +30,7 @@ public static class JsonCourseMemberData
             if (member.Id == Guid.Empty || member.Version != 1 || member.CreatedAtUtc.Offset != TimeSpan.Zero ||
                 !CourseMemberRules.NormalizePersianName(member.FirstName, "FirstName").IsValid || !CourseMemberRules.NormalizePersianName(member.LastName, "LastName").IsValid ||
                 !CourseMemberRules.NormalizeEmail(member.Email).IsValid || !CourseMemberRules.NormalizePersonnelCode(member.PersonnelCode, accounts.PersonnelCodeRequired).IsValid ||
-                !data.InitialShareOptionsRials.Contains(member.InitialShareRials) || account?.EmployeeId != member.Id || account.InitialShareRials != member.InitialShareRials)
+                member.InitialShareRials is <= 0 || account?.EmployeeId != member.Id || account.InitialShareRials != member.InitialShareRials)
                 throw new InvalidDataException("Invalid linked member seed.");
         }
         return data;

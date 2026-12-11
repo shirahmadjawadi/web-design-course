@@ -1,6 +1,7 @@
 @inherits LayoutComponentBase
 @implements IDisposable
 @inject CourseAccountService Accounts
+@inject CourseShareService Shares
 @inject NavigationManager Navigation
 <a href="#main-content" class="skip-link">رفتن به محتوای اصلی</a>
 <header class="course-header">
@@ -21,6 +22,9 @@
             @if (Accounts.CanManageAccounts) { <NavLink href="super-admin/users">مدیریت حساب‌ها</NavLink> }
             @if (Accounts.CanManageMembers) { <NavLink href="admin/employees">اعضا</NavLink> }
             @if (Accounts.HasLinkedEmployee) { <NavLink href="employee/profile">پروندهٔ من</NavLink> }
+            @if (Accounts.HasLinkedEmployee) { <NavLink href="employee/monthly-share">سهم ماهانهٔ من</NavLink> }
+            @if (Accounts.IsFundAdmin) { <NavLink href="admin/monthly-share-options">مبالغ سهم</NavLink> }
+            @if (Accounts.IsFinancialAdmin) { <NavLink href="financial-admin/monthly-share-requests">درخواست تغییر سهم (@Shares.PendingCount)</NavLink> }
             @if (Accounts.IsFundAdmin) { <NavLink href="admin/membership-eligibility">سوابق عضویت</NavLink> }
             @if (Accounts.IsFinancialAdmin) { <NavLink href="financial-admin/opening-balance-proposals">موجودی اولیه</NavLink> }
             @if (Accounts.IsReady) { <NavLink href="Account/Manage/ChangePassword">تغییر رمز</NavLink> }
@@ -33,8 +37,8 @@
 <footer class="course-footer">سامانهٔ نمونهٔ صندوق وام — پروژهٔ درس طراحی وب</footer>
 <div id="blazor-error-ui" role="alert">ارتباط صفحه قطع شد. <a href="" class="reload">بارگذاری مجدد</a></div>
 @code {
-    protected override void OnInitialized() => Accounts.Changed += Changed;
+    protected override void OnInitialized() { Accounts.Changed += Changed; Shares.Changed += Changed; }
     private void Changed() => _ = InvokeAsync(StateHasChanged);
     private void Logout() { Accounts.Logout(); Navigation.NavigateTo("/Account/Login"); }
-    public void Dispose() => Accounts.Changed -= Changed;
+    public void Dispose() { Accounts.Changed -= Changed; Shares.Changed -= Changed; }
 }

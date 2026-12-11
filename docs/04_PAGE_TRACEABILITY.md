@@ -24,9 +24,10 @@
 | EmployeeImport | /admin/employees/import | FR-13، FR-14 | UC-21 | مدیر صندوق، مدیر کل | نمایش تعاملی با JSON؛ جزئیات در 10_MEMBERS_DEMO.md |
 | MembershipEligibilityAdministration | /admin/membership-eligibility | FR-16 | UC-22 | مدیر صندوق | نمایش تعاملی با JSON؛ جزئیات در 10_MEMBERS_DEMO.md |
 | OpeningBalanceProposals | /financial-admin/opening-balance-proposals | FR-17 | UC-23 | مدیر مالی | نمایش تعاملی با JSON؛ جزئیات در 10_MEMBERS_DEMO.md |
-| MonthlyShareOptions | /admin/monthly-share-options | FR-18 | UC-24 | مدیر صندوق | برنامه‌ریزی‌شده |
-| EmployeeMonthlyShare | /employee/monthly-share | FR-19، FR-20، FR-23 | UC-04، UC-08، UC-25، UC-27 | عضو صندوق، مدیر صندوق، مدیر کل | برنامه‌ریزی‌شده |
-| MonthlyShareChangeReview | /financial-admin/monthly-share-requests/{Id:guid} | FR-21 | UC-12 | مدیر مالی | برنامه‌ریزی‌شده |
+| MonthlyShareOptions | /admin/monthly-share-options | FR-18 | UC-24 | مدیر صندوق | نمایش تعاملی سهم؛ جزئیات در 11_SHARES_DEMO.md |
+| EmployeeMonthlyShare | /employee/monthly-share | FR-19، FR-20، FR-23 | UC-04، UC-08، UC-25، UC-27 | عضو صندوق، مدیر صندوق، مدیر کل | نمایش تعاملی سهم؛ جزئیات در 11_SHARES_DEMO.md |
+| MonthlyShareChangeRequests | /financial-admin/monthly-share-requests | FR-21، FR-23 | UC-12 | مدیر مالی | نمایش تعاملی سهم؛ جزئیات در 11_SHARES_DEMO.md |
+| MonthlyShareChangeReview | /financial-admin/monthly-share-requests/{Id:guid} | FR-21 | UC-12 | مدیر مالی | نمایش تعاملی سهم؛ جزئیات در 11_SHARES_DEMO.md |
 | MonthlyProcessingSettings | /financial-admin/monthly-processing | FR-24 | UC-28 | مدیر مالی | برنامه‌ریزی‌شده |
 | MonthlyContributionProcessing | /financial-admin/monthly-contributions | FR-25، FR-26 | UC-11 | مدیر مالی | برنامه‌ریزی‌شده |
 | LoanPolicySettings | /admin/loan-policy | FR-27 | UC-29 | مدیر صندوق | برنامه‌ریزی‌شده |
@@ -351,3 +352,7 @@ FR-01، FR-03، FR-05 و FR-06 در جریان ساختگی اجرا شده‌ا
 ## مرحلهٔ اعضا
 
 ثبت عضو و حساب متصل، جست‌وجو و فیلتر و صفحه‌بندی، ویرایش و تاریخچه، پروندهٔ شخصی، الگوی اکسل و پیش‌نمایش قابل اصلاح و تأیید گروهی، شواهد عضویت و تصمیم موجودی اولیه در نمونهٔ JSON اجرا شده‌اند. صفحهٔ `/admin/employees/{Id:guid}` نیز برای مشاهدهٔ پرونده و تاریخچه در دسترس مدیران مجاز است. شرح هدف، داده، عملیات و محل دسترسی هر صفحه در 10_MEMBERS_DEMO.md ثبت شده است. FR-19 فقط تعیین سهم در ثبت عضو را پوشش می‌دهد؛ انتخاب سهم عضو فاقد سهم و FR-22 در مرحلهٔ سهم‌ها باقی‌اند. فیلدهای تکمیلی مطلوب هنوز اجرا نشده‌اند. همهٔ عملیات این مرحله موقتی و مخصوص همان نشست‌اند.
+
+## مرحلهٔ سهم ماهانه
+
+FR-18 تا FR-23 در جریان JSON اجرا شده‌اند: مبالغ فعال و پیش‌فرض، انتخاب اولیهٔ عضو فاقد سهم، درخواست و لغو، تصمیم مدیر مالی، تغییر مستند مدیر مجاز و نمایش سوابق و تغییر آینده. کنترل تغییر سهم در EditEmployeeProfile اضافه شده است. پردازش دوره‌ها و وصول سهم (FR-24 تا FR-26) هنوز باقی است. جزئیات صفحه، نقش، اطلاعات و عملیات در 11_SHARES_DEMO.md آمده است.

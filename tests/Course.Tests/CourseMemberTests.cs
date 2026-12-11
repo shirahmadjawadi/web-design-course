@@ -4,6 +4,8 @@ using UniversityLoanFund.Domain.Accounts;
 using UniversityLoanFund.Domain.Members;
 using UniversityLoanFund.Infrastructure.Accounts;
 using UniversityLoanFund.Infrastructure.Members;
+using UniversityLoanFund.Infrastructure.Shares;
+using UniversityLoanFund.Application.Shares;
 
 namespace Course.Tests;
 
@@ -16,7 +18,8 @@ public sealed class CourseMemberTests
         var data = JsonCourseMemberData.LoadSeed(Path.Combine(AppContext.BaseDirectory, "Data/members.json"), seed);
         var time = TimeProvider.System;
         var accounts = new CourseAccountService(store, time);
-        return (accounts, new(data, accounts, store, time), data, store);
+        var shares = new CourseShareService(JsonCourseShareData.LoadSeed(Path.Combine(AppContext.BaseDirectory, "Data/shares.json"), data), data, accounts, time);
+        return (accounts, new(data, accounts, store, time, shares), data, store);
     }
     private static void Ready(CourseAccountService accounts, string role)
     {

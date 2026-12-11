@@ -9,6 +9,8 @@ using UniversityLoanFund.Application.Accounts;
 using UniversityLoanFund.Infrastructure.Accounts;
 using UniversityLoanFund.Application.Members;
 using UniversityLoanFund.Infrastructure.Members;
+using UniversityLoanFund.Application.Shares;
+using UniversityLoanFund.Infrastructure.Shares;
 
 var builder = WebApplication.CreateBuilder(args);
 // This course composition deliberately ignores machine/deployment configuration.
@@ -31,6 +33,9 @@ builder.Services.AddScoped<CourseAccountService>();
 builder.Services.AddSingleton(provider => new MemberSeed(JsonCourseMemberData.LoadSeed(Path.Combine(AppContext.BaseDirectory, "Data", "members.json"), provider.GetRequiredService<UniversityLoanFund.Domain.Accounts.CourseAccountData>())));
 builder.Services.AddScoped(provider => JsonCourseMemberData.Clone(provider.GetRequiredService<MemberSeed>().Data));
 builder.Services.AddScoped<CourseMemberService>();
+builder.Services.AddSingleton(provider => new ShareSeed(JsonCourseShareData.LoadSeed(Path.Combine(AppContext.BaseDirectory, "Data", "shares.json"), provider.GetRequiredService<MemberSeed>().Data)));
+builder.Services.AddScoped(provider => JsonCourseShareData.Clone(provider.GetRequiredService<ShareSeed>().Data));
+builder.Services.AddScoped<CourseShareService>();
 builder.Services.AddSingleton<ICourseMemberWorkbook, CourseMemberWorkbook>();
 builder.Services.AddAntiforgery(options => options.Cookie.Name = ".LoanFund.Course.Antiforgery");
 
@@ -38,6 +43,7 @@ var app = builder.Build();
 _ = app.Services.GetRequiredService<IPublicContentStore>();
 _ = app.Services.GetRequiredService<UniversityLoanFund.Domain.Accounts.CourseAccountData>();
 _ = app.Services.GetRequiredService<MemberSeed>();
+_ = app.Services.GetRequiredService<ShareSeed>();
 app.UseExceptionHandler("/Error");
 app.Use(async (context, next) =>
 {
@@ -71,3 +77,4 @@ app.Run();
 
 public partial class Program;
 internal sealed record MemberSeed(UniversityLoanFund.Domain.Members.CourseMemberData Data);
+internal sealed record ShareSeed(UniversityLoanFund.Domain.Shares.CourseShareData Data);

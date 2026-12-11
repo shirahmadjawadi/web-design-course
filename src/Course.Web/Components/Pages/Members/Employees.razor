@@ -14,7 +14,7 @@
         @for (var index = 0; index < result.Items.Count; index++)
         {
             var item = result.Items[index];
-            <tr><td>@((result.Page - 1) * 5 + index + 1)</td><td><bdi>@item.PersonnelCode</bdi></td><td>@item.FirstName @item.LastName</td><td><bdi>@item.UserName</bdi></td><td>@(item.Active ? "فعال" : "غیرفعال")</td><td>@item.InitialShareRials.ToString("N0")</td><td><a href="@($"admin/employees/{item.Id}")">پرونده</a> · <a href="@($"admin/employees/{item.Id}/edit")">ویرایش</a></td></tr>
+            <tr><td>@((result.Page - 1) * 5 + index + 1)</td><td><bdi>@item.PersonnelCode</bdi></td><td>@item.FirstName @item.LastName</td><td><bdi>@item.UserName</bdi></td><td>@(item.Active ? "فعال" : "غیرفعال")</td><td>@(item.InitialShareRials?.ToString("N0") ?? "انتخاب نشده")</td><td><a href="@($"admin/employees/{item.Id}")">پرونده</a> · <a href="@($"admin/employees/{item.Id}/edit")">ویرایش</a></td></tr>
         }
         </tbody></table></div>
         <Pager Page="result.Page" HasNext="@(result.Page * 5 < result.TotalCount)" TotalPages="@Math.Max(1, (result.TotalCount + 4) / 5)" OnPrevious="() => page = result.Page - 1" OnNext="() => page = result.Page + 1" OnPageSelected="value => page = value" />

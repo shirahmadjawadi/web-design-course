@@ -1,0 +1,27 @@
+@page "/financial-admin/monthly-share-requests"
+@page "/financial-admin/monthly-share-requests/{Id:guid}"
+@inject CourseShareService Shares
+<PageTitle>درخواست‌های تغییر سهم</PageTitle>
+<h1>درخواست‌های تغییر سهم</h1>
+@if(Id==Guid.Empty){
+    var page=Shares.Requests(search,status,pageNumber);
+    <SearchBox Id="share-search" Label="جست‌وجوی عضو" Placeholder="نام یا کد پرسنلی" ButtonText="جست‌وجو" Value="@search" ValueChanged="v=>search=v" OnSearch="()=>pageNumber=1" />
+    <label for="share-filter">وضعیت</label><select id="share-filter" class="form-select mb-3" @bind="status" @bind:after="ResetPage"><option value="">همه</option>@foreach(var value in new[]{"Pending","Approved","Rejected","Cancelled"}){<option value="@value">@CourseShareService.StatusText(value)</option>}</select>
+    <p>@(page.TotalCount) نتیجه</p>
+    @foreach(var request in page.Items){<article class="card p-3 mb-2"><a href="@($"financial-admin/monthly-share-requests/{request.Request.Id}")">@request.PersonnelCode — @request.MemberName</a><p>@request.Request.AmountRials.ToString("N0") ریال — @CourseShareService.StatusText(request.Status)</p></article>}
+    <Pager Page="page.Page" TotalPages="@Math.Max(1,(page.TotalCount+4)/5)" HasNext="@(page.Page*5<page.TotalCount)" OnPrevious="()=>pageNumber=page.Page-1" OnNext="()=>pageNumber=page.Page+1" />
+}else{
+    var request=Shares.Request(Id);
+    <p><a href="financial-admin/monthly-share-requests">بازگشت به فهرست</a></p>
+    @if(request is null){<p>درخواست پیدا نشد.</p>}else{
+    <dl class="profile-grid"><div><dt>عضو</dt><dd>@request.MemberName — @request.PersonnelCode</dd></div><div><dt>سهم فعلی (ریال)</dt><dd>@request.CurrentAmountRials?.ToString("N0")</dd></div><div><dt>مبلغ درخواستی (ریال)</dt><dd>@request.Request.AmountRials.ToString("N0")</dd></div><div><dt>وضعیت</dt><dd>@CourseShareService.StatusText(request.Status)</dd></div><div><dt>توضیح عضو</dt><dd>@request.Request.Explanation</dd></div><div><dt>دلیل تصمیم</dt><dd>@request.ReviewNote</dd></div></dl>
+    @if(request.EffectiveDate is {} date){<p>تاریخ اثر: @PersianDateFormatter.Format(date)</p>}
+    @if(request.Status=="Pending"){<label for="share-note">دلیل تصمیم (برای رد الزامی)</label><textarea id="share-note" class="form-control mb-3" maxlength="1000" @bind="note"></textarea><p>تأیید، سهم آینده را از @PersianDateFormatter.Format(Shares.NextEffectiveDate) برنامه‌ریزی می‌کند.</p><button class="btn btn-success" @onclick="()=>Ask(true)">تأیید</button> <button class="btn btn-outline-danger" @onclick="()=>Ask(false)">رد</button>}
+    }
+}
+<StatusMessage Message="@result?.Message" IsError="@(result is { Saved:false })" />
+<ConfirmationDialog Open="confirming" Title="ثبت تصمیم تغییر سهم" ConfirmText="ثبت تصمیم" CancelText="بازگشت" OnConfirm="Decide" OnClose="()=>confirming=false"><p>@(approve?"تأیید درخواست و تعیین سهم ماه بعد":"رد درخواست با ثبت دلیل")</p></ConfirmationDialog>
+@code{[Parameter]public Guid Id{get;set;}private string search="",status="",note="";private int pageNumber=1;private bool confirming,approve;private ShareResult?result;
+protected override void OnParametersSet(){note="";result=null;confirming=false;}
+public override Task SetParametersAsync(ParameterView parameters){Id=Guid.Empty;return base.SetParametersAsync(parameters);}
+private void ResetPage()=>pageNumber=1;private void Ask(bool value){approve=value;confirming=true;}private void Decide(){result=Shares.Review(Id,approve,note);confirming=false;}}

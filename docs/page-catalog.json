@@ -391,7 +391,9 @@
       "مدیر صندوق"
     ],
     "source": "Components/Pages/MonthlyShareOptions.razor",
-    "status": "Planned"
+    "status": "ShareDemoImplemented",
+    "implementedFile": "src/Course.Web/Components/Pages/Shares/MonthlyShareOptions.razor",
+    "evidence": "docs/11_SHARES_DEMO.md; docs/08_VALIDATION.md"
   },
   {
     "name": "EmployeeMonthlyShare",
@@ -415,7 +417,9 @@
       "مدیر کل"
     ],
     "source": "Components/Pages/EmployeeMonthlyShare.razor",
-    "status": "Planned"
+    "status": "ShareDemoImplemented",
+    "implementedFile": "src/Course.Web/Components/Pages/Shares/EmployeeMonthlyShare.razor",
+    "evidence": "docs/11_SHARES_DEMO.md; docs/08_VALIDATION.md"
   },
   {
     "name": "MonthlyShareChangeReview",
@@ -432,7 +436,9 @@
       "مدیر مالی"
     ],
     "source": "Components/Pages/MonthlyShareChangeReview.razor",
-    "status": "Planned"
+    "status": "ShareDemoImplemented",
+    "implementedFile": "src/Course.Web/Components/Pages/Shares/MonthlyShareChangeRequests.razor",
+    "evidence": "docs/11_SHARES_DEMO.md; docs/08_VALIDATION.md"
   },
   {
     "name": "MonthlyProcessingSettings",
@@ -1207,5 +1213,25 @@
     "status": "MemberDemoImplemented",
     "implementedFile": "src/Course.Web/Components/Pages/Members/EmployeeProfilePage.razor",
     "evidence": "docs/10_MEMBERS_DEMO.md; docs/08_VALIDATION.md"
+  },
+  {
+    "name": "MonthlyShareChangeRequests",
+    "routes": [
+      "/financial-admin/monthly-share-requests"
+    ],
+    "requirements": [
+      "FR-21",
+      "FR-23"
+    ],
+    "useCases": [
+      "UC-12"
+    ],
+    "roles": [
+      "مدیر مالی"
+    ],
+    "source": "Components/Pages/MonthlyShareChangeRequests.razor",
+    "status": "ShareDemoImplemented",
+    "implementedFile": "src/Course.Web/Components/Pages/Shares/MonthlyShareChangeRequests.razor",
+    "evidence": "docs/11_SHARES_DEMO.md"
   }
 ]

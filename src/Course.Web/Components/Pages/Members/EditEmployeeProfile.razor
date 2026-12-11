@@ -8,9 +8,10 @@ else
     @if (profile.InitialPassword) { <p class="alert alert-info">تغییر نام کاربری پس از تغییر رمز اولیه در دسترس است.</p> }
     <EditForm Model="input" FormName="edit-course-member" OnSubmit="Save">
         <MemberFormFields Model="input" Editing="true" PersonnelCodeRequired="@Members.PersonnelCodeRequired" UserNameLocked="@profile.InitialPassword" />
-        <p>تغییرات با حفظ تاریخچه ثبت می‌شوند. تغییر سهم در مرحلهٔ سهم‌ها انجام خواهد شد.</p>
+        <p>تغییرات با حفظ تاریخچه ثبت می‌شوند.</p>
         <StatusMessage Message="@result?.Message" IsError="@(result is { Saved: false })" /><button type="submit" class="btn btn-primary">ذخیرهٔ تغییرات</button>
     </EditForm>
+    <AdministratorMonthlyShare MemberId="Id" />
 }
 </div>
 @code {

@@ -67,7 +67,7 @@
       "isActive": true,
       "requiresPasswordChange": true,
       "documentsAcceptedAtUtc": null,
-      "initialShareRials": 20000000,
+      "initialShareRials": null,
       "version": 1,
       "failedAttempts": 0,
       "lockedUntilUtc": null

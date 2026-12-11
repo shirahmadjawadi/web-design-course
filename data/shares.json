@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "options": [
+    {
+      "id": "50000000-0000-0000-0000-000000000001",
+      "amountRials": 20000000,
+      "isActive": true,
+      "isDefault": true,
+      "displayOrder": 1,
+      "version": 1
+    },
+    {
+      "id": "50000000-0000-0000-0000-000000000002",
+      "amountRials": 40000000,
+      "isActive": true,
+      "isDefault": false,
+      "displayOrder": 2,
+      "version": 1
+    },
+    {
+      "id": "50000000-0000-0000-0000-000000000003",
+      "amountRials": 60000000,
+      "isActive": true,
+      "isDefault": false,
+      "displayOrder": 3,
+      "version": 1
+    }
+  ],
+  "selections": [
+    {
+      "id": "60000000-0000-0000-0000-000000000004",
+      "memberId": "40000000-0000-0000-0000-000000000004",
+      "optionId": "50000000-0000-0000-0000-000000000001",
+      "amountRials": 20000000,
+      "effectiveDate": "2026-01-01",
+      "actorId": "30000000-0000-0000-0000-000000000002",
+      "occurredAtUtc": "2026-01-01T00:00:00Z",
+      "reason": "انتخاب اولیهٔ ساختگی",
+      "requestId": null
+    },
+    {
+      "id": "60000000-0000-0000-0000-000000000006",
+      "memberId": "40000000-0000-0000-0000-000000000006",
+      "optionId": "50000000-0000-0000-0000-000000000001",
+      "amountRials": 20000000,
+      "effectiveDate": "2026-01-01",
+      "actorId": "30000000-0000-0000-0000-000000000002",
+      "occurredAtUtc": "2026-01-01T00:00:00Z",
+      "reason": "انتخاب اولیهٔ ساختگی",
+      "requestId": null
+    }
+  ],
+  "requests": [],
+  "decisions": [],
+  "optionEvents": []
+}

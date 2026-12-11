@@ -322,7 +322,7 @@
     "source": "Components/Pages/Employees.razor",
     "target": "src/Course.Web/Components/Pages/Members/Employees.razor",
     "sourceSha256": "6de311134797f9eaafe5d9eaa7857bc41128c07fe1b425b67caf0c4e162a2bc4",
-    "copiedSha256": "df3e16a5d1fe96c0b6933ba3201a79132b42ecb3b493246385a19bc7ff766587",
+    "copiedSha256": "86f0e4dcc6743c49df3a17bdf85e5b7dc0b5358c304e26316b230e1a6ff13000",
     "adapted": true,
     "lineEndings": "LF"
   },
@@ -338,7 +338,7 @@
     "source": "Components/Pages/EditEmployeeProfile.razor",
     "target": "src/Course.Web/Components/Pages/Members/EditEmployeeProfile.razor",
     "sourceSha256": "c87bc16042361f6d6c5e4ddd8a3f46d01dedaf00e875d2b7ddbc41e8e4c53e90",
-    "copiedSha256": "ffdae97e977ab42816f4e12f85d2a5816d75443af4fd1e9f8d32e0c5528c0f16",
+    "copiedSha256": "7faffe5f749010a20383bf755ad91773de6392c9fabb5d6abef9629857388e0c",
     "adapted": true,
     "lineEndings": "LF"
   },
@@ -370,7 +370,7 @@
     "source": "Components/Pages/EmployeeProfilePage.razor",
     "target": "src/Course.Web/Components/Pages/Members/EmployeeProfilePage.razor",
     "sourceSha256": "27087c2cd1e634dfce99c0a6136468885b8d29fcac1410910fbb93dd068e5278",
-    "copiedSha256": "f1b9b8838a3961cebc34d6989e6e44301703a91c8ce992087e468e47d1b875c2",
+    "copiedSha256": "4854611e1e9d7a727a76c0a23cb4e3ceb1d6f8659da2acd1951c8c898e966203",
     "adapted": true,
     "lineEndings": "LF"
   },
@@ -378,7 +378,7 @@
     "source": "Components/Pages/MyEmployeeProfile.razor",
     "target": "src/Course.Web/Components/Pages/Members/EmployeeProfilePage.razor",
     "sourceSha256": "a79ac2f6466370c67da9473e0df2b77eb73249b42f91e23197ff7e921a9073d5",
-    "copiedSha256": "f1b9b8838a3961cebc34d6989e6e44301703a91c8ce992087e468e47d1b875c2",
+    "copiedSha256": "4854611e1e9d7a727a76c0a23cb4e3ceb1d6f8659da2acd1951c8c898e966203",
     "adapted": true,
     "lineEndings": "LF"
   },
@@ -395,6 +395,54 @@
     "target": "src/Course.Web/Components/Shared/MemberFormFields.razor",
     "sourceSha256": "5b90832466564323d5bcc398bd3c39ef38b2f924511c1c138d598c7de09e1ff9",
     "copiedSha256": "eeb21b2d829a1f88a2caf708cba9aab9ca776b54f1562fa202d2316473cdeebb",
+    "adapted": true,
+    "lineEndings": "LF"
+  },
+  {
+    "source": "Components/Pages/MonthlyShareOptions.razor",
+    "target": "src/Course.Web/Components/Pages/Shares/MonthlyShareOptions.razor",
+    "sourceSha256": "4a1934bb7d650aef897e2d6bc5d83886582583d5596454f4b8bff2a7ae2b1773",
+    "copiedSha256": "6e8d9c477d9deba123c987d1876411b13a57a98521c61cc133ae3c07fa41e483",
+    "adapted": true,
+    "lineEndings": "LF"
+  },
+  {
+    "source": "Components/Pages/EmployeeMonthlyShare.razor",
+    "target": "src/Course.Web/Components/Pages/Shares/EmployeeMonthlyShare.razor",
+    "sourceSha256": "3c44c939cfc0224c9a43d02518a65ac4d2e102d374d33cce4b44ab349eb9e63f",
+    "copiedSha256": "f70fd46847f8c1bd107073ff6ddbdb4265b1d678a68bc07227bca17868c05b03",
+    "adapted": true,
+    "lineEndings": "LF"
+  },
+  {
+    "source": "Components/Pages/MonthlyShareChangeRequests.razor",
+    "target": "src/Course.Web/Components/Pages/Shares/MonthlyShareChangeRequests.razor",
+    "sourceSha256": "e715321171b73eb5acf341bb08135c3dc1e6e914254c0d28252597437b1f4f76",
+    "copiedSha256": "c9b8bbb239cf2835cd8ef7fb0fdedd548afed4dd148caf6452b609e1ebe7b179",
+    "adapted": true,
+    "lineEndings": "LF"
+  },
+  {
+    "source": "Components/Pages/MonthlyShareChangeReview.razor",
+    "target": "src/Course.Web/Components/Pages/Shares/MonthlyShareChangeRequests.razor",
+    "sourceSha256": "fec816a9a01149abc6be76b3c6e599264924c783733a52308c38774f928c5d9c",
+    "copiedSha256": "c9b8bbb239cf2835cd8ef7fb0fdedd548afed4dd148caf6452b609e1ebe7b179",
+    "adapted": true,
+    "lineEndings": "LF"
+  },
+  {
+    "source": "Components/Shared/AdministratorMonthlyShare.razor",
+    "target": "src/Course.Web/Components/Shared/AdministratorMonthlyShare.razor",
+    "sourceSha256": "298bb31d275f38b54c75c80b7c174f07f6176e21754da1e7558dac5a872a27b1",
+    "copiedSha256": "8718d21cb8b26f2aa5232cadf68dc05d131ca7bbdbba130f2850f1b9294dff47",
+    "adapted": true,
+    "lineEndings": "LF"
+  },
+  {
+    "source": "Application/Contributions/MonthlyShareService.cs",
+    "target": "src/Course.Web/Application/Shares/CourseShareCalendar.cs",
+    "sourceSha256": "c1047f70ec54ed9f9623f86f002439da6ebe5329a86e78e8093cd70ab92a9986",
+    "copiedSha256": "e80ed9f01e36399de518c6cc813b5d26052ce5c50791c26f9c019e5405bc41f5",
     "adapted": true,
     "lineEndings": "LF"
   }

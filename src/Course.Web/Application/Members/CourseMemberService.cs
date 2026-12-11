@@ -3,11 +3,12 @@ using System.Text.Json;
 using UniversityLoanFund.Application.Accounts;
 using UniversityLoanFund.Domain.Accounts;
 using UniversityLoanFund.Domain.Members;
+using UniversityLoanFund.Application.Shares;
 
 namespace UniversityLoanFund.Application.Members;
 
 public sealed class CourseMemberService(CourseMemberData data, CourseAccountService accounts,
-    ICourseAccountStore accountStore, TimeProvider time)
+    ICourseAccountStore accountStore, TimeProvider time, CourseShareService shares)
 {
     private List<MemberImportRow> preview = [];
     private Guid? previewActor;
@@ -17,7 +18,7 @@ public sealed class CourseMemberService(CourseMemberData data, CourseAccountServ
     public bool CanRecordMembership => accounts.IsFundAdmin;
     public bool CanDecideOpening => accounts.IsFinancialAdmin;
     public bool PersonnelCodeRequired => accounts.RegistrationPersonnelCodeRequired;
-    public IReadOnlyList<long> ShareOptions => data.InitialShareOptionsRials.AsReadOnly();
+    public IReadOnlyList<long> ShareOptions => shares.ActiveOptions.Select(x => x.AmountRials).ToArray();
     public IReadOnlyList<MemberImportRow> PreviewRows => CanManage && previewActor == accounts.Current?.Id ? preview : [];
     public string PreviewError { get; private set; } = "";
     public bool CanConfirmImport => PreviewRows.Count > 0 && PreviewRows.All(x => x.Error.Length == 0) && PreviewError.Length == 0;
@@ -186,15 +187,15 @@ public sealed class CourseMemberService(CourseMemberData data, CourseAccountServ
         DateOnly? date = dateResult.Value.Length == 0 ? null : DateOnly.ParseExact(dateResult.Value, "yyyy-MM-dd", CultureInfo.InvariantCulture);
         var shareResult = CourseMemberRules.ParseMonthlyShare(input.InitialShareRials);
         if (!shareResult.IsValid) return "سهم اولیه باید مبلغ صحیح و مثبت ریالی باشد.";
-        var share = shareResult.Value.Length == 0 ? existing?.InitialShareRials ?? data.InitialShareOptionsRials[0] : long.Parse(shareResult.Value, CultureInfo.InvariantCulture);
-        if (!data.InitialShareOptionsRials.Contains(share)) return "یکی از مبالغ مجاز سهم را انتخاب کنید.";
+        var share = shareResult.Value.Length == 0 ? existing?.InitialShareRials ?? shares.DefaultAmount : long.Parse(shareResult.Value, CultureInfo.InvariantCulture);
+        if ((existing is null || !shares.HasSelection(existing.Id)) && !shares.IsActiveAmount(share)) return "یکی از مبالغ مجاز سهم را انتخاب کنید.";
         var balanceResult = CourseMemberRules.ParseOpeningBalance(input.OpeningBalanceRials);
         if (!balanceResult.IsValid) return "موجودی اولیه باید خالی، صفر یا مبلغ صحیح مثبت ریالی باشد.";
         long? opening = balanceResult.Value.Length == 0 ? null : long.Parse(balanceResult.Value, CultureInfo.InvariantCulture);
         if (allowExisting && existing is not null)
         {
             var account = accountStore.Data.Accounts.Single(x => x.Id == existing.AccountId);
-            if (account.UserName != userName || existing.FirstName != first.Value || existing.LastName != last.Value || existing.PersonnelCode.Length > 0 && existing.PersonnelCode != code.Value || existing.Email.Length > 0 && email.Value.Length > 0 && !existing.Email.Equals(email.Value, StringComparison.OrdinalIgnoreCase) || existing.InitialShareRials != share) return "ورود گروهی فقط اطلاعات خالی پروندهٔ موجود را تکمیل می‌کند؛ برای تغییر اطلاعات از ویرایش پرونده استفاده کنید.";
+            if (account.UserName != userName || existing.FirstName != first.Value || existing.LastName != last.Value || existing.PersonnelCode.Length > 0 && existing.PersonnelCode != code.Value || existing.Email.Length > 0 && email.Value.Length > 0 && !existing.Email.Equals(email.Value, StringComparison.OrdinalIgnoreCase) || existing.InitialShareRials.HasValue && existing.InitialShareRials != share) return "ورود گروهی فقط اطلاعات خالی پروندهٔ موجود را تکمیل می‌کند؛ برای تغییر اطلاعات از ویرایش پرونده استفاده کنید.";
             var recordedDate = data.MembershipEvidence.Where(x => x.MemberId == existing.Id && x.StartedOn.HasValue).Select(x => x.StartedOn).Min();
             if (recordedDate is not null && date is not null && recordedDate != date) return "تاریخ عضویت پروندهٔ موجود حفظ می‌شود.";
             if (opening is not null && data.OpeningProposals.Any(x => x.MemberId == existing.Id)) return "برای این عضو قبلاً پیشنهاد موجودی اولیه ثبت شده است.";
@@ -231,6 +232,7 @@ public sealed class CourseMemberService(CourseMemberData data, CourseAccountServ
     }
     private void AddInitialEvidence(Guid id, ValidatedMember item)
     {
+        shares.RecordRegistration(id, item.Share);
         if (item.Membership is not null && !data.MembershipEvidence.Any(x => x.MemberId == id && x.StartedOn.HasValue))
             data.MembershipEvidence.Add(new(Guid.NewGuid(), id, accounts.Current!.Id, "MembershipDateRecorded", item.Membership, "ثبت از فرم یا فایل نمونه", time.GetUtcNow()));
         if (item.Opening is { } amount) data.OpeningProposals.Add(new(Guid.NewGuid(), id, amount, accounts.Current!.Id, time.GetUtcNow()));

@@ -1,0 +1,15 @@
+@inject CourseShareService Shares
+@{var state=Shares.State(MemberId);}
+@if(Shares.CanAssign && state is not null){
+<section class="card p-3 mt-4"><h2 class="h5">تعیین یا تغییر سهم عضو</h2><p>سهم فعلی: @(state.Current is {} current?$"{current.AmountRials:N0} ریال":"انتخاب نشده")</p>
+@if(state.Scheduled is {} scheduled){<p>تغییر آینده: @scheduled.AmountRials.ToString("N0") ریال از @PersianDateFormatter.Format(scheduled.EffectiveDate)</p>}
+@if(state.Scheduled is null && !state.Requests.Any(x=>x.Status=="Pending")){
+<EditForm Model="input" FormName="admin-course-share" OnSubmit="()=>confirming=true"><label for="admin-share-option">مبلغ فعال</label><InputSelect id="admin-share-option" class="form-select" @bind-Value="input.OptionId"><option value="@Guid.Empty">انتخاب کنید</option>@foreach(var option in Shares.ActiveOptions.Where(x=>x.AmountRials!=state.Current?.AmountRials)){<option value="@option.Id">@option.AmountRials.ToString("N0") ریال</option>}</InputSelect><label for="admin-share-reason">دلیل الزامی</label><InputTextArea id="admin-share-reason" class="form-control mb-2" @bind-Value="input.Reason" maxlength="500" /><p>سهم اولیه از امروز و تغییر سهم فعلی از ابتدای ماه شمسی بعد اعمال می‌شود.</p><button type="submit" class="btn btn-primary">ثبت با حفظ سابقه</button></EditForm>
+}else{<p>ابتدا درخواست در انتظار یا تغییر آینده باید تعیین تکلیف شود.</p>}
+<StatusMessage Message="@result?.Message" IsError="@(result is { Saved:false })" /></section>
+}
+<ConfirmationDialog Open="confirming" Title="تأیید تغییر سهم عضو" ConfirmText="ثبت تغییر" CancelText="بازگشت" OnConfirm="Save" OnClose="()=>confirming=false"><p>مبلغ و دلیل در سابقهٔ سهم ثبت می‌شوند؛ پرداختی ایجاد نمی‌شود.</p></ConfirmationDialog>
+@code{[Parameter]public Guid MemberId{get;set;}private Input input=new();private Guid?expected;private ShareResult?result;private bool confirming;
+protected override void OnParametersSet(){expected=Shares.State(MemberId)?.Current?.Id;}
+private void Save(){result=Shares.Assign(MemberId,input.OptionId,expected,input.Reason);confirming=false;if(result.Saved){expected=Shares.State(MemberId)?.Current?.Id;input=new();}}
+private sealed class Input{public Guid OptionId{get;set;}public string Reason{get;set;}="";}}

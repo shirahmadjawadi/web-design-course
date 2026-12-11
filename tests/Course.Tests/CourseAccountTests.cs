@@ -313,6 +313,9 @@ public sealed class CourseAccountTests
     {
         var services = new ServiceCollection();
         services.AddLogging(); services.AddLocalization(); services.AddSingleton(service);
+        var members = UniversityLoanFund.Infrastructure.Members.JsonCourseMemberData.LoadSeed(Path.Combine(AppContext.BaseDirectory, "Data/members.json"), Template());
+        var shares = UniversityLoanFund.Infrastructure.Shares.JsonCourseShareData.LoadSeed(Path.Combine(AppContext.BaseDirectory, "Data/shares.json"), members);
+        services.AddSingleton(new UniversityLoanFund.Application.Shares.CourseShareService(shares, members, service, TimeProvider.System));
         services.AddSingleton<NavigationManager>(new TestNavigation(path));
         await using var provider = services.BuildServiceProvider();
         await using var renderer = new HtmlRenderer(provider, provider.GetRequiredService<ILoggerFactory>());

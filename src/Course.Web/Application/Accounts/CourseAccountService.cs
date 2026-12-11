@@ -116,13 +116,16 @@ public sealed class CourseAccountService(ICourseAccountStore store, TimeProvider
             "/financial-admin" => IsReady && CurrentRecord.Role == CourseRoles.FinancialAdmin,
             "/employee" => HasLinkedEmployee,
             "/employee/profile" => HasLinkedEmployee,
+            "/employee/monthly-share" => HasLinkedEmployee,
+            "/admin/monthly-share-options" => IsFundAdmin,
+            "/financial-admin/monthly-share-requests" => IsFinancialAdmin,
             "/admin/employees" or "/admin/employees/new" or "/admin/employees/import" => CanManageMembers,
             "/admin/membership-eligibility" => IsFundAdmin,
             "/financial-admin/opening-balance-proposals" => IsFinancialAdmin,
             "/Account/Manage" => IsReady,
             "/Account/Manage/ChangePassword" => CurrentRecord.DocumentsAcceptedAtUtc is not null || IsReady,
             "/Account/Manage/AcceptFundDocuments" => true,
-            _ => path.StartsWith("/admin/employees/", StringComparison.Ordinal) && CanManageMembers
+            _ => path.StartsWith("/admin/employees/", StringComparison.Ordinal) && CanManageMembers || path.StartsWith("/financial-admin/monthly-share-requests/", StringComparison.Ordinal) && IsFinancialAdmin
         };
         return new(allowed, allowed ? null : "/Account/AccessDenied");
     }

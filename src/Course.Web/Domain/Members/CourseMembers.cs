@@ -18,7 +18,7 @@ public sealed class CourseMember
     public required string FirstName { get; set; }
     public required string LastName { get; set; }
     public required string Email { get; set; }
-    public required long InitialShareRials { get; init; }
+    public required long? InitialShareRials { get; init; }
     public required long Version { get; set; }
     public required DateTimeOffset CreatedAtUtc { get; init; }
 }

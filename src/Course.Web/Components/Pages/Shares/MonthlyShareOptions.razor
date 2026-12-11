@@ -1,0 +1,20 @@
+@page "/admin/monthly-share-options"
+@inject CourseShareService Shares
+<PageTitle>مبالغ سهم ماهانه</PageTitle>
+<h1>مبالغ سهم ماهانه</h1><p>مبلغ استفاده‌شده در سوابق قابل تغییر نیست. همیشه یک گزینهٔ فعال، پیش‌فرض ثبت اعضای جدید است.</p>
+<EditForm Model="input" FormName="course-share-option" OnSubmit="Save"><div class="employee-form-grid">
+<div><label for="share-amount">مبلغ (ریال)</label><InputText id="share-amount" class="form-control ltr" @bind-Value="input.Amount" maxlength="19" /></div>
+<div><label for="share-order">ترتیب نمایش</label><InputNumber id="share-order" class="form-control" @bind-Value="input.Order" /></div>
+<label><InputCheckbox @bind-Value="input.Active" /> فعال</label><label><InputCheckbox @bind-Value="input.Default" /> پیش‌فرض</label>
+</div><button class="btn btn-primary" type="submit">@(id is null ? "افزودن مبلغ" : "ذخیرهٔ ویرایش")</button> <button class="btn btn-outline-secondary" type="button" @onclick="Reset">فرم جدید</button></EditForm>
+<StatusMessage Message="@result?.Message" IsError="@(result is { Saved:false })" />
+<div class="table-responsive mt-3"><table class="table"><thead><tr><th>مبلغ (ریال)</th><th>وضعیت</th><th>پیش‌فرض</th><th>عملیات</th></tr></thead><tbody>
+@foreach(var option in Shares.Options) { <tr><td>@option.AmountRials.ToString("N0")</td><td>@(option.Active ? "فعال" : "غیرفعال")</td><td>@(option.Default ? "بله" : "خیر")</td><td><button class="btn btn-outline-primary btn-sm" @onclick="() => Edit(option)">ویرایش</button></td></tr> }
+</tbody></table></div>
+@code {
+    private Input input = new(); private Guid? id; private long version; private ShareResult? result;
+    private void Edit(ShareOptionView option) { id=option.Id; version=option.Version; input=new(){Amount=option.AmountRials.ToString(System.Globalization.CultureInfo.InvariantCulture),Order=option.DisplayOrder,Active=option.Active,Default=option.Default}; result=null; }
+    private void Reset() { input=new(); id=null; version=0; result=null; }
+    private void Save() { result=Shares.SaveOption(id,version,input.Amount,input.Order,input.Active,input.Default); if(result.Saved){input=new();id=null;version=0;} }
+    private sealed class Input { public string Amount {get;set;}=""; public int Order {get;set;} public bool Active {get;set;}=true; public bool Default {get;set;} }
+}
