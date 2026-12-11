@@ -1,0 +1,33 @@
+@page "/admin/membership-eligibility"
+@inject CourseMemberService Members
+<PageTitle>سوابق عضویت نمونه</PageTitle>
+@{ var result = Members.List(search, page); }
+<div class="employee-page"><h1>سوابق عضویت نمونه</h1><HelpPanel><p>تعیین سهم به‌تنهایی سابقهٔ عضویت ایجاد نمی‌کند. تاریخ یا معافیت با دلیل به سابقه افزوده می‌شود. برای اصلاح تاریخ، فقط تاریخ مستند قدیمی‌تر ثبت کنید.</p></HelpPanel>
+    <SearchBox Id="membership-search" Label="جست‌وجوی عضو" Placeholder="نام، کد پرسنلی یا نام کاربری" ButtonText="جست‌وجو" Value="@search" ValueChanged="v => search = v" OnSearch="() => page = 1" />
+    <StatusMessage Message="@message?.Message" IsError="@(message is { Saved: false })" />
+    @if (result.Items.Count == 0) { <p>عضوی پیدا نشد.</p> }
+    @foreach (var member in result.Items)
+    {
+        var edit = EditFor(member.Id);
+        <section class="card p-3 mb-3"><h2 class="h5">@member.FirstName @member.LastName — <bdi>@member.PersonnelCode</bdi></h2>
+            <p>تاریخ ثبت‌شده: @(Members.MembershipDate(member.Id) is { } date ? PersianDateFormatter.Format(date) : "ثبت نشده") · معافیت: @(Members.HasExemption(member.Id) ? "دارد" : "ندارد")</p>
+            <div class="employee-form-grid">
+                <div><label for="@($"membership-year-{member.Id}")">سال شمسی</label><input id="@($"membership-year-{member.Id}")" class="form-control" @bind="edit.MembershipYear" maxlength="4" /></div>
+                <div><label for="@($"membership-month-{member.Id}")">ماه</label><input id="@($"membership-month-{member.Id}")" class="form-control" @bind="edit.MembershipMonth" maxlength="2" /></div>
+                <div><label for="@($"membership-day-{member.Id}")">روز</label><input id="@($"membership-day-{member.Id}")" class="form-control" @bind="edit.MembershipDay" maxlength="2" /></div>
+                <div><label for="@($"membership-reason-{member.Id}")">دلیل ثبت *</label><textarea id="@($"membership-reason-{member.Id}")" class="form-control" @bind="reasons[member.Id]" maxlength="1000"></textarea></div>
+            </div>
+            <div class="d-flex flex-wrap gap-2"><button class="btn btn-primary" @onclick="() => Record(member.Id, edit, false)">ثبت تاریخ عضویت</button><button class="btn btn-outline-primary" @onclick="() => Record(member.Id, edit, true)">ثبت معافیت سابقه</button><a class="btn btn-outline-secondary" href="@($"admin/employees/{member.Id}")">پرونده و شواهد</a></div>
+        </section>
+    }
+    <Pager Page="result.Page" HasNext="@(result.Page * 5 < result.TotalCount)" TotalPages="@Math.Max(1, (result.TotalCount + 4) / 5)" OnPrevious="() => page = result.Page - 1" OnNext="() => page = result.Page + 1" />
+</div>
+@code {
+    private readonly Dictionary<Guid, MemberInput> edits = [];
+    private readonly Dictionary<Guid, string> reasons = [];
+    private string search = "";
+    private int page = 1;
+    private MemberResult? message;
+    private MemberInput EditFor(Guid id) { if (!edits.TryGetValue(id, out var input)) { input = new(); edits[id] = input; reasons[id] = ""; } return input; }
+    private void Record(Guid id, MemberInput input, bool exemption) => message = Members.RecordMembership(id, input.MembershipYear, input.MembershipMonth, input.MembershipDay, reasons[id], exemption);
+}

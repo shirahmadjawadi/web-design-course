@@ -1,0 +1,32 @@
+@page "/admin/employees/{Id:guid}/edit"
+@inject CourseMemberService Members
+<PageTitle>ویرایش پروندهٔ نمونه</PageTitle>
+<div class="employee-page"><h1>ویرایش پروندهٔ نمونه</h1><p><a href="@($"admin/employees/{Id}")">بازگشت به پرونده</a></p>
+@if (profile is null) { <p>پرونده پیدا نشد.</p> }
+else
+{
+    @if (profile.InitialPassword) { <p class="alert alert-info">تغییر نام کاربری پس از تغییر رمز اولیه در دسترس است.</p> }
+    <EditForm Model="input" FormName="edit-course-member" OnSubmit="Save">
+        <MemberFormFields Model="input" Editing="true" PersonnelCodeRequired="@Members.PersonnelCodeRequired" UserNameLocked="@profile.InitialPassword" />
+        <p>تغییرات با حفظ تاریخچه ثبت می‌شوند. تغییر سهم در مرحلهٔ سهم‌ها انجام خواهد شد.</p>
+        <StatusMessage Message="@result?.Message" IsError="@(result is { Saved: false })" /><button type="submit" class="btn btn-primary">ذخیرهٔ تغییرات</button>
+    </EditForm>
+}
+</div>
+@code {
+    [Parameter] public Guid Id { get; set; }
+    private MemberView? profile;
+    private MemberInput input = new();
+    private MemberResult? result;
+    protected override void OnParametersSet()
+    {
+        profile = Members.Find(Id); result = null;
+        if (profile is not null) input = new() { PersonnelCode = profile.PersonnelCode, FirstName = profile.FirstName, LastName = profile.LastName, Email = profile.Email, UserName = profile.UserName };
+    }
+    private void Save()
+    {
+        if (profile is null) return;
+        result = Members.Update(Id, profile.Version, input);
+        if (result.Saved) profile = Members.Find(Id);
+    }
+}

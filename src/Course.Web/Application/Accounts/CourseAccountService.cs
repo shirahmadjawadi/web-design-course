@@ -21,6 +21,10 @@ public sealed class CourseAccountService(ICourseAccountStore store, TimeProvider
     public bool CanManageAccounts => IsReady && CurrentRecord!.Role is CourseRoles.SuperAdmin or CourseRoles.FundAdmin;
     public bool IsSuperAdmin => IsReady && CurrentRecord!.Role == CourseRoles.SuperAdmin;
     public bool HasLinkedEmployee => IsReady && CurrentRecord!.EmployeeId is not null;
+    public bool CanManageMembers => CanManageAccounts;
+    public bool IsFundAdmin => IsReady && CurrentRecord!.Role == CourseRoles.FundAdmin;
+    public bool IsFinancialAdmin => IsReady && CurrentRecord!.Role == CourseRoles.FinancialAdmin;
+    public bool RegistrationPersonnelCodeRequired => CanManageMembers && store.Data.PersonnelCodeRequired;
     public bool PersonnelCodeRequired => IsSuperAdmin && store.Data.PersonnelCodeRequired;
     public IReadOnlyList<AccountView> Samples => store.Data.Accounts.Select(View).ToArray();
     public string StartPath => CurrentRecord switch
@@ -111,10 +115,14 @@ public sealed class CourseAccountService(ICourseAccountStore store, TimeProvider
             "/admin" => IsReady && CurrentRecord.Role == CourseRoles.FundAdmin,
             "/financial-admin" => IsReady && CurrentRecord.Role == CourseRoles.FinancialAdmin,
             "/employee" => HasLinkedEmployee,
+            "/employee/profile" => HasLinkedEmployee,
+            "/admin/employees" or "/admin/employees/new" or "/admin/employees/import" => CanManageMembers,
+            "/admin/membership-eligibility" => IsFundAdmin,
+            "/financial-admin/opening-balance-proposals" => IsFinancialAdmin,
             "/Account/Manage" => IsReady,
             "/Account/Manage/ChangePassword" => CurrentRecord.DocumentsAcceptedAtUtc is not null || IsReady,
             "/Account/Manage/AcceptFundDocuments" => true,
-            _ => false
+            _ => path.StartsWith("/admin/employees/", StringComparison.Ordinal) && CanManageMembers
         };
         return new(allowed, allowed ? null : "/Account/AccessDenied");
     }
@@ -216,4 +224,40 @@ public sealed class CourseAccountService(ICourseAccountStore store, TimeProvider
         store.Data.Events.Add(new(Guid.NewGuid(), currentId, targetId, kind, time.GetUtcNow(), previousRole, nextRole, previousActive, nextActive));
     private static AccountView View(CourseAccount value) => new(value.Id, value.EmployeeId, value.DisplayName, value.UserName,
         value.Role, value.IsActive, value.RequiresPasswordChange, value.DocumentsAcceptedAtUtc, value.InitialShareRials, value.Version);
+
+    internal AccountResult RegisterMember(Guid memberId, string displayName, string userName, long initialShareRials, out Guid accountId)
+    {
+        accountId = Guid.Empty;
+        if (!CanManageMembers) return AccountResult.Forbidden;
+        if (store.Data.Accounts.Count >= 100 || CourseAccountRules.NormalizeUserName(userName) != userName) return AccountResult.Invalid;
+        if (store.Data.Accounts.Any(x => x.UserName == userName)) return AccountResult.DuplicateUserName;
+        var account = new CourseAccount { Id = Guid.NewGuid(), EmployeeId = memberId, DisplayName = displayName, UserName = userName,
+            Role = CourseRoles.Member, IsActive = true, RequiresPasswordChange = true, DocumentsAcceptedAtUtc = null,
+            InitialShareRials = initialShareRials, Version = 1, FailedAttempts = 0, LockedUntilUtc = null };
+        store.Data.Accounts.Add(account);
+        store.SetPassword(account.Id, userName);
+        accountId = account.Id;
+        Append(account.Id, "MemberAccountCreated");
+        Changed?.Invoke();
+        return AccountResult.Saved;
+    }
+
+    internal AccountResult UpdateMemberIdentity(Guid accountId, string displayName, string userName)
+    {
+        var account = store.Data.Accounts.SingleOrDefault(x => x.Id == accountId && x.EmployeeId is not null);
+        if (account is null || !CanManageMembers && !(HasLinkedEmployee && CurrentRecord!.Id == accountId)) return AccountResult.Forbidden;
+        if (CourseAccountRules.NormalizeUserName(userName) != userName) return AccountResult.Invalid;
+        if (store.Data.Accounts.Any(x => x.Id != accountId && x.UserName == userName)) return AccountResult.DuplicateUserName;
+        if (account.RequiresPasswordChange && account.UserName != userName) return AccountResult.Invalid;
+        if (account.UserName != userName)
+        {
+            account.UserName = userName;
+            account.Version++;
+            if (account.Id == currentId) issuedVersion = account.Version;
+            Append(account.Id, "UserNameChanged");
+        }
+        account.DisplayName = displayName;
+        Changed?.Invoke();
+        return AccountResult.Saved;
+    }
 }

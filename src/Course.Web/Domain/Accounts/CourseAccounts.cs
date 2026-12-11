@@ -13,8 +13,8 @@ public sealed class CourseAccount
 {
     public required Guid Id { get; init; }
     public required Guid? EmployeeId { get; init; }
-    public required string DisplayName { get; init; }
-    public required string UserName { get; init; }
+    public required string DisplayName { get; set; }
+    public required string UserName { get; set; }
     public required string Role { get; set; }
     public required bool IsActive { get; set; }
     public required bool RequiresPasswordChange { get; set; }

@@ -11,3 +11,6 @@
 #blazor-error-ui { display:none; position:fixed; bottom:0; width:100%; background:#fff3cd; padding:1rem; z-index:200; }
 @media(max-width:600px) { .course-header { align-items:flex-start; flex-direction:column; } .course-nav { width:100%; } .course-content { padding:1rem .7rem; } .list-search fieldset { flex-wrap:wrap; } .list-search input { min-width:8rem; } }
 @media print { .course-header,.course-notice,.list-search,.pager { display:none; } .course-content { width:100%; padding:0; } }
+.member-import-table input { min-width: 7rem; }
+.member-import-table th, .member-import-table td { min-width: 5rem; }
+.member-import-table td:last-child { min-width: 15rem; }

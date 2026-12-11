@@ -19,6 +19,10 @@
             <NavLink href="@Accounts.StartPath">پنل من</NavLink>
             @if (Accounts.HasLinkedEmployee && Accounts.Current?.Role != CourseRoles.Member) { <NavLink href="employee">پنل عضویت من</NavLink> }
             @if (Accounts.CanManageAccounts) { <NavLink href="super-admin/users">مدیریت حساب‌ها</NavLink> }
+            @if (Accounts.CanManageMembers) { <NavLink href="admin/employees">اعضا</NavLink> }
+            @if (Accounts.HasLinkedEmployee) { <NavLink href="employee/profile">پروندهٔ من</NavLink> }
+            @if (Accounts.IsFundAdmin) { <NavLink href="admin/membership-eligibility">سوابق عضویت</NavLink> }
+            @if (Accounts.IsFinancialAdmin) { <NavLink href="financial-admin/opening-balance-proposals">موجودی اولیه</NavLink> }
             @if (Accounts.IsReady) { <NavLink href="Account/Manage/ChangePassword">تغییر رمز</NavLink> }
             <button type="button" class="btn btn-outline-secondary" @onclick="Logout">خروج</button>
         }

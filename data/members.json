@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "initialShareOptionsRials": [
+    20000000,
+    40000000,
+    60000000
+  ],
+  "members": [
+    {
+      "id": "40000000-0000-0000-0000-000000000004",
+      "accountId": "30000000-0000-0000-0000-000000000004",
+      "personnelCode": "0004",
+      "firstName": "عضو",
+      "lastName": "نمونه یک",
+      "email": "",
+      "initialShareRials": 20000000,
+      "version": 1,
+      "createdAtUtc": "2026-01-01T00:00:00Z"
+    },
+    {
+      "id": "40000000-0000-0000-0000-000000000005",
+      "accountId": "30000000-0000-0000-0000-000000000005",
+      "personnelCode": "0005",
+      "firstName": "عضو",
+      "lastName": "نمونه دو",
+      "email": "",
+      "initialShareRials": 20000000,
+      "version": 1,
+      "createdAtUtc": "2026-01-01T00:00:00Z"
+    },
+    {
+      "id": "40000000-0000-0000-0000-000000000006",
+      "accountId": "30000000-0000-0000-0000-000000000006",
+      "personnelCode": "0006",
+      "firstName": "عضو",
+      "lastName": "غیرفعال نمونه",
+      "email": "",
+      "initialShareRials": 20000000,
+      "version": 1,
+      "createdAtUtc": "2026-01-01T00:00:00Z"
+    }
+  ],
+  "profileChanges": [],
+  "membershipEvidence": [],
+  "openingProposals": [],
+  "openingDecisions": []
+}

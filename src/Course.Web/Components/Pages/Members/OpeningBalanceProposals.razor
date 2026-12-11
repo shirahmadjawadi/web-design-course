@@ -1,0 +1,27 @@
+@page "/financial-admin/opening-balance-proposals"
+@inject CourseMemberService Members
+<PageTitle>پیشنهادهای موجودی اولیهٔ نمونه</PageTitle>
+@{ var proposals = Members.Proposals(search); }
+<div class="employee-page"><h1>پیشنهادهای موجودی اولیهٔ نمونه</h1><p>ثبت پیشنهاد به‌تنهایی موجودی نمی‌سازد. فقط تصمیم مدیر مالی در نمایش موجودی اولیهٔ تأییدشدهٔ نمونه اثر دارد.</p>
+    <SearchBox Id="opening-search" Label="جست‌وجوی عضو" Placeholder="نام یا کد پرسنلی" ButtonText="جست‌وجو" Value="@search" ValueChanged="v => search = v" OnSearch="() => { }" />
+    <StatusMessage Message="@message?.Message" IsError="@(message is { Saved: false })" />
+    @if (proposals.Count == 0) { <p class="empty-state">پیشنهادی پیدا نشد.</p> }
+    else { <div class="table-responsive"><table class="table"><thead><tr><th>عضو</th><th>مبلغ (ریال)</th><th>وضعیت</th><th>عملیات یا دلیل</th></tr></thead><tbody>
+    @foreach (var item in proposals)
+    {
+        <tr><td>@item.DisplayName</td><td>@item.Proposal.AmountRials.ToString("N0")</td><td>@item.Status</td><td>@if (item.Status == "در انتظار") { <button class="btn btn-sm btn-success" @onclick="() => Ask(item, true)">تأیید</button> <button class="btn btn-sm btn-outline-danger" @onclick="() => Ask(item, false)">رد</button> } else { @item.Reason }</td></tr>
+    }
+    </tbody></table></div> }
+</div>
+<ConfirmationDialog Open="@(target is not null)" Title="ثبت تصمیم موجودی اولیه" ConfirmText="ثبت تصمیم نمونه" CancelText="بازگشت" OnConfirm="Decide" OnClose="() => target = null">
+    @if (target is not null) { <p>@target.DisplayName — @target.Proposal.AmountRials.ToString("N0") ریال — @(approve ? "تأیید" : "رد")</p> }
+    <label for="opening-reason">دلیل @(approve ? "(اختیاری)" : "*")</label><textarea id="opening-reason" class="form-control mb-3" @bind="reason" maxlength="1000"></textarea>
+</ConfirmationDialog>
+@code {
+    private string search = "", reason = "";
+    private OpeningProposalView? target;
+    private bool approve;
+    private MemberResult? message;
+    private void Ask(OpeningProposalView item, bool approved) { target = item; approve = approved; reason = ""; }
+    private void Decide() { if (target is null) return; message = Members.DecideOpening(target.Proposal.Id, approve, reason); target = null; }
+}

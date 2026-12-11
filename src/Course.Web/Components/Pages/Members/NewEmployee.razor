@@ -1,0 +1,21 @@
+@page "/admin/employees/new"
+@inject CourseMemberService Members
+<PageTitle>ثبت عضو نمونه</PageTitle>
+<div class="employee-page"><h1>ثبت عضو نمونه</h1><p><a href="admin/employees">بازگشت به فهرست اعضا</a></p>
+    <HelpPanel><p>فقط اطلاعات ساختگی وارد کنید. حساب عادی متصل به پرونده ساخته می‌شود؛ رمز اولیه برابر نام کاربری نمونه است و در اولین ورود باید تغییر کند.</p></HelpPanel>
+    <EditForm Model="input" FormName="new-course-member" OnSubmit="Save">
+        <MemberFormFields Model="input" PersonnelCodeRequired="@Members.PersonnelCodeRequired" ShareOptions="@Members.ShareOptions" />
+        <StatusMessage Message="@result?.Message" IsError="@(result is { Saved: false })" />
+        <button type="submit" class="btn btn-primary" disabled="@(result is { Saved: true })">ثبت عضو و حساب نمونه</button>
+    </EditForm>
+    @if (result is { Saved: true, MemberId: { } id })
+    {
+        <p class="mt-3"><a class="btn btn-outline-primary" href="@($"admin/employees/{id}")">مشاهدهٔ پرونده</a> <button class="btn btn-outline-secondary" @onclick="Reset">ثبت عضو دیگر</button></p>
+    }
+</div>
+@code {
+    private MemberInput input = new();
+    private MemberResult? result;
+    private void Save() => result = Members.Create(input);
+    private void Reset() { input = new(); result = null; }
+}

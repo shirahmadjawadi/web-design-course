@@ -314,7 +314,87 @@
     "source": "Infrastructure/Identity/SimplePasswordPolicy.cs",
     "target": "src/Course.Web/Domain/Accounts/CourseAccounts.cs",
     "sourceSha256": "e7790f22b4e015479bbd756031c95698e2c83757bff617d58331e674c51bb4ec",
-    "copiedSha256": "feeb9176b018e0abaabb29541bcbcaeb3efb6afa6460cc6554fa52a5ca7cbf29",
+    "copiedSha256": "c8a8e7391f7dc8a5db29d038b506b7a4caa91d9c0166dd7ecc9d4bc31a2051bd",
+    "adapted": true,
+    "lineEndings": "LF"
+  },
+  {
+    "source": "Components/Pages/Employees.razor",
+    "target": "src/Course.Web/Components/Pages/Members/Employees.razor",
+    "sourceSha256": "6de311134797f9eaafe5d9eaa7857bc41128c07fe1b425b67caf0c4e162a2bc4",
+    "copiedSha256": "df3e16a5d1fe96c0b6933ba3201a79132b42ecb3b493246385a19bc7ff766587",
+    "adapted": true,
+    "lineEndings": "LF"
+  },
+  {
+    "source": "Components/Pages/NewEmployee.razor",
+    "target": "src/Course.Web/Components/Pages/Members/NewEmployee.razor",
+    "sourceSha256": "5b90832466564323d5bcc398bd3c39ef38b2f924511c1c138d598c7de09e1ff9",
+    "copiedSha256": "836edbec31c222a9c2339219e42bd179edda8864f66a834449816cbdf9533b0d",
+    "adapted": true,
+    "lineEndings": "LF"
+  },
+  {
+    "source": "Components/Pages/EditEmployeeProfile.razor",
+    "target": "src/Course.Web/Components/Pages/Members/EditEmployeeProfile.razor",
+    "sourceSha256": "c87bc16042361f6d6c5e4ddd8a3f46d01dedaf00e875d2b7ddbc41e8e4c53e90",
+    "copiedSha256": "ffdae97e977ab42816f4e12f85d2a5816d75443af4fd1e9f8d32e0c5528c0f16",
+    "adapted": true,
+    "lineEndings": "LF"
+  },
+  {
+    "source": "Components/Pages/EmployeeImport.razor",
+    "target": "src/Course.Web/Components/Pages/Members/EmployeeImport.razor",
+    "sourceSha256": "9f63064ec88aea9c05e498249342316ad71bfc35e9276f362faa0de9f5a1ab90",
+    "copiedSha256": "dd0085d8ad13901af3a021bbedc8bcce8a893bfe34ca589983179ad0c981d5a0",
+    "adapted": true,
+    "lineEndings": "LF"
+  },
+  {
+    "source": "Components/Pages/MembershipEligibilityAdministration.razor",
+    "target": "src/Course.Web/Components/Pages/Members/MembershipEligibilityAdministration.razor",
+    "sourceSha256": "2a93f5be44d79f45d5e49bf5c310164be72c59cb6b2ee2a671724b2e1de02897",
+    "copiedSha256": "5818377b77a26ac510bc32ffd9ddeead28bd9ce52733e7feb545e12c4b2888ba",
+    "adapted": true,
+    "lineEndings": "LF"
+  },
+  {
+    "source": "Components/Pages/OpeningBalanceProposals.razor",
+    "target": "src/Course.Web/Components/Pages/Members/OpeningBalanceProposals.razor",
+    "sourceSha256": "12d9191dab842612b8d947db10f1b4c318643dad15e9e5d588ed64abffeeecf1",
+    "copiedSha256": "4a90ad5cd3e45e71c5180adfc3d2dd25347012d0dab25ed0854c4648bc635d33",
+    "adapted": true,
+    "lineEndings": "LF"
+  },
+  {
+    "source": "Components/Pages/EmployeeProfilePage.razor",
+    "target": "src/Course.Web/Components/Pages/Members/EmployeeProfilePage.razor",
+    "sourceSha256": "27087c2cd1e634dfce99c0a6136468885b8d29fcac1410910fbb93dd068e5278",
+    "copiedSha256": "f1b9b8838a3961cebc34d6989e6e44301703a91c8ce992087e468e47d1b875c2",
+    "adapted": true,
+    "lineEndings": "LF"
+  },
+  {
+    "source": "Components/Pages/MyEmployeeProfile.razor",
+    "target": "src/Course.Web/Components/Pages/Members/EmployeeProfilePage.razor",
+    "sourceSha256": "a79ac2f6466370c67da9473e0df2b77eb73249b42f91e23197ff7e921a9073d5",
+    "copiedSha256": "f1b9b8838a3961cebc34d6989e6e44301703a91c8ce992087e468e47d1b875c2",
+    "adapted": true,
+    "lineEndings": "LF"
+  },
+  {
+    "source": "Application/Employees/EmployeeRules.cs",
+    "target": "src/Course.Web/Application/Members/CourseMemberRules.cs",
+    "sourceSha256": "07794ab2ff001ae341a9d0c4dd8af10bcbf361c936232a4e63d91be3e465407b",
+    "copiedSha256": "759dc62376726122be41b9e7e037ab5da9f79f81ee275236262f4482335ba26e",
+    "adapted": true,
+    "lineEndings": "LF"
+  },
+  {
+    "source": "Components/Pages/NewEmployee.razor",
+    "target": "src/Course.Web/Components/Shared/MemberFormFields.razor",
+    "sourceSha256": "5b90832466564323d5bcc398bd3c39ef38b2f924511c1c138d598c7de09e1ff9",
+    "copiedSha256": "eeb21b2d829a1f88a2caf708cba9aab9ca776b54f1562fa202d2316473cdeebb",
     "adapted": true,
     "lineEndings": "LF"
   }

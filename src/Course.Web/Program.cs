@@ -7,6 +7,8 @@ using UniversityLoanFund.Infrastructure.Content;
 using UniversityLoanFund.Web.Components;
 using UniversityLoanFund.Application.Accounts;
 using UniversityLoanFund.Infrastructure.Accounts;
+using UniversityLoanFund.Application.Members;
+using UniversityLoanFund.Infrastructure.Members;
 
 var builder = WebApplication.CreateBuilder(args);
 // This course composition deliberately ignores machine/deployment configuration.
@@ -26,11 +28,16 @@ builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.AddSingleton(_ => JsonCourseAccountStore.LoadSeed(Path.Combine(AppContext.BaseDirectory, "Data", "accounts.json")));
 builder.Services.AddScoped<ICourseAccountStore, JsonCourseAccountStore>();
 builder.Services.AddScoped<CourseAccountService>();
+builder.Services.AddSingleton(provider => new MemberSeed(JsonCourseMemberData.LoadSeed(Path.Combine(AppContext.BaseDirectory, "Data", "members.json"), provider.GetRequiredService<UniversityLoanFund.Domain.Accounts.CourseAccountData>())));
+builder.Services.AddScoped(provider => JsonCourseMemberData.Clone(provider.GetRequiredService<MemberSeed>().Data));
+builder.Services.AddScoped<CourseMemberService>();
+builder.Services.AddSingleton<ICourseMemberWorkbook, CourseMemberWorkbook>();
 builder.Services.AddAntiforgery(options => options.Cookie.Name = ".LoanFund.Course.Antiforgery");
 
 var app = builder.Build();
 _ = app.Services.GetRequiredService<IPublicContentStore>();
 _ = app.Services.GetRequiredService<UniversityLoanFund.Domain.Accounts.CourseAccountData>();
+_ = app.Services.GetRequiredService<MemberSeed>();
 app.UseExceptionHandler("/Error");
 app.Use(async (context, next) =>
 {
@@ -63,3 +70,4 @@ app.MapRazorComponents<App>().AddInteractiveServerRenderMode();
 app.Run();
 
 public partial class Program;
+internal sealed record MemberSeed(UniversityLoanFund.Domain.Members.CourseMemberData Data);

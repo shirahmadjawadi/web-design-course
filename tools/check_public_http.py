@@ -69,6 +69,8 @@ assert get('/Data/public-content.json')[0] == 404
 assert get('/data/public-content.json')[0] == 404
 assert get('/Data/accounts.json')[0] == 404
 assert get('/data/accounts.json')[0] == 404
+assert get('/Data/members.json')[0] == 404
+assert get('/data/members.json')[0] == 404
 assert get('/not-an-existing-page')[0] == 404
 assert get('/', 'untrusted.invalid')[0] == 400
 
@@ -81,10 +83,14 @@ home = html.unescape(get('/')[2].decode('utf-8'))
 assert 'ورود با نام کاربری' in home
 draft = html.unescape(get('/news/10000000-0000-0000-0000-000000000006')[2].decode('utf-8'))
 assert 'این متن نباید در فهرست عمومی' not in draft
-for path in ['/super-admin/users', '/super-admin', '/admin', '/financial-admin', '/employee', '/Account/Manage/ChangePassword', '/Account/Manage/AcceptFundDocuments']:
+protected_paths = ['/super-admin/users', '/super-admin', '/admin', '/financial-admin', '/employee', '/Account/Manage/ChangePassword', '/Account/Manage/AcceptFundDocuments',
+    '/admin/employees', '/admin/employees/new', '/admin/employees/import', '/employee/profile',
+    '/admin/employees/40000000-0000-0000-0000-000000000004', '/admin/employees/40000000-0000-0000-0000-000000000004/edit',
+    '/admin/membership-eligibility', '/financial-admin/opening-balance-proposals']
+for path in protected_paths:
     status, _, body = get(path)
     text = html.unescape(body.decode('utf-8'))
     assert status == 200 and 'دسترسی به صفحه' in text
     assert 'finance.demo' not in text and 'account-search' not in text
 print(json.dumps({'pages':len(paths),'unique_navigation_and_asset_targets':len(checked),
-    'pdf_downloads':2,'private_data_and_invalid_routes':'blocked','anonymous_protected_pages':7,'untrusted_host':'blocked'}))
+    'pdf_downloads':2,'private_data_and_invalid_routes':'blocked','anonymous_protected_pages':len(protected_paths),'untrusted_host':'blocked'}))

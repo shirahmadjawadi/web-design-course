@@ -1,0 +1,65 @@
+@page "/admin/employees/import"
+@inject CourseMemberService Members
+@inject ICourseMemberWorkbook Workbook
+<PageTitle>ورود گروهی اعضای نمونه</PageTitle>
+<div class="employee-page"><h1>ورود گروهی اعضای نمونه</h1><p><a href="admin/employees">بازگشت به فهرست اعضا</a></p>
+    <section class="form-card"><h2 class="h5">۱. دریافت و تکمیل فایل الگو</h2>
+        <p>سرستون‌ها و ترتیب آن‌ها را حفظ کنید. فقط برگهٔ اول خوانده می‌شود؛ حداکثر ۲۵ ردیف و ۲ مگابایت. فرمول و ماکرو مجاز نیست. برای حفظ صفرهای اول کد، ستون را متنی نگه دارید.</p>
+        <a class="btn btn-outline-primary" download="members-template.xlsx" href="@template">دریافت الگوی اکسل با یک ردیف ساختگی</a>
+        <dl class="profile-grid mt-3"><div><dt>ستون‌های اصلی</dt><dd>PersonnelCode: کد پرسنلی، FirstName: نام، LastName: نام خانوادگی، UserName: نام کاربری، Email: ایمیل اختیاری</dd></div><div><dt>ستون‌های تکمیلی</dt><dd>MembershipYear / MembershipMonth / MembershipDay: تاریخ شمسی، InitialShareRials: سهم ریالی، OpeningBalanceRials: پیشنهاد موجودی ریالی</dd></div></dl>
+        <p>نام، نام خانوادگی و نام کاربری الزامی‌اند. کد پرسنلی @(Members.PersonnelCodeRequired ? "الزامی" : "اختیاری") است. تاریخ باید کامل یا کاملاً خالی باشد. سهم خالی، مقدار پیش‌فرض می‌گیرد؛ موجودی خالی یا صفر پیشنهاد ایجاد نمی‌کند.</p>
+        <p>پروندهٔ موجود فقط با شناسه‌های هماهنگ و بدون بازنویسی نام، نام کاربری، سهم و اطلاعات ثبت‌شده تکمیل می‌شود.</p>
+    </section>
+    <section class="form-card"><h2 class="h5">۲. ساخت پیش‌نمایش</h2><label for="member-workbook">فایل اکسل ساختگی</label><InputFile id="member-workbook" OnChange="Preview" accept=".xlsx" disabled="@busy" /><p>انتخاب فایل هنوز هیچ عضوی ثبت نمی‌کند.</p></section>
+    <StatusMessage Message="@message" IsError="@error" />
+    @if (Members.PreviewRows.Count > 0)
+    {
+        <section class="form-card"><h2 class="h5">۳. بررسی و اصلاح ردیف‌ها</h2><p>خطاها را همین‌جا اصلاح و «بررسی دوبارهٔ ردیف‌ها» را بزنید. تا رفع همهٔ خطاها، ثبت انجام نمی‌شود.</p>
+        <div class="table-responsive"><table class="table member-import-table"><thead><tr><th>ردیف</th><th>کد پرسنلی</th><th>نام</th><th>نام خانوادگی</th><th>نام کاربری</th><th>ایمیل</th><th>سال</th><th>ماه</th><th>روز</th><th>سهم (ریال)</th><th>موجودی پیشنهادی (ریال)</th><th>نتیجهٔ بررسی</th></tr></thead><tbody>
+        @foreach (var row in Members.PreviewRows)
+        {
+            <tr @key="row.RowNumber"><td>@row.RowNumber</td>
+                <td><input aria-label="@($"کد پرسنلی ردیف {row.RowNumber}")" class="form-control ltr" @bind="row.Input.PersonnelCode" maxlength="32" /></td>
+                <td><input aria-label="@($"نام ردیف {row.RowNumber}")" class="form-control" @bind="row.Input.FirstName" maxlength="100" /></td>
+                <td><input aria-label="@($"نام خانوادگی ردیف {row.RowNumber}")" class="form-control" @bind="row.Input.LastName" maxlength="100" /></td>
+                <td><input aria-label="@($"نام کاربری ردیف {row.RowNumber}")" class="form-control ltr" @bind="row.Input.UserName" maxlength="32" /></td>
+                <td><input aria-label="@($"ایمیل ردیف {row.RowNumber}")" class="form-control ltr" @bind="row.Input.Email" maxlength="254" /></td>
+                <td><input aria-label="@($"سال ردیف {row.RowNumber}")" class="form-control" @bind="row.Input.MembershipYear" maxlength="4" /></td>
+                <td><input aria-label="@($"ماه ردیف {row.RowNumber}")" class="form-control" @bind="row.Input.MembershipMonth" maxlength="2" /></td>
+                <td><input aria-label="@($"روز ردیف {row.RowNumber}")" class="form-control" @bind="row.Input.MembershipDay" maxlength="2" /></td>
+                <td><input aria-label="@($"سهم ردیف {row.RowNumber}")" class="form-control ltr" @bind="row.Input.InitialShareRials" maxlength="19" /></td>
+                <td><input aria-label="@($"موجودی پیشنهادی ردیف {row.RowNumber}")" class="form-control ltr" @bind="row.Input.OpeningBalanceRials" maxlength="19" /></td>
+                <td class="@(row.Error.Length == 0 ? "text-success" : "text-danger")">@(row.Error.Length == 0 ? "معتبر؛ هنوز ثبت نشده" : row.Error)</td>
+            </tr>
+        }
+        </tbody></table></div>
+        <StatusMessage Message="@Members.PreviewError" IsError="true" />
+        <button class="btn btn-outline-primary" @onclick="Revalidate">بررسی دوبارهٔ ردیف‌ها</button>
+        <button class="btn btn-primary" disabled="@(!Members.CanConfirmImport || busy)" @onclick="() => confirming = true">تأیید نهایی ردیف‌های معتبر</button>
+        </section>
+    }
+</div>
+<ConfirmationDialog Open="confirming" Title="تأیید ورود گروهی" ConfirmText="ثبت در نشست نمونه" CancelText="بازگشت" OnConfirm="Confirm" OnClose="() => confirming = false"><p>همهٔ ردیف‌ها دوباره بررسی و سپس در داده‌های همان نشست ثبت می‌شوند.</p></ConfirmationDialog>
+@code {
+    private string template = "", message = "";
+    private bool busy, error, confirming;
+    protected override void OnInitialized() => template = "data:application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;base64," + Convert.ToBase64String(Workbook.Template());
+    private async Task Preview(InputFileChangeEventArgs args)
+    {
+        busy = true; message = ""; error = false; Members.StartPreview([]);
+        try
+        {
+            if (!args.File.Name.EndsWith(".xlsx", StringComparison.OrdinalIgnoreCase)) throw new System.IO.InvalidDataException();
+            await using var stream = args.File.OpenReadStream(2 * 1024 * 1024);
+            using var buffer = new System.IO.MemoryStream();
+            await stream.CopyToAsync(buffer);
+            Members.StartPreview(Workbook.Read(buffer.ToArray()));
+            message = Members.PreviewError; error = message.Length > 0;
+        }
+        catch (Exception exception) when (exception is System.IO.IOException or System.IO.InvalidDataException or System.Xml.XmlException or InvalidOperationException or ArgumentException or NotSupportedException)
+        { message = "فایل قابل خواندن نیست؛ الگوی xlsx، سرستون‌ها، مقادیر ثابت و محدودیت اندازه را بررسی کنید."; error = true; }
+        finally { busy = false; }
+    }
+    private void Revalidate() { Members.RevalidatePreview(); message = "نتیجهٔ بررسی ردیف‌ها به‌روز شد."; error = !Members.CanConfirmImport; }
+    private void Confirm() { var result = Members.ConfirmImport(); message = result.Message; error = !result.Saved; confirming = false; }
+}

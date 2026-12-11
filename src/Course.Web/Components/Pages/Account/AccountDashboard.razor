@@ -15,4 +15,10 @@
             <section class="col-md-6"><div class="card p-3"><h2 class="h5">حساب‌های در دسترس</h2><p>@Accounts.List(null, 1).TotalCount حساب</p><a href="super-admin/users">مدیریت حساب‌ها</a></div></section>
         }
     </div>
+    <div class="employee-actions mt-4">
+        @if (Accounts.CanManageMembers) { <a class="btn btn-primary" href="admin/employees">فهرست و ثبت اعضا</a> }
+        @if (Accounts.HasLinkedEmployee) { <a class="btn btn-outline-primary" href="employee/profile">پروندهٔ من</a> }
+        @if (Accounts.IsFundAdmin) { <a class="btn btn-outline-primary" href="admin/membership-eligibility">سوابق عضویت</a> }
+        @if (Accounts.IsFinancialAdmin) { <a class="btn btn-outline-primary" href="financial-admin/opening-balance-proposals">پیشنهادهای موجودی اولیه</a> }
+    </div>
 }

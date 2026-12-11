@@ -125,7 +125,9 @@
       "مدیر کل"
     ],
     "source": "Components/Pages/MyEmployeeProfile.razor",
-    "status": "Planned"
+    "status": "MemberDemoImplemented",
+    "implementedFile": "src/Course.Web/Components/Pages/Members/EmployeeProfilePage.razor",
+    "evidence": "docs/MEMBERS_DEMO.md; docs/VALIDATION.md"
   },
   {
     "name": "Account/Pages/Manage/AcceptFundDocuments",
@@ -247,13 +249,13 @@
       "UC-25"
     ],
     "roles": [
-      "عضو صندوق",
       "مدیر صندوق",
-      "مدیر مالی",
       "مدیر کل"
     ],
     "source": "Components/Pages/NewEmployee.razor",
-    "status": "Planned"
+    "status": "MemberDemoImplemented",
+    "implementedFile": "src/Course.Web/Components/Pages/Members/NewEmployee.razor",
+    "evidence": "docs/MEMBERS_DEMO.md; docs/VALIDATION.md"
   },
   {
     "name": "Employees",
@@ -271,7 +273,9 @@
       "مدیر کل"
     ],
     "source": "Components/Pages/Employees.razor",
-    "status": "Planned"
+    "status": "MemberDemoImplemented",
+    "implementedFile": "src/Course.Web/Components/Pages/Members/Employees.razor",
+    "evidence": "docs/MEMBERS_DEMO.md; docs/VALIDATION.md"
   },
   {
     "name": "EditEmployeeProfile",
@@ -291,7 +295,9 @@
       "مدیر کل"
     ],
     "source": "Components/Pages/EditEmployeeProfile.razor",
-    "status": "Planned"
+    "status": "MemberDemoImplemented",
+    "implementedFile": "src/Course.Web/Components/Pages/Members/EditEmployeeProfile.razor",
+    "evidence": "docs/MEMBERS_DEMO.md; docs/VALIDATION.md"
   },
   {
     "name": "EmployeeFields",
@@ -328,7 +334,9 @@
       "مدیر کل"
     ],
     "source": "Components/Pages/EmployeeImport.razor",
-    "status": "Planned"
+    "status": "MemberDemoImplemented",
+    "implementedFile": "src/Course.Web/Components/Pages/Members/EmployeeImport.razor",
+    "evidence": "docs/MEMBERS_DEMO.md; docs/VALIDATION.md"
   },
   {
     "name": "MembershipEligibilityAdministration",
@@ -345,7 +353,9 @@
       "مدیر صندوق"
     ],
     "source": "Components/Pages/MembershipEligibilityAdministration.razor",
-    "status": "Planned"
+    "status": "MemberDemoImplemented",
+    "implementedFile": "src/Course.Web/Components/Pages/Members/MembershipEligibilityAdministration.razor",
+    "evidence": "docs/MEMBERS_DEMO.md; docs/VALIDATION.md"
   },
   {
     "name": "OpeningBalanceProposals",
@@ -359,12 +369,12 @@
       "UC-23"
     ],
     "roles": [
-      "مدیر صندوق",
-      "مدیر مالی",
-      "مدیر کل"
+      "مدیر مالی"
     ],
     "source": "Components/Pages/OpeningBalanceProposals.razor",
-    "status": "Planned"
+    "status": "MemberDemoImplemented",
+    "implementedFile": "src/Course.Web/Components/Pages/Members/OpeningBalanceProposals.razor",
+    "evidence": "docs/MEMBERS_DEMO.md; docs/VALIDATION.md"
   },
   {
     "name": "MonthlyShareOptions",
@@ -1172,5 +1182,30 @@
     ],
     "source": "Components/Pages/FinancialSandbox.razor",
     "status": "Planned"
+  },
+  {
+    "name": "EmployeeProfilePage",
+    "routes": [
+      "/admin/employees/{Id:guid}"
+    ],
+    "requirements": [
+      "FR-10",
+      "FR-11",
+      "FR-16",
+      "FR-17"
+    ],
+    "useCases": [
+      "UC-08",
+      "UC-22",
+      "UC-23"
+    ],
+    "roles": [
+      "مدیر صندوق",
+      "مدیر کل"
+    ],
+    "source": "Components/Pages/EmployeeProfilePage.razor",
+    "status": "MemberDemoImplemented",
+    "implementedFile": "src/Course.Web/Components/Pages/Members/EmployeeProfilePage.razor",
+    "evidence": "docs/MEMBERS_DEMO.md; docs/VALIDATION.md"
   }
 ]

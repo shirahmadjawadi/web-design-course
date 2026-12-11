@@ -1,0 +1,27 @@
+<div class="employee-form-grid">
+    <div><label for="member-code">کد پرسنلی @(PersonnelCodeRequired ? "*" : "(اختیاری)")</label><InputText id="member-code" class="form-control ltr" @bind-Value="Model.PersonnelCode" maxlength="32" /></div>
+    <div><label for="member-email">ایمیل اختیاری</label><InputText id="member-email" class="form-control ltr" @bind-Value="Model.Email" maxlength="254" /></div>
+    <div><label for="member-first">نام *</label><InputText id="member-first" class="form-control" @bind-Value="Model.FirstName" maxlength="100" /></div>
+    <div><label for="member-last">نام خانوادگی *</label><InputText id="member-last" class="form-control" @bind-Value="Model.LastName" maxlength="100" /></div>
+    <div><label for="member-username">نام کاربری *</label><InputText id="member-username" class="form-control ltr" @bind-Value="Model.UserName" maxlength="32" disabled="@UserNameLocked" /><small>۳ تا ۳۲ نویسه؛ شروع با حرف انگلیسی. حروف انگلیسی، رقم، نقطه، خط تیره و زیرخط مجازند.</small></div>
+</div>
+@if (!Editing)
+{
+    <section class="form-card mt-3"><h2 class="h5">عضویت، سهم و پیشنهاد موجودی اولیه</h2>
+        <p>تاریخ عضویت اختیاری است؛ هر سه قسمت را پر کنید یا همه را خالی بگذارید. تاریخ باید معتبر و حداکثر امروز باشد.</p>
+        <div class="employee-form-grid">
+            <div><label for="member-year">سال عضویت شمسی</label><InputText id="member-year" class="form-control ltr" @bind-Value="Model.MembershipYear" maxlength="4" /></div>
+            <div><label for="member-month">ماه عضویت</label><InputText id="member-month" class="form-control ltr" @bind-Value="Model.MembershipMonth" maxlength="2" /></div>
+            <div><label for="member-day">روز عضویت</label><InputText id="member-day" class="form-control ltr" @bind-Value="Model.MembershipDay" maxlength="2" /></div>
+            <div><label for="member-share">سهم اولیه (ریال)</label><InputSelect id="member-share" class="form-select" @bind-Value="Model.InitialShareRials"><option value="">مبلغ پیش‌فرض</option>@foreach (var amount in ShareOptions) { <option value="@amount">@amount.ToString("N0") ریال</option> }</InputSelect><small>انتخاب سهم، پرداخت یا موجودی ایجاد نمی‌کند.</small></div>
+            <div><label for="member-opening">پیشنهاد موجودی اولیه (ریال)</label><InputText id="member-opening" class="form-control ltr" @bind-Value="Model.OpeningBalanceRials" maxlength="19" inputmode="numeric" /><small>خالی یا صفر: بدون پیشنهاد. مبلغ مثبت تا تصمیم مدیر مالی در انتظار است.</small></div>
+        </div>
+    </section>
+}
+@code {
+    [Parameter, EditorRequired] public MemberInput Model { get; set; } = new();
+    [Parameter] public bool Editing { get; set; }
+    [Parameter] public bool UserNameLocked { get; set; }
+    [Parameter] public bool PersonnelCodeRequired { get; set; }
+    [Parameter] public IReadOnlyList<long> ShareOptions { get; set; } = [];
+}

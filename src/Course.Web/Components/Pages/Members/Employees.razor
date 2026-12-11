@@ -1,0 +1,27 @@
+@page "/admin/employees"
+@inject CourseMemberService Members
+<PageTitle>اعضای نمونه</PageTitle>
+@{ var result = Members.List(search, page, active); }
+<div class="employee-page"><header class="employee-heading"><h1>اعضای نمونه</h1><p>فهرست پرونده‌ها و حساب‌های متصل در همین نشست</p></header>
+    <div class="employee-actions"><a class="btn btn-primary" href="admin/employees/new">ثبت عضو</a><a class="btn btn-outline-primary" href="admin/employees/import">ورود گروهی و فایل الگو</a></div>
+    <SearchBox Id="member-search" Label="جست‌وجوی اعضا" Placeholder="نام، کد پرسنلی یا نام کاربری" ButtonText="جست‌وجو" Value="@search" ValueChanged="v => search = v" OnSearch="Search" />
+    <label for="member-status">وضعیت حساب</label><select id="member-status" class="form-select mb-3" @bind="active" @bind:after="Search"><option value="">همه</option><option value="Active">فعال</option><option value="Inactive">غیرفعال</option></select>
+    <p role="status">@result.TotalCount نتیجه</p>
+    @if (result.Items.Count == 0) { <p class="empty-state">عضوی با این شرایط پیدا نشد.</p> }
+    else
+    {
+        <div class="table-responsive"><table class="table"><thead><tr><th>ردیف</th><th>کد پرسنلی</th><th>نام</th><th>نام کاربری</th><th>وضعیت</th><th>سهم اولیه (ریال)</th><th>عملیات</th></tr></thead><tbody>
+        @for (var index = 0; index < result.Items.Count; index++)
+        {
+            var item = result.Items[index];
+            <tr><td>@((result.Page - 1) * 5 + index + 1)</td><td><bdi>@item.PersonnelCode</bdi></td><td>@item.FirstName @item.LastName</td><td><bdi>@item.UserName</bdi></td><td>@(item.Active ? "فعال" : "غیرفعال")</td><td>@item.InitialShareRials.ToString("N0")</td><td><a href="@($"admin/employees/{item.Id}")">پرونده</a> · <a href="@($"admin/employees/{item.Id}/edit")">ویرایش</a></td></tr>
+        }
+        </tbody></table></div>
+        <Pager Page="result.Page" HasNext="@(result.Page * 5 < result.TotalCount)" TotalPages="@Math.Max(1, (result.TotalCount + 4) / 5)" OnPrevious="() => page = result.Page - 1" OnNext="() => page = result.Page + 1" OnPageSelected="value => page = value" />
+    }
+</div>
+@code {
+    private string search = "", active = "";
+    private int page = 1;
+    private void Search() => page = 1;
+}

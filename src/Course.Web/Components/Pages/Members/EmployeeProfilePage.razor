@@ -1,0 +1,49 @@
+@page "/admin/employees/{Id:guid}"
+@page "/employee/profile"
+@inject CourseMemberService Members
+@inject CourseAccountService Accounts
+@inject NavigationManager Navigation
+<PageTitle>پروندهٔ عضو نمونه</PageTitle>
+@{ var profile = IsOwn ? Members.Own : Members.Find(Id); }
+<div class="employee-page"><h1>@(IsOwn ? "پروندهٔ من" : "پروندهٔ عضو")</h1>
+@if (Members.CanManage) { <p><a href="admin/employees">فهرست اعضا</a></p> }
+@if (profile is null) { <p class="empty-state">پرونده پیدا نشد یا اجازهٔ مشاهده ندارید.</p> }
+else
+{
+    <dl class="profile-grid">
+        <div><dt>نام</dt><dd>@profile.FirstName @profile.LastName</dd></div><div><dt>کد پرسنلی</dt><dd><bdi>@profile.PersonnelCode</bdi></dd></div>
+        <div><dt>نام کاربری</dt><dd><bdi>@profile.UserName</bdi></dd></div><div><dt>ایمیل</dt><dd><bdi>@profile.Email</bdi></dd></div>
+        <div><dt>وضعیت حساب</dt><dd>@(profile.Active ? "فعال" : "غیرفعال")</dd></div><div><dt>تاریخ ثبت</dt><dd>@PersianDateFormatter.FormatTehran(profile.CreatedAtUtc)</dd></div>
+        <div><dt>سهم اولیهٔ نمونه (ریال)</dt><dd>@profile.InitialShareRials.ToString("N0")</dd></div><div><dt>تاریخ عضویت ثبت‌شده</dt><dd>@(Members.MembershipDate(profile.Id) is { } date ? PersianDateFormatter.Format(date) : "ثبت نشده")</dd></div>
+        <div><dt>معافیت سابقه</dt><dd>@(Members.HasExemption(profile.Id) ? "ثبت شده" : "ثبت نشده")</dd></div><div><dt>موجودی اولیهٔ تأییدشدهٔ نمونه (ریال)</dt><dd>@Members.ApprovedOpeningRials(profile.Id).ToString("N0")</dd></div>
+    </dl>
+    @if (Members.CanManage) { <p><a class="btn btn-primary" href="@($"admin/employees/{profile.Id}/edit")">ویرایش پرونده</a> <a class="btn btn-outline-secondary" href="super-admin/users">وضعیت حساب و بازنشانی رمز</a></p> }
+    @if (IsOwn)
+    {
+        <EditForm Model="ownInput" FormName="own-course-username" OnSubmit="SaveOwn"><label for="own-username">نام کاربری جدید</label><InputText id="own-username" class="form-control ltr mb-2" @bind-Value="ownInput.UserName" maxlength="32" /><p>رمز فعلی حفظ می‌شود. از ورود بعدی، نام کاربری جدید را استفاده کنید.</p><button class="btn btn-primary" type="submit">ذخیرهٔ نام کاربری</button></EditForm>
+        <StatusMessage Message="@message?.Message" IsError="@(message is { Saved: false })" />
+    }
+    <h2 class="h5 mt-4">تاریخچهٔ تغییرات پرونده</h2>
+    @if (Members.History(profile.Id).Count == 0) { <p>تغییری ثبت نشده است.</p> }
+    else { <div class="table-responsive"><table class="table"><thead><tr><th>فیلد</th><th>مقدار قبلی</th><th>مقدار جدید</th><th>زمان</th></tr></thead><tbody>@foreach (var item in Members.History(profile.Id)) { <tr><td>@CourseMemberService.FieldTitle(item.Field)</td><td class="text-break">@item.PreviousValue</td><td class="text-break">@item.NewValue</td><td>@PersianDateFormatter.FormatTehran(item.OccurredAtUtc)</td></tr> }</tbody></table></div> }
+    <h2 class="h5">شواهد عضویت</h2>
+    @foreach (var evidence in Members.MembershipHistory(profile.Id)) { <p>@(evidence.StartedOn is { } started ? PersianDateFormatter.Format(started) : "معافیت سابقه") — @evidence.Reason — @PersianDateFormatter.FormatTehran(evidence.OccurredAtUtc)</p> }
+}
+</div>
+@code {
+    [Parameter] public Guid Id { get; set; }
+    private MemberInput ownInput = new();
+    private MemberResult? message;
+    private long ownVersion;
+    private bool IsOwn => Navigation.ToBaseRelativePath(Navigation.Uri).Split('?', '#')[0].Trim('/') == "employee/profile";
+    protected override void OnParametersSet()
+    {
+        if (IsOwn && Members.Own is { } profile) { ownInput = new() { UserName = profile.UserName }; ownVersion = profile.Version; }
+    }
+    private void SaveOwn()
+    {
+        if (Members.Own is not { } profile) return;
+        message = Members.Update(profile.Id, ownVersion, ownInput);
+        if (message.Saved) ownVersion = Members.Own!.Version;
+    }
+}

@@ -32,7 +32,7 @@
       "AccountAdministration",
       "MyEmployeeProfile"
     ],
-    "implementationStatus": "PartialAccountDemo"
+    "implementationStatus": "PartialAccountAndMemberDemo"
   },
   {
     "number": 3,
@@ -60,7 +60,7 @@
     "pages": [
       "AccountAdministration"
     ],
-    "implementationStatus": "PartialAccountDemo"
+    "implementationStatus": "MemberDemoImplemented"
   },
   {
     "number": 5,
@@ -131,7 +131,7 @@
     "pages": [
       "NewEmployee"
     ],
-    "implementationStatus": "Planned"
+    "implementationStatus": "MemberDemoImplemented"
   },
   {
     "number": 10,
@@ -143,9 +143,10 @@
       "UC-08"
     ],
     "pages": [
-      "Employees"
+      "Employees",
+      "EmployeeProfilePage"
     ],
-    "implementationStatus": "Planned"
+    "implementationStatus": "MemberDemoImplemented"
   },
   {
     "number": 11,
@@ -157,9 +158,10 @@
       "UC-08"
     ],
     "pages": [
-      "EditEmployeeProfile"
+      "EditEmployeeProfile",
+      "EmployeeProfilePage"
     ],
-    "implementationStatus": "Planned"
+    "implementationStatus": "MemberDemoImplemented"
   },
   {
     "number": 12,
@@ -187,7 +189,7 @@
     "pages": [
       "EmployeeImport"
     ],
-    "implementationStatus": "Planned"
+    "implementationStatus": "MemberDemoImplemented"
   },
   {
     "number": 14,
@@ -201,7 +203,7 @@
     "pages": [
       "EmployeeImport"
     ],
-    "implementationStatus": "Planned"
+    "implementationStatus": "MemberDemoImplemented"
   },
   {
     "number": 15,
@@ -215,7 +217,7 @@
     "pages": [
       "MyEmployeeProfile"
     ],
-    "implementationStatus": "Planned"
+    "implementationStatus": "MemberDemoImplemented"
   },
   {
     "number": 16,
@@ -227,9 +229,10 @@
       "UC-22"
     ],
     "pages": [
-      "MembershipEligibilityAdministration"
+      "MembershipEligibilityAdministration",
+      "EmployeeProfilePage"
     ],
-    "implementationStatus": "Planned"
+    "implementationStatus": "MemberDemoImplemented"
   },
   {
     "number": 17,
@@ -242,9 +245,10 @@
     ],
     "pages": [
       "OpeningBalanceProposals",
-      "NewEmployee"
+      "NewEmployee",
+      "EmployeeProfilePage"
     ],
-    "implementationStatus": "Planned"
+    "implementationStatus": "MemberDemoImplemented"
   },
   {
     "number": 18,
@@ -274,7 +278,7 @@
       "NewEmployee",
       "EmployeeMonthlyShare"
     ],
-    "implementationStatus": "Planned"
+    "implementationStatus": "PartialInitialShareAtRegistration"
   },
   {
     "number": 20,
