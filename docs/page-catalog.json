@@ -11,6 +11,7 @@
       "UC-14"
     ],
     "roles": [
+      "بازدیدکننده",
       "عضو صندوق",
       "مدیر صندوق",
       "مدیر مالی",
@@ -19,7 +20,8 @@
     "source": "Components/Account/Pages/Login.razor",
     "status": "AccountDemoImplemented",
     "implementedFile": "src/Course.Web/Components/Pages/Account/Login.razor",
-    "evidence": "docs/09_ACCOUNT_DEMO.md; docs/08_VALIDATION.md"
+    "evidence": "docs/09_ACCOUNT_DEMO.md; docs/08_VALIDATION.md",
+    "accessCondition": "عموم کاربران"
   },
   {
     "name": "Layout/NavMenu",
@@ -54,13 +56,11 @@
       "FR-02"
     ],
     "useCases": [
-      "UC-02",
-      "UC-09",
-      "UC-13",
       "UC-14",
-      "UC-21"
+      "UC-13"
     ],
     "roles": [
+      "بازدیدکننده",
       "عضو صندوق",
       "مدیر صندوق",
       "مدیر مالی",
@@ -69,7 +69,8 @@
     "source": "Components/Account/Pages/AccessDenied.razor",
     "status": "AccountDemoImplemented",
     "implementedFile": "src/Course.Web/Components/Pages/Account/AccessDenied.razor",
-    "evidence": "docs/09_ACCOUNT_DEMO.md; docs/08_VALIDATION.md"
+    "evidence": "docs/09_ACCOUNT_DEMO.md; docs/08_VALIDATION.md",
+    "accessCondition": "عموم کاربران"
   },
   {
     "name": "AccountAdministration",
@@ -79,28 +80,21 @@
     "requirements": [
       "FR-02",
       "FR-03",
-      "FR-04",
-      "FR-51"
+      "FR-04"
     ],
     "useCases": [
-      "UC-02",
-      "UC-09",
       "UC-13",
-      "UC-14",
-      "UC-15",
-      "UC-21",
-      "UC-40"
+      "UC-15"
     ],
     "roles": [
-      "عضو صندوق",
-      "مدیر صندوق",
-      "مدیر مالی",
-      "مدیر کل"
+      "مدیر کل",
+      "مدیر صندوق"
     ],
     "source": "Components/Pages/AccountAdministration.razor",
     "status": "AccountDemoImplemented",
     "implementedFile": "src/Course.Web/Components/Pages/Account/AccountAdministration.razor",
-    "evidence": "docs/09_ACCOUNT_DEMO.md; docs/08_VALIDATION.md"
+    "evidence": "docs/09_ACCOUNT_DEMO.md; docs/08_VALIDATION.md",
+    "accessCondition": "مدیرکل؛ مدیر صندوق فقط برای حساب اعضا"
   },
   {
     "name": "MyEmployeeProfile",
@@ -112,22 +106,16 @@
       "FR-15"
     ],
     "useCases": [
-      "UC-02",
-      "UC-09",
-      "UC-13",
-      "UC-14",
-      "UC-21"
+      "UC-02"
     ],
     "roles": [
-      "عضو صندوق",
-      "مدیر صندوق",
-      "مدیر مالی",
-      "مدیر کل"
+      "عضو صندوق"
     ],
     "source": "Components/Pages/MyEmployeeProfile.razor",
     "status": "MemberDemoImplemented",
     "implementedFile": "src/Course.Web/Components/Pages/Members/EmployeeProfilePage.razor",
-    "evidence": "docs/10_MEMBERS_DEMO.md; docs/08_VALIDATION.md"
+    "evidence": "docs/10_MEMBERS_DEMO.md; docs/08_VALIDATION.md",
+    "accessCondition": "عضو؛ فقط پروندهٔ خود"
   },
   {
     "name": "Account/Pages/Manage/AcceptFundDocuments",
@@ -149,7 +137,8 @@
     "source": "Components/Account/Pages/Manage/AcceptFundDocuments.razor",
     "status": "AccountDemoImplemented",
     "implementedFile": "src/Course.Web/Components/Pages/Account/AcceptFundDocuments.razor",
-    "evidence": "docs/09_ACCOUNT_DEMO.md; docs/08_VALIDATION.md"
+    "evidence": "docs/09_ACCOUNT_DEMO.md; docs/08_VALIDATION.md",
+    "accessCondition": "کاربر واردشده"
   },
   {
     "name": "Account/Pages/Manage/ChangePassword",
@@ -171,7 +160,8 @@
     "source": "Components/Account/Pages/Manage/ChangePassword.razor",
     "status": "AccountDemoImplemented",
     "implementedFile": "src/Course.Web/Components/Pages/Account/ChangePassword.razor",
-    "evidence": "docs/09_ACCOUNT_DEMO.md; docs/08_VALIDATION.md"
+    "evidence": "docs/09_ACCOUNT_DEMO.md; docs/08_VALIDATION.md",
+    "accessCondition": "کاربر واردشده"
   },
   {
     "name": "Account/Pages/Manage/TwoFactorAuthentication",
@@ -255,7 +245,8 @@
     "source": "Components/Pages/NewEmployee.razor",
     "status": "MemberDemoImplemented",
     "implementedFile": "src/Course.Web/Components/Pages/Members/NewEmployee.razor",
-    "evidence": "docs/10_MEMBERS_DEMO.md; docs/08_VALIDATION.md"
+    "evidence": "docs/10_MEMBERS_DEMO.md; docs/08_VALIDATION.md",
+    "accessCondition": "مدیر صندوق و مدیرکل"
   },
   {
     "name": "Employees",
@@ -275,7 +266,8 @@
     "source": "Components/Pages/Employees.razor",
     "status": "MemberDemoImplemented",
     "implementedFile": "src/Course.Web/Components/Pages/Members/Employees.razor",
-    "evidence": "docs/10_MEMBERS_DEMO.md; docs/08_VALIDATION.md"
+    "evidence": "docs/10_MEMBERS_DEMO.md; docs/08_VALIDATION.md",
+    "accessCondition": "مدیر صندوق و مدیرکل"
   },
   {
     "name": "EditEmployeeProfile",
@@ -297,7 +289,8 @@
     "source": "Components/Pages/EditEmployeeProfile.razor",
     "status": "MemberDemoImplemented",
     "implementedFile": "src/Course.Web/Components/Pages/Members/EditEmployeeProfile.razor",
-    "evidence": "docs/10_MEMBERS_DEMO.md; docs/08_VALIDATION.md"
+    "evidence": "docs/10_MEMBERS_DEMO.md; docs/08_VALIDATION.md",
+    "accessCondition": "مدیر صندوق و مدیرکل"
   },
   {
     "name": "EmployeeFields",
@@ -336,7 +329,8 @@
     "source": "Components/Pages/EmployeeImport.razor",
     "status": "MemberDemoImplemented",
     "implementedFile": "src/Course.Web/Components/Pages/Members/EmployeeImport.razor",
-    "evidence": "docs/10_MEMBERS_DEMO.md; docs/08_VALIDATION.md"
+    "evidence": "docs/10_MEMBERS_DEMO.md; docs/08_VALIDATION.md",
+    "accessCondition": "مدیر صندوق و مدیرکل"
   },
   {
     "name": "MembershipEligibilityAdministration",
@@ -406,20 +400,18 @@
       "FR-23"
     ],
     "useCases": [
-      "UC-04",
-      "UC-08",
       "UC-25",
+      "UC-04",
       "UC-27"
     ],
     "roles": [
-      "عضو صندوق",
-      "مدیر صندوق",
-      "مدیر کل"
+      "عضو صندوق"
     ],
     "source": "Components/Pages/EmployeeMonthlyShare.razor",
     "status": "ShareDemoImplemented",
     "implementedFile": "src/Course.Web/Components/Pages/Shares/EmployeeMonthlyShare.razor",
-    "evidence": "docs/11_SHARES_DEMO.md; docs/08_VALIDATION.md"
+    "evidence": "docs/11_SHARES_DEMO.md; docs/08_VALIDATION.md",
+    "accessCondition": "عضو؛ فقط پروندهٔ خود"
   },
   {
     "name": "MonthlyShareChangeReview",
@@ -465,8 +457,7 @@
       "/financial-admin/monthly-contributions"
     ],
     "requirements": [
-      "FR-25",
-      "FR-26"
+      "FR-25"
     ],
     "useCases": [
       "UC-11"
@@ -517,7 +508,8 @@
     "source": "Components/Pages/EmployeeLoanRequests.razor",
     "status": "LoanRequestDemoImplemented",
     "implementedFile": "src/Course.Web/Components/Pages/Loans/EmployeeLoanRequests.razor",
-    "evidence": "docs/13_LOAN_REQUESTS_DEMO.md; docs/08_VALIDATION.md"
+    "evidence": "docs/13_LOAN_REQUESTS_DEMO.md; docs/08_VALIDATION.md",
+    "accessCondition": "عضو؛ فقط پروندهٔ خود"
   },
   {
     "name": "EmployeeLoanRequestDetail",
@@ -533,13 +525,13 @@
       "UC-31"
     ],
     "roles": [
-      "عضو صندوق",
-      "مدیر صندوق"
+      "عضو صندوق"
     ],
     "source": "Components/Pages/EmployeeLoanRequestDetail.razor",
     "status": "LoanRequestDemoImplemented",
     "implementedFile": "src/Course.Web/Components/Pages/Loans/EmployeeLoanRequestDetail.razor",
-    "evidence": "docs/13_LOAN_REQUESTS_DEMO.md; docs/08_VALIDATION.md"
+    "evidence": "docs/13_LOAN_REQUESTS_DEMO.md; docs/08_VALIDATION.md",
+    "accessCondition": "عضو؛ فقط پروندهٔ خود"
   },
   {
     "name": "LoanRequestQueue",
@@ -566,15 +558,16 @@
       "/admin/loan-requests/{RequestId:guid}"
     ],
     "requirements": [
+      "FR-31",
       "FR-32",
       "FR-33"
     ],
     "useCases": [
       "UC-07",
+      "UC-30",
       "UC-31"
     ],
     "roles": [
-      "عضو صندوق",
       "مدیر صندوق"
     ],
     "source": "Components/Pages/LoanRequestReview.razor",
@@ -612,18 +605,16 @@
       "FR-52"
     ],
     "useCases": [
-      "UC-02",
-      "UC-10",
-      "UC-11"
+      "UC-02"
     ],
     "roles": [
-      "عضو صندوق",
-      "مدیر مالی"
+      "عضو صندوق"
     ],
     "source": "Components/Pages/EmployeeOperationalLoan.razor",
     "status": "LoanDecisionAndPaymentDemo",
     "implementedFile": "src/Course.Web/Components/Pages/Loans/EmployeeOperationalLoan.razor",
-    "evidence": "docs/14_LOAN_DECISIONS_DEMO.md; docs/08_VALIDATION.md"
+    "evidence": "docs/14_LOAN_DECISIONS_DEMO.md; docs/08_VALIDATION.md",
+    "accessCondition": "عضو؛ فقط پروندهٔ خود"
   },
   {
     "name": "InstallmentProcessing",
@@ -631,7 +622,8 @@
       "/financial-admin/installments"
     ],
     "requirements": [
-      "FR-36"
+      "FR-36",
+      "FR-37"
     ],
     "useCases": [
       "UC-11"
@@ -664,7 +656,8 @@
     "source": "Components/Pages/LegacyLoans.razor",
     "status": "FrontendDemoImplemented",
     "implementedFile": "src/Course.Web/Components/Pages/Completion/LegacyLoans.razor",
-    "evidence": "docs/15_PHASE2_DELIVERY.md"
+    "evidence": "docs/15_PHASE2_DELIVERY.md",
+    "accessCondition": "مدیر صندوق و مدیرکل"
   },
   {
     "name": "ManualBalanceAdjustments",
@@ -717,12 +710,15 @@
       "UC-12"
     ],
     "roles": [
-      "مدیر مالی"
+      "مدیر صندوق",
+      "مدیر مالی",
+      "مدیر کل"
     ],
     "source": "Components/Pages/FinancialCorrectionHistory.razor",
     "status": "FrontendDemoImplemented",
     "implementedFile": "src/Course.Web/Components/Pages/Completion/FinancialCorrections.razor",
-    "evidence": "docs/15_PHASE2_DELIVERY.md"
+    "evidence": "docs/15_PHASE2_DELIVERY.md",
+    "accessCondition": "مدیر صندوق، مدیر مالی و مدیرکل"
   },
   {
     "name": "FundCash",
@@ -737,9 +733,7 @@
       "UC-35"
     ],
     "roles": [
-      "مدیر صندوق",
-      "مدیر مالی",
-      "مدیر کل"
+      "مدیر صندوق"
     ],
     "source": "Components/Pages/FundCash.razor",
     "status": "FrontendDemoImplemented",
@@ -877,9 +871,7 @@
       "UC-43"
     ],
     "roles": [
-      "عضو صندوق",
-      "مدیر صندوق",
-      "مدیر مالی"
+      "مدیر صندوق"
     ],
     "source": "Components/Pages/AdminDashboard.razor",
     "status": "FrontendDemoImplemented",
@@ -892,14 +884,14 @@
       "/financial-admin"
     ],
     "requirements": [
-      "FR-51"
+      "FR-51",
+      "FR-59"
     ],
     "useCases": [
-      "UC-40"
+      "UC-40",
+      "UC-43"
     ],
     "roles": [
-      "عضو صندوق",
-      "مدیر صندوق",
       "مدیر مالی"
     ],
     "source": "Components/Pages/FinancialAdminDashboard.razor",
@@ -919,14 +911,13 @@
       "UC-40"
     ],
     "roles": [
-      "عضو صندوق",
-      "مدیر صندوق",
-      "مدیر مالی"
+      "عضو صندوق"
     ],
     "source": "Components/Pages/EmployeeDashboard.razor",
     "status": "FrontendDemoImplemented",
     "implementedFile": "src/Course.Web/Components/Pages/Account/AccountDashboard.razor",
-    "evidence": "docs/15_PHASE2_DELIVERY.md"
+    "evidence": "docs/15_PHASE2_DELIVERY.md",
+    "accessCondition": "عضو؛ فقط پروندهٔ خود"
   },
   {
     "name": "EmployeeContributions",
@@ -945,7 +936,8 @@
     "source": "Components/Pages/EmployeeContributions.razor",
     "status": "ContributionDemoImplemented",
     "implementedFile": "src/Course.Web/Components/Pages/Contributions/EmployeeContributions.razor",
-    "evidence": "docs/12_CONTRIBUTIONS_DEMO.md; docs/08_VALIDATION.md"
+    "evidence": "docs/12_CONTRIBUTIONS_DEMO.md; docs/08_VALIDATION.md",
+    "accessCondition": "عضو؛ فقط پروندهٔ خود"
   },
   {
     "name": "EmployeeBalanceAdjustments",
@@ -964,7 +956,8 @@
     "source": "Components/Pages/EmployeeBalanceAdjustments.razor",
     "status": "FrontendDemoImplemented",
     "implementedFile": "src/Course.Web/Components/Pages/Completion/FinancialCorrections.razor",
-    "evidence": "docs/15_PHASE2_DELIVERY.md"
+    "evidence": "docs/15_PHASE2_DELIVERY.md",
+    "accessCondition": "عضو؛ فقط پروندهٔ خود"
   },
   {
     "name": "EmployeeFinancialCorrections",
@@ -983,7 +976,8 @@
     "source": "Components/Pages/EmployeeFinancialCorrections.razor",
     "status": "FrontendDemoImplemented",
     "implementedFile": "src/Course.Web/Components/Pages/Completion/FinancialCorrections.razor",
-    "evidence": "docs/15_PHASE2_DELIVERY.md"
+    "evidence": "docs/15_PHASE2_DELIVERY.md",
+    "accessCondition": "عضو؛ فقط پروندهٔ خود"
   },
   {
     "name": "FinancialActivity",
@@ -1005,7 +999,8 @@
     "source": "Components/Pages/FinancialActivity.razor",
     "status": "FrontendDemoImplemented",
     "implementedFile": "src/Course.Web/Components/Pages/Completion/FinancialActivity.razor",
-    "evidence": "docs/15_PHASE2_DELIVERY.md"
+    "evidence": "docs/15_PHASE2_DELIVERY.md",
+    "accessCondition": "مدیر صندوق، مدیر مالی و مدیرکل"
   },
   {
     "name": "PayrollSummary",
@@ -1027,7 +1022,8 @@
     "source": "Components/Pages/PayrollSummary.razor",
     "status": "FrontendDemoImplemented",
     "implementedFile": "src/Course.Web/Components/Pages/Completion/PayrollSummary.razor",
-    "evidence": "docs/15_PHASE2_DELIVERY.md"
+    "evidence": "docs/15_PHASE2_DELIVERY.md",
+    "accessCondition": "مدیر صندوق، مدیر مالی و مدیرکل"
   },
   {
     "name": "Home",
@@ -1039,18 +1035,19 @@
       "FR-57"
     ],
     "useCases": [
-      "UC-01",
-      "UC-41",
-      "UC-44"
+      "UC-01"
     ],
     "roles": [
       "بازدیدکننده",
       "عضو صندوق",
-      "مدیر صندوق"
+      "مدیر صندوق",
+      "مدیر مالی",
+      "مدیر کل"
     ],
     "source": "Components/Pages/Home.razor",
     "status": "PublicReadImplemented",
-    "implementedAccess": "Public"
+    "implementedAccess": "Public",
+    "accessCondition": "عموم کاربران"
   },
   {
     "name": "NewsList",
@@ -1061,17 +1058,19 @@
       "FR-56"
     ],
     "useCases": [
-      "UC-01",
-      "UC-44"
+      "UC-01"
     ],
     "roles": [
       "بازدیدکننده",
       "عضو صندوق",
-      "مدیر صندوق"
+      "مدیر صندوق",
+      "مدیر مالی",
+      "مدیر کل"
     ],
     "source": "Components/Pages/NewsList.razor",
     "status": "PublicReadImplemented",
-    "implementedAccess": "Public"
+    "implementedAccess": "Public",
+    "accessCondition": "عموم کاربران"
   },
   {
     "name": "NewsDetail",
@@ -1082,17 +1081,19 @@
       "FR-56"
     ],
     "useCases": [
-      "UC-01",
-      "UC-44"
+      "UC-01"
     ],
     "roles": [
       "بازدیدکننده",
       "عضو صندوق",
-      "مدیر صندوق"
+      "مدیر صندوق",
+      "مدیر مالی",
+      "مدیر کل"
     ],
     "source": "Components/Pages/NewsDetail.razor",
     "status": "PublicReadImplemented",
-    "implementedAccess": "Public"
+    "implementedAccess": "Public",
+    "accessCondition": "عموم کاربران"
   },
   {
     "name": "AdminNews",
@@ -1103,12 +1104,9 @@
       "FR-56"
     ],
     "useCases": [
-      "UC-01",
       "UC-44"
     ],
     "roles": [
-      "بازدیدکننده",
-      "عضو صندوق",
       "مدیر صندوق"
     ],
     "source": "Components/Pages/AdminNews.razor",
@@ -1126,12 +1124,9 @@
       "FR-56"
     ],
     "useCases": [
-      "UC-01",
       "UC-44"
     ],
     "roles": [
-      "بازدیدکننده",
-      "عضو صندوق",
       "مدیر صندوق"
     ],
     "source": "Components/Pages/AdminNewsEdit.razor",
@@ -1148,17 +1143,19 @@
       "FR-57"
     ],
     "useCases": [
-      "UC-01",
-      "UC-41"
+      "UC-01"
     ],
     "roles": [
       "بازدیدکننده",
       "عضو صندوق",
-      "مدیر صندوق"
+      "مدیر صندوق",
+      "مدیر مالی",
+      "مدیر کل"
     ],
     "source": "Components/Pages/FundDocument.razor",
     "status": "PublicReadImplemented",
-    "implementedAccess": "Public"
+    "implementedAccess": "Public",
+    "accessCondition": "عموم کاربران"
   },
   {
     "name": "AdminDocuments",
@@ -1169,12 +1166,9 @@
       "FR-57"
     ],
     "useCases": [
-      "UC-01",
       "UC-41"
     ],
     "roles": [
-      "بازدیدکننده",
-      "عضو صندوق",
       "مدیر صندوق"
     ],
     "source": "Components/Pages/AdminDocuments.razor",
@@ -1199,7 +1193,8 @@
     "source": "Components/Pages/EmployeeNotifications.razor",
     "status": "FrontendDemoImplemented",
     "implementedFile": "src/Course.Web/Components/Pages/Completion/EmployeeNotifications.razor",
-    "evidence": "docs/15_PHASE2_DELIVERY.md"
+    "evidence": "docs/15_PHASE2_DELIVERY.md",
+    "accessCondition": "عضو؛ فقط پروندهٔ خود"
   },
   {
     "name": "Account/Pages/Manage/PersonalData",
@@ -1273,7 +1268,8 @@
       "FR-23"
     ],
     "useCases": [
-      "UC-12"
+      "UC-12",
+      "UC-27"
     ],
     "roles": [
       "مدیر مالی"
@@ -1307,19 +1303,18 @@
       "/employee/operational-loans"
     ],
     "requirements": [
-      "FR-35",
       "FR-52"
     ],
     "useCases": [
-      "UC-02",
-      "UC-10"
+      "UC-02"
     ],
     "roles": [
       "عضو صندوق"
     ],
     "status": "LoanDecisionAndPaymentDemo",
     "implementedFile": "src/Course.Web/Components/Pages/Loans/EmployeeOperationalLoan.razor",
-    "evidence": "docs/14_LOAN_DECISIONS_DEMO.md"
+    "evidence": "docs/14_LOAN_DECISIONS_DEMO.md",
+    "accessCondition": "عضو؛ فقط پروندهٔ خود"
   },
   {
     "name": "FinancialOperationalLoan",
@@ -1328,10 +1323,12 @@
     ],
     "requirements": [
       "FR-34",
-      "FR-35"
+      "FR-35",
+      "FR-37"
     ],
     "useCases": [
-      "UC-10"
+      "UC-10",
+      "UC-11"
     ],
     "roles": [
       "مدیر مالی"
@@ -1349,13 +1346,98 @@
       "FR-52"
     ],
     "useCases": [
-      "UC-40"
+      "UC-02"
     ],
     "roles": [
       "عضو صندوق"
     ],
     "status": "FrontendDemoImplemented",
     "implementedFile": "src/Course.Web/Components/Pages/Completion/FinancialCorrections.razor",
-    "evidence": "docs/15_PHASE2_DELIVERY.md"
+    "evidence": "docs/15_PHASE2_DELIVERY.md",
+    "accessCondition": "عضو؛ فقط پروندهٔ خود"
+  },
+  {
+    "name": "SuperAdminDashboard",
+    "routes": [
+      "/super-admin"
+    ],
+    "requirements": [
+      "FR-03",
+      "FR-51"
+    ],
+    "useCases": [
+      "UC-13"
+    ],
+    "roles": [
+      "مدیر کل"
+    ],
+    "status": "FrontendDemoImplemented",
+    "implementedFile": "src/Course.Web/Components/Pages/Account/AccountDashboard.razor",
+    "evidence": "docs/18_REPORT_CORRECTION.md",
+    "accessCondition": "مدیرکل"
+  },
+  {
+    "name": "AccountSettings",
+    "routes": [
+      "/Account/Manage"
+    ],
+    "requirements": [
+      "FR-06"
+    ],
+    "useCases": [
+      "UC-17"
+    ],
+    "roles": [
+      "عضو صندوق",
+      "مدیر صندوق",
+      "مدیر مالی",
+      "مدیر کل"
+    ],
+    "status": "FrontendDemoImplemented",
+    "implementedFile": "src/Course.Web/Components/Pages/Account/AccountDashboard.razor",
+    "evidence": "docs/18_REPORT_CORRECTION.md",
+    "accessCondition": "کاربر واردشده"
+  },
+  {
+    "name": "ActivityExport",
+    "routes": [
+      "/admin/financial-activity/export"
+    ],
+    "requirements": [
+      "FR-55"
+    ],
+    "useCases": [
+      "UC-09"
+    ],
+    "roles": [
+      "مدیر صندوق",
+      "مدیر مالی",
+      "مدیر کل"
+    ],
+    "status": "FrontendDemoImplemented",
+    "implementedFile": "src/Course.Web/Components/Pages/Completion/FinanceExport.razor",
+    "evidence": "docs/18_REPORT_CORRECTION.md",
+    "accessCondition": "مدیر صندوق، مدیر مالی و مدیرکل"
+  },
+  {
+    "name": "MonthlyExport",
+    "routes": [
+      "/financial-admin/payroll-export"
+    ],
+    "requirements": [
+      "FR-55"
+    ],
+    "useCases": [
+      "UC-09"
+    ],
+    "roles": [
+      "مدیر صندوق",
+      "مدیر مالی",
+      "مدیر کل"
+    ],
+    "status": "FrontendDemoImplemented",
+    "implementedFile": "src/Course.Web/Components/Pages/Completion/FinanceExport.razor",
+    "evidence": "docs/18_REPORT_CORRECTION.md",
+    "accessCondition": "مدیر صندوق، مدیر مالی و مدیرکل"
   }
 ]
